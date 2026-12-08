@@ -1,0 +1,409 @@
+<!--
+  Brief: clinic managers (10-40 staff) who build next month's roster in Excel at night.
+  Job: get them to send one CSV and approve a draft.
+  References (decisions, not surface):
+    - Structure: Basecamp's plain long-form + price letter; Stripe's artifact beside the claim.
+    - Type: Stripe's 48/16 scale and 2-6px radii, with a serif display substituted.
+    - Proof: local and scoped (14 clinics, 380 staff), nothing borrowed.
+  Surface: Kit A (Warm Paper & Moss) - all pairs verified >= 4.5:1 WCAG AA.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roster - staff scheduling for small clinics</title>
+  <meta name="description" content="Roster builds next month's clinic shifts from opening hours, licences, and leave. Approve once; the team gets it on WhatsApp.">
+  <style>
+    :root {
+      --paper: #f5f2ea;
+      --surface: #fffdf7;
+      --ink: #1a1916;
+      --muted: #575349;
+      --off: #625e53;
+      --rule: #d8d2c4;
+      --accent: #1f5c45;
+      --accent-hover: #17452f;
+      --accent-soft: #e6ede7;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+    a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--accent); }
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      background: var(--ink);
+      color: var(--surface);
+      padding: 10px 16px;
+      font-size: 14px;
+      text-decoration: none;
+      z-index: 100;
+    }
+    .skip-link:focus { left: 12px; color: var(--surface); }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+
+    header {
+      border-bottom: 1px solid var(--rule);
+      padding: 18px 0;
+    }
+    .bar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px 24px;
+      flex-wrap: wrap;
+    }
+    .wordmark {
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+    }
+    nav { display: flex; gap: 22px; font-size: 14px; flex-wrap: wrap; }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      padding: 6px 0;
+    }
+    nav a:hover { color: var(--ink); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 56px;
+      padding: 72px 0 64px;
+      align-items: start;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    h1 {
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-size: clamp(40px, 5vw, 62px);
+      line-height: 1.03;
+      letter-spacing: -0.025em;
+      font-weight: 400;
+      margin: 0 0 22px;
+      text-wrap: balance;
+    }
+    .lede { font-size: 19px; line-height: 1.55; color: #3b382f; max-width: 34ch; margin: 0 0 30px; }
+    .actions { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 2px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      transition: background-color 150ms ease-out;
+    }
+    .button:hover { background: var(--accent-hover); color: #ffffff; }
+    .text-link { font-size: 15px; padding: 10px 0; }
+
+    .artifact { border: 1px solid var(--rule); background: var(--surface); border-radius: 3px; min-width: 0; }
+    .artifact-head {
+      display: flex; justify-content: space-between; gap: 16px;
+      padding: 12px 16px; border-bottom: 1px solid var(--rule);
+      font-size: 12px; color: var(--muted); letter-spacing: 0.02em;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #e8e3d7; }
+    th { font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    td:first-child, th:first-child { padding-left: 16px; }
+    td:last-child, th:last-child { text-align: right; padding-right: 16px; }
+    tr:last-child td { border-bottom: 0; }
+    .shift { color: var(--accent); }
+    .off { color: var(--off); }
+    .artifact-foot { padding: 11px 16px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--muted); }
+
+    .proof {
+      display: flex; gap: 40px; align-items: baseline; padding: 22px 0;
+      border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: 14px;
+    }
+    .proof b { font-weight: 600; }
+    .proof span { color: var(--muted); }
+
+    section { padding: 64px 0; }
+    .section-label { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0 0 26px; }
+    h2 {
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-size: clamp(30px, 3.4vw, 40px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      margin: 0 0 18px;
+    }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .step { border-top: 1px solid var(--ink); padding-top: 16px; }
+    .step .num { font-size: 12px; color: var(--muted); letter-spacing: 0.1em; font-variant-numeric: tabular-nums; }
+    .step h3 { font-size: 18px; margin: 8px 0 8px; font-weight: 600; }
+    .step p { margin: 0; font-size: 15px; color: #454136; }
+
+    .split { display: grid; grid-template-columns: 1fr 1.25fr; gap: 56px; }
+    .spec { border-top: 1px solid var(--rule); margin: 0; }
+    .spec-row { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+    .spec-row dt { color: var(--muted); margin: 0; }
+    .spec-row dd { margin: 0; }
+
+    .price-box { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; border-top: 1px solid var(--ink); padding-top: 26px; }
+    .price { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 44px; letter-spacing: -0.02em; margin: 0; }
+    .price small { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 14px; letter-spacing: 0; color: var(--muted); }
+    .fine { font-size: 14px; color: var(--muted); }
+
+    .no-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+    .no-list li { padding: 12px 0 12px 26px; border-bottom: 1px solid var(--rule); position: relative; font-size: 15px; }
+    .no-list li::before { content: "-"; position: absolute; left: 0; color: var(--muted); }
+
+    .cta-band { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); background: var(--accent-soft); }
+    .cta-inner { display: flex; justify-content: space-between; align-items: end; gap: 32px; padding: 48px 0; }
+    .cta-inner h2 { margin: 0 0 8px; }
+    .cta-inner p { margin: 0; color: #2f3a31; font-size: 15px; }
+
+    footer { padding: 40px 0 56px; font-size: 13px; color: var(--muted); }
+    .foot-grid { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+
+    @media (max-width: 880px) {
+      .hero, .split, .price-box, .cta-inner { grid-template-columns: 1fr; display: grid; }
+      .hero { padding: 48px 0 40px; gap: 36px; }
+      section { padding: 48px 0; }
+      .steps { grid-template-columns: 1fr; }
+      .spec-row { grid-template-columns: 120px 1fr; gap: 12px; }
+      .proof { flex-wrap: wrap; gap: 16px 28px; }
+      .cta-inner { align-items: start; }
+    }
+
+    @media (max-width: 520px) {
+      .wrap { width: calc(100% - 32px); }
+      nav { gap: 16px; width: 100%; border-top: 1px solid var(--rule); padding-top: 8px; }
+      table { font-size: 11px; min-width: 400px; }
+      th, td { padding: 7px 6px; }
+      td:first-child, th:first-child { padding-left: 12px; }
+      .artifact-head { font-size: 11px; }
+      .spec-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .button { transition: none; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header>
+    <div class="wrap bar">
+      <a class="wordmark" href="#top">Roster</a>
+      <nav aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#price">Pricing</a>
+        <a href="#limits">What it won't do</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Staff scheduling for clinics</p>
+        <h1>The schedule that stops changing at 9pm.</h1>
+        <p class="lede">Roster builds next month's shifts from your opening hours, staff licences, and leave calendar. You approve it once. The team gets it on WhatsApp.</p>
+        <div class="actions">
+          <a class="button" href="#price">Build January's roster</a>
+          <a class="text-link" href="#how">See a sample week</a>
+        </div>
+      </div>
+
+      <div class="artifact" role="region" aria-label="Sample week roster for Klinik Sehat">
+        <div class="artifact-head">
+          <span>Week 12 · Klinik Sehat, Bandung</span>
+          <span>Draft 3 of 3</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Staff</th>
+                <th scope="col">Mon</th>
+                <th scope="col">Tue</th>
+                <th scope="col">Wed</th>
+                <th scope="col">Thu</th>
+                <th scope="col">Fri</th>
+                <th scope="col">Sat</th>
+                <th scope="col">Hrs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Rani (duty)</td>
+                <td class="shift">07-15</td>
+                <td class="shift">07-15</td>
+                <td class="off">Off</td>
+                <td class="shift">12-20</td>
+                <td class="shift">07-15</td>
+                <td class="shift">08-16</td>
+                <td>40</td>
+              </tr>
+              <tr>
+                <td>Budi</td>
+                <td class="shift">12-20</td>
+                <td class="shift">12-20</td>
+                <td class="shift">07-15</td>
+                <td class="off">Off</td>
+                <td class="shift">12-20</td>
+                <td class="shift">08-14</td>
+                <td>38</td>
+              </tr>
+              <tr>
+                <td>Sari</td>
+                <td class="off">Off</td>
+                <td class="shift">07-15</td>
+                <td class="shift">12-20</td>
+                <td class="shift">12-20</td>
+                <td class="shift">07-15</td>
+                <td class="off">Off</td>
+                <td>32</td>
+              </tr>
+              <tr>
+                <td>dr. Tan</td>
+                <td class="shift">09-13</td>
+                <td class="off">Off</td>
+                <td class="shift">09-13</td>
+                <td class="shift">15-19</td>
+                <td class="off">Off</td>
+                <td class="shift">09-13</td>
+                <td>16</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="artifact-foot">3 conflicts resolved · peak 40 hrs/staff · under the 48-hour cap</div>
+      </div>
+    </section>
+
+    <div class="proof">
+      <div><b>14 clinics</b> <span>in Bandung and Jakarta</span></div>
+      <div><b>380 staff</b> <span>on the roster</span></div>
+      <div><b>Since 2022</b> <span>same two builders</span></div>
+    </div>
+
+    <section id="how">
+      <p class="section-label">How it works</p>
+      <h2>Three inputs, one approval.</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="num">01</div>
+          <h3>Import the constraints</h3>
+          <p>Opening hours, each person's licence, leave, and the two shifts nobody wants. CSV or a photo of the whiteboard.</p>
+        </div>
+        <div class="step">
+          <div class="num">02</div>
+          <h3>Get a draft in 40 seconds</h3>
+          <p>Every shift is filled. Conflicts are listed by name, not hidden in a warning icon. Swap anyone by dragging.</p>
+        </div>
+        <div class="step">
+          <div class="num">03</div>
+          <h3>Approve once</h3>
+          <p>The roster goes out on WhatsApp and lands in each person's calendar. Change one shift later and only that person is messaged.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="split">
+        <div>
+          <p class="section-label">The details</p>
+          <h2>Built for a 12-person clinic, not a 12,000-person chain.</h2>
+          <p class="fine">Most scheduling tools are priced per seat and sold to HR departments. This one is priced per staff member and sold to the person who currently builds the roster in Excel at night.</p>
+        </div>
+        <dl class="spec">
+          <div class="spec-row"><dt>Setup</dt><dd>One CSV, about 20 minutes. We do the first one with you on a call.</dd></div>
+          <div class="spec-row"><dt>Rules</dt><dd>Max hours, rest between shifts, licence-to-room matching, Ramadan hours, public holidays.</dd></div>
+          <div class="spec-row"><dt>Output</dt><dd>WhatsApp message per person, PDF for the staff room, .ics calendar feed.</dd></div>
+          <div class="spec-row"><dt>Data</dt><dd>Stored in Singapore. Export anytime. Deleted 30 days after you cancel.</dd></div>
+          <div class="spec-row"><dt>Support</dt><dd>WhatsApp, answered by the person who wrote the scheduler.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="limits">
+      <div class="split">
+        <div>
+          <p class="section-label">Limits</p>
+          <h2>What it won't do.</h2>
+          <p class="fine">A short list, because the list of things it does is shorter than most product pages pretend.</p>
+        </div>
+        <ul class="no-list">
+          <li>No payroll. It exports hours; your accountant stays your accountant.</li>
+          <li>No patient records. Roster never sees a diagnosis.</li>
+          <li>No chat assistant. The scheduler is the product.</li>
+          <li>No mobile app. WhatsApp and a web page that works on a phone.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="price">
+      <p class="section-label">Pricing</p>
+      <div class="price-box">
+        <div>
+          <p class="price">Rp 25.000 <small>per staff member / month</small></p>
+          <p class="fine">Billed monthly. Minimum 5 staff. Cancel with one WhatsApp message.</p>
+        </div>
+        <div>
+          <p>Klinik Sehat pays Rp 350.000 a month for 14 people. The roster used to take Rani six hours across three evenings. Now it takes about twenty minutes, once.</p>
+          <div class="actions">
+            <a class="button" href="mailto:hello@roster.id?subject=January%20roster">Start with January</a>
+            <a class="text-link" href="mailto:hello@roster.id?subject=Sample%20week">Ask for a sample week</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="cta-band">
+    <div class="wrap cta-inner">
+      <div>
+        <h2>Send us next month's constraints.</h2>
+        <p>We'll build the first roster with you and send it back the same day.</p>
+      </div>
+      <a class="button" href="mailto:hello@roster.id">hello@roster.id</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap foot-grid">
+      <div>Roster · Bandung, Indonesia</div>
+      <div>
+        <a href="#how">How it works</a> · <a href="#price">Pricing</a> · <a href="#limits">Limits</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

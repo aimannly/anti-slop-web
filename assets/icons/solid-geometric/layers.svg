@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+  <path d="M12 3L21 7.8L12 12.6L3 7.8L12 3Z"/>
+  <path d="M3 11.7L12 16.5L21 11.7V13.9L12 18.7L3 13.9V11.7Z"/>
+  <path d="M3 15.8L12 20.6L21 15.8V18L12 22.8L3 18V15.8Z" transform="translate(0,-1)"/>
+</svg>

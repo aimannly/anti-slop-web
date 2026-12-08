@@ -1,0 +1,38 @@
+name: New rule or language pack proposal
+description: Propose a deterministic anti-slop rule (with positive example, false-positive guard, and fix hint).
+labels: ["enhancement", "rules"]
+body:
+  - type: input
+    id: rule_id
+    attributes:
+      label: Proposed rule ID & category
+      placeholder: e.g. copy.synergy (copy, medium) or copy.es.* (language pack)
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does this read as AI slop or broken craft?
+    validations:
+      required: true
+  - type: textarea
+    id: positive
+    attributes:
+      label: Positive examples (MUST trigger)
+      render: html
+    validations:
+      required: true
+  - type: textarea
+    id: negative
+    attributes:
+      label: Negative examples / false-positive guards (MUST NOT trigger)
+      render: html
+    validations:
+      required: true
+  - type: textarea
+    id: hint
+    attributes:
+      label: Concrete replacement hint shown to users
+      placeholder: Write one clear sentence explaining what to build or write instead.
+    validations:
+      required: true

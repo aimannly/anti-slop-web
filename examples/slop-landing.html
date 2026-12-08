@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>React App</title>
+  <style>
+    :root {
+      --purple: #7c3aed;
+      --violet: #8b5cf6;
+      --pink: #ec4899;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, sans-serif;
+      background: #0b0618;
+      color: #ffffff;
+    }
+    .hero {
+      padding: 140px 24px 120px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.55), transparent 45%),
+        linear-gradient(135deg, #2b0b5e 0%, #7c3aed 50%, #ec4899 100%);
+    }
+    .badge {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      line-height: 1.05;
+      margin: 0 auto 24px;
+      max-width: 900px;
+      background: linear-gradient(90deg, #ffffff, #e9d5ff, #f9a8d4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .sub {
+      font-size: 1.25rem;
+      color: rgba(255, 255, 255, 0.78);
+      max-width: 640px;
+      margin: 0 auto 36px;
+      text-align: center;
+    }
+    .cta {
+      display: inline-block;
+      padding: 16px 32px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #a855f7, #ec4899);
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 0 40px rgba(168, 85, 247, 0.65);
+    }
+    .logos {
+      text-align: center;
+      padding: 36px 24px;
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .features {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 24px 90px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .card {
+      padding: 36px 28px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(18px);
+      text-align: center;
+      box-shadow: 0 0 30px rgba(124, 58, 237, 0.35);
+    }
+    .card .icon { font-size: 34px; }
+    .card h3 { font-size: 1.2rem; margin: 14px 0 10px; }
+    .card p { color: rgba(255, 255, 255, 0.65); font-size: 0.95rem; line-height: 1.6; }
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 72px;
+      padding: 48px 24px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(124, 58, 237, 0.25), transparent);
+    }
+    .stat b { display: block; font-size: 2.6rem; background: linear-gradient(90deg, #c084fc, #f472b6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .stat span { font-size: 0.85rem; color: rgba(255, 255, 255, 0.6); }
+    .testimonials {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 60px 24px 100px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .quote {
+      border-radius: 24px;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(14px);
+    }
+    .quote p { color: rgba(255, 255, 255, 0.8); }
+    .quote small { color: rgba(255, 255, 255, 0.5); }
+    .stars { color: #fbbf24; letter-spacing: 4px; }
+    footer {
+      text-align: center;
+      padding: 60px 24px;
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    footer a { color: rgba(255, 255, 255, 0.55); text-decoration: none; margin: 0 10px; }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="badge">✨ AI-powered platform</div>
+    <h1>Supercharge your workflow with AI-powered insights</h1>
+    <p class="sub">In today's fast-paced world, teams need a seamless, cutting-edge solution to unlock their full potential and take productivity to the next level.</p>
+    <a class="cta" href="#">Get started free</a>
+    <a class="cta" href="#" style="background: transparent; box-shadow: none;">Learn more</a>
+  </section>
+
+  <section class="logos">
+    Trusted by 10,000+ teams worldwide
+  </section>
+
+  <section class="features">
+    <div class="card">
+      <div class="icon">🚀</div>
+      <h3>Lightning Fast</h3>
+      <p>Seamlessly automate your entire workflow with our revolutionary engine.</p>
+    </div>
+    <div class="card">
+      <div class="icon">💡</div>
+      <h3>Smart Insights</h3>
+      <p>Unlock actionable insights and empower your team to do more.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h3>Enterprise Ready</h3>
+      <p>Robust, end-to-end solution built for world-class organizations.</p>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><b>99.9%</b><span>Uptime guarantee</span></div>
+    <div class="stat"><b>10x</b><span>Faster workflows</span></div>
+    <div class="stat"><b>24/7</b><span>Support</span></div>
+  </section>
+
+  <section class="testimonials">
+    <div class="quote">
+      <div class="stars">★★★★★</div>
+      <p>"This platform completely transformed the way our team works. It's not just a tool, it's a game-changer."</p>
+      <small>Sarah M., CEO at Acme Corp</small>
+    </div>
+    <div class="quote">
+      <div class="stars">★★★★★</div>
+      <p>"We were able to elevate our operations and drive real results. Highly recommended!"</p>
+      <small>John Doe, Founder</small>
+    </div>
+  </section>
+
+  <section class="card" style="max-width: 1000px; margin: 0 auto 60px; padding: 48px;">
+    <h1 style="font-size: 2rem; margin-top: 0;">Ready to transform your business?</h1>
+    <p style="color: rgba(255,255,255,0.7);">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
+    <a class="cta" href="#">Start your free trial</a>
+  </section>
+
+  <footer>
+    <a href="#">Product</a>
+    <a href="#">Pricing</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+    <p>© 2025 Acme Inc. All rights reserved.</p>
+  </footer>
+</body>
+</html>

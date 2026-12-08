@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability (Private Report)
+    url: https://github.com/aimannly/anti-slop-web/security/advisories/new
+    about: Report security issues privately instead of opening a public issue.
+  - name: Contributing Guide
+    url: https://github.com/aimannly/anti-slop-web/blob/main/CONTRIBUTING.md
+    about: Read repository conventions and rule standards before submitting a PR.

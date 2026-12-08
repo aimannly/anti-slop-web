@@ -1,0 +1,122 @@
+name: "anti-slop-web linter"
+description: "Deterministic zero-dependency linter for AI-generated website cliches, WCAG 2.1 contrast, and redesign wiring preservation."
+branding:
+  icon: "check-circle"
+  color: "green"
+
+inputs:
+  paths:
+    description: "Space-separated files or directories to scan."
+    required: false
+    default: "."
+  min-score:
+    description: "Minimum passing score (0-100)."
+    required: false
+    default: "85"
+  lang:
+    description: "Copy rule language pack: auto, en, id, or all."
+    required: false
+    default: "auto"
+  format:
+    description: "Output format: text, json, markdown, or sarif."
+    required: false
+    default: "text"
+  check-contrast:
+    description: "Audit WCAG 2.1 AA contrast for resolvable CSS color pairs (true/false)."
+    required: false
+    default: "false"
+  per-file:
+    description: "Fail if any individual file drops below min-score (true/false)."
+    required: false
+    default: "false"
+  disable:
+    description: "Comma-separated rule IDs or globs to disable (e.g. css.purple,copy.id.*)."
+    required: false
+    default: ""
+  exclude:
+    description: "Comma-separated path globs to exclude."
+    required: false
+    default: ""
+  kept:
+    description: "Optional path to a --before snapshot JSON file to enforce wiring preservation."
+    required: false
+    default: ""
+  allow-drop:
+    description: "Comma-separated patterns approved for removal when using kept."
+    required: false
+    default: ""
+  sarif-file:
+    description: "Optional output file path when format is sarif (or to write report output)."
+    required: false
+    default: ""
+  python-version:
+    description: "Python version to configure."
+    required: false
+    default: "3.12"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Run slop_lint
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        INPUT_PATHS: ${{ inputs.paths }}
+        INPUT_MIN_SCORE: ${{ inputs.min-score }}
+        INPUT_LANG: ${{ inputs.lang }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_CHECK_CONTRAST: ${{ inputs.check-contrast }}
+        INPUT_PER_FILE: ${{ inputs.per-file }}
+        INPUT_DISABLE: ${{ inputs.disable }}
+        INPUT_EXCLUDE: ${{ inputs.exclude }}
+        INPUT_KEPT: ${{ inputs.kept }}
+        INPUT_ALLOW_DROP: ${{ inputs.allow-drop }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
+      run: |
+        python3 - << 'PY'
+        import os, shlex, subprocess, sys
+
+        script = os.path.join(os.environ["ACTION_PATH"], "scripts", "slop_lint.py")
+        cmd = [sys.executable, script]
+        cmd.extend(shlex.split(os.environ.get("INPUT_PATHS", ".") or "."))
+        cmd.extend(["--min-score", os.environ["INPUT_MIN_SCORE"]])
+        cmd.extend(["--lang", os.environ["INPUT_LANG"]])
+        cmd.extend(["--format", os.environ["INPUT_FORMAT"]])
+
+        if os.environ.get("INPUT_CHECK_CONTRAST", "").lower() == "true":
+            cmd.append("--check-contrast")
+        if os.environ.get("INPUT_PER_FILE", "").lower() == "true":
+            cmd.append("--per-file")
+
+        for item in os.environ.get("INPUT_DISABLE", "").split(","):
+            item = item.strip()
+            if item:
+                cmd.extend(["--disable", item])
+        for item in os.environ.get("INPUT_EXCLUDE", "").split(","):
+            item = item.strip()
+            if item:
+                cmd.extend(["--exclude", item])
+
+        kept = os.environ.get("INPUT_KEPT", "").strip()
+        if kept:
+            cmd.extend(["--kept", kept])
+        for item in os.environ.get("INPUT_ALLOW_DROP", "").split(","):
+            item = item.strip()
+            if item:
+                cmd.extend(["--allow-drop", item])
+
+        out_file = os.environ.get("INPUT_SARIF_FILE", "").strip()
+        if out_file:
+            proc = subprocess.run(cmd, capture_output=True, text=True)
+            with open(out_file, "w", encoding="utf-8") as fh:
+                fh.write(proc.stdout)
+            if proc.stderr:
+                sys.stderr.write(proc.stderr)
+            sys.exit(proc.returncode)
+        else:
+            sys.exit(subprocess.run(cmd).returncode)
+        PY

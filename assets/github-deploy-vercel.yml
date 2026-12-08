@@ -1,0 +1,44 @@
+# Copy this file to .github/workflows/deploy-vercel.yml in your website repo.
+# Add repository secrets: VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID.
+name: deploy-vercel
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # Uncomment if deploying a built framework app (Vite, Next.js, Astro)
+      # - run: npm ci && npm run build
+
+      - name: Anti-slop quality & contrast gate
+        run: python3 scripts/slop_lint.py . --min-score 85 --check-contrast
+
+      - name: Deploy preview (Pull Requests)
+        if: github.event_name == 'pull_request'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: python3 scripts/deploy_vercel.py . --skip-lint
+
+      - name: Deploy production (main)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: python3 scripts/deploy_vercel.py . --prod --skip-lint

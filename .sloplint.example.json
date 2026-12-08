@@ -1,0 +1,17 @@
+{
+  "min_score": 85,
+  "lang": "auto",
+  "check_contrast": true,
+  "per_file": false,
+  "fail_on": "critical",
+  "lint_code_blocks": false,
+  "disable": [],
+  "exclude": [
+    "**/legacy/**",
+    "**/vendor/**",
+    "tests/fixtures/**"
+  ],
+  "severity_override": {
+    "copy.ai-powered": "low"
+  }
+}
