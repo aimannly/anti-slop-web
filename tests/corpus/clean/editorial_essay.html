@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes on SQLite write contention - Maya Lin</title>
+  <style>
+    body { background: #faf8f5; color: #1c1917; font: 18px/1.65 Georgia, serif; max-width: 68ch; margin: 2rem auto; }
+    a { color: #7c2d12; }
+    a:focus-visible { outline: 2px solid #7c2d12; }
+  </style>
+</head>
+<body>
+  <header><nav aria-label="Site"><a href="/">Essays</a> <a href="/rss.xml">RSS</a></nav></header>
+  <main>
+    <h1>Notes on SQLite write contention under WAL mode</h1>
+    <p>Published 14 October 2026. On a 4-core NVMe node, busy_timeout=5000 eliminated 98% of SQLITE_BUSY errors during nightly imports.</p>
+    <h2>Benchmark setup</h2>
+    <p>Four worker processes inserted 120,000 rows each in batches of 500 transactions.</p>
+  </main>
+</body>
+</html>

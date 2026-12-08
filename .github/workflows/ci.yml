@@ -1,0 +1,60 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13", "3.14", "3.15"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Clean examples must pass lint and WCAG contrast
+        run: |
+          python scripts/slop_lint.py examples/clean-landing.html --min-score 95 --check-contrast
+          python scripts/slop_lint.py examples/clean-landing-id.html --min-score 95 --check-contrast
+          python scripts/slop_lint.py examples/clean-devtool.html --min-score 95 --check-contrast
+          python scripts/token_contrast.py examples/clean-landing.html examples/clean-landing-id.html examples/clean-devtool.html
+      - name: Slop examples must exit with code 1
+        run: |
+          for file in examples/slop-landing.html examples/slop-landing-id.html examples/slop-tailwind.html; do
+            set +e
+            python scripts/slop_lint.py "$file" --json > /dev/null
+            code=$?
+            set -e
+            if [ "$code" -ne 1 ]; then
+              echo "Expected exit code 1 for $file, got $code"
+              exit 1
+            fi
+          done
+      - name: Verify SARIF and Markdown output
+        run: |
+          python scripts/slop_lint.py examples/clean-landing.html --format markdown > /dev/null
+          python scripts/slop_lint.py examples/clean-landing.html --format sarif | python -c "import json, sys; d = json.load(sys.stdin); assert d['version'] == '2.1.0'"
+      - name: Verify redesign snapshot (--before / --kept)
+        run: |
+          python scripts/slop_lint.py examples/clean-landing.html --before /tmp/ci-before.json --quiet
+          python scripts/slop_lint.py examples/clean-landing.html --kept /tmp/ci-before.json --check-contrast --quiet
+          rm -f /tmp/ci-before.json
+      - name: Verify Vercel deploy helper (--dry-run)
+        run: |
+          mkdir -p /tmp/ci-site
+          cp examples/clean-landing.html /tmp/ci-site/index.html
+          python scripts/deploy_vercel.py /tmp/ci-site --dry-run --prod --domain roster.id --with-www --json > /dev/null
+          rm -rf /tmp/ci-site
+      - name: Verify DeepL helper (--dry-run) & zero OWNER placeholders
+        run: |
+          python scripts/translate_readme_deepl.py --dry-run
+          python scripts/init_repo.py --check
+      - name: Evaluate benchmark corpus
+        run: python scripts/eval_corpus.py

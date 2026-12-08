@@ -1,0 +1,38 @@
+name: Bug report
+description: Report a crash, incorrect exit code, broken CLI flag, or contrast calculation error.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the unexpected behavior and what you expected instead.
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command executed
+      placeholder: python3 scripts/slop_lint.py dist --min-score 85 --check-contrast
+    validations:
+      required: true
+  - type: textarea
+    id: snippet
+    attributes:
+      label: Minimal HTML / CSS / component sample
+      description: Paste the smallest snippet that reproduces the bug.
+      render: html
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version & OS
+      placeholder: Python 3.12 on Ubuntu 24.04 / macOS 15
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Actual output / traceback
+      render: text

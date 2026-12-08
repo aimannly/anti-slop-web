@@ -1,0 +1,51 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  package-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run full verification suite
+        run: make check-all && make clean
+      - name: Build clean skill archive
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          python3 - << 'PY'
+          import os, zipfile
+          from pathlib import Path
+
+          tag = os.environ["TAG"]
+          root = Path(".").resolve()
+          out = root / f"anti-slop-web-{tag}.zip"
+          skip_dirs = {".git", "__pycache__", ".venv", "venv", "node_modules"}
+
+          with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+              for path in sorted(root.rglob("*")):
+                  rel = path.relative_to(root)
+                  if any(part in skip_dirs for part in rel.parts):
+                      continue
+                  if path == out or path.suffix in {".pyc", ".pyo"} or not path.is_file():
+                      continue
+                  zf.write(path, (Path("anti-slop-web") / rel).as_posix())
+          print(f"Built {out.name} ({out.stat().st_size:,} bytes)")
+          PY
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" "anti-slop-web-${TAG}.zip" \
+            --title "anti-slop-web ${TAG}" \
+            --generate-notes

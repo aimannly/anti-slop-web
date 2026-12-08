@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Renew a residential parking permit - City of Bristol</title>
+  <style>
+    body { background: #ffffff; color: #0b0c0c; font: 19px/1.5 system-ui, sans-serif; margin: 0; }
+    a { color: #1d70b8; }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #0b0c0c; outline-offset: 2px; }
+    .btn { background: #00703c; color: #ffffff; border: 0; padding: 10px 18px; }
+  </style>
+</head>
+<body>
+  <header><nav aria-label="Primary"><a href="/permits">Permits</a> <a href="/fees">Fees</a></nav></header>
+  <main id="content">
+    <h1>Renew a residential parking permit</h1>
+    <p>Permits cost 56 GBP for 12 months for Band C vehicles. Processing takes 3 working days.</p>
+    <form action="/permits/renew" method="post">
+      <label for="reg">Vehicle registration number</label>
+      <input id="reg" name="reg" type="text" required>
+      <button class="btn" type="submit">Continue to payment</button>
+    </form>
+  </main>
+</body>
+</html>

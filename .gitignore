@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+node_modules/
+.venv/
+venv/
+slop-report.json
+slop.sarif
+dist/
+build/
+.coverage
+htmlcov/
+.slop-before.json
+*.slop-snapshot.json
+.vercel/
