@@ -7,7 +7,7 @@ import fnmatch
 import re
 from dataclasses import dataclass
 
-VERSION = "2.5.0"
+VERSION = "3.0.0"
 
 SEVERITY_ORDER = {"critical": 0, "high": 1, "medium": 2, "low": 3}
 SEVERITY_POINTS = {"critical": 15.0, "high": 5.0, "medium": 3.0, "low": 1.5}

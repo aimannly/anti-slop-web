@@ -13,8 +13,8 @@
 エージェントスキル、カスタム SVG アイコンシステム、決定論的リンター、WCAG 2.1 コントラスト監査、リデザイン保護機能、そして品質ゲート付き Vercel 自動デプロイツールを、外部依存ゼロの Python で実装しました。
 
 [![CI](https://github.com/aimannly/anti-slop-web/actions/workflows/ci.yml/badge.svg)](../../.github/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-2.5.0-1f5c45)](../../CHANGELOG.md)
-[![Lint Rules](https://img.shields.io/badge/rules-72%20lint%20%2B%206%20redesign-0f172a)](../../scripts/slop_lint.py)
+[![Version](https://img.shields.io/badge/version-2.6.0-1f5c45)](../../CHANGELOG.md)
+[![Lint Rules](https://img.shields.io/badge/rules-77%20lint%20%2B%206%20redesign-0f172a)](../../scripts/slop_lint.py)
 [![SVG Icons](https://img.shields.io/badge/custom%20SVGs-52-a63d20)](../../references/icon-system.md)
 [![Python](https://img.shields.io/badge/python-3.11%2B-1d4ed8)](../../scripts/slop_lint.py)
 [![Dependencies](https://img.shields.io/badge/dependencies-0-14532d)](../../scripts/slop_lint.py)
@@ -36,7 +36,7 @@ AI が生成する Web サイトは、主に 2 つのパターンに陥りがち
 ![ケース 1 Before / After：クリニック向けシフト管理 SaaS（0.0/100 → 100.0/100）](../before-after-clinic.png)
 
 <p align="center">
-  <em>ケース 1（英語・Kit A: Warm Paper &amp; Moss）— <a href="../../examples/slop-landing.html"><code>slop-landing.html</code></a>（<strong>0.0/100</strong>、検出 48 件）→ <a href="../../examples/clean-landing.html"><code>clean-landing.html</code></a>（<strong>100.0/100</strong>、検出 0 件、WCAG AA 28/28 合格）</em>
+  <em>ケース 1（英語・Kit A: Warm Paper &amp; Moss）— <a href="../../examples/slop-landing.html"><code>slop-landing.html</code></a>（<strong>0.0/100</strong>、検出 50 件）→ <a href="../../examples/clean-landing.html"><code>clean-landing.html</code></a>（<strong>100.0/100</strong>、検出 0 件、WCAG AA 28/28 合格）</em>
 </p>
 
 | ケース 2 · インドネシアのバイク整備工場（`lang="id"`、Kit B: Limestone & Terracotta） | ケース 3 · 開発者向け Webhook API（Tailwind、Kit C: Cool Chalk & Cobalt） |
@@ -55,7 +55,7 @@ AI が生成する Web サイトは、主に 2 つのパターンに陥りがち
 | 観点 | 通常の AI プロンプト（*「モダンなサイトを作って」*） | `anti-slop-web` 導入後 |
 |---|---|---|
 | ビジュアル設計 | 紫〜ピンクのグラデーション、`backdrop-blur`、発光シャドウ、`rounded-3xl` | WCAG 検証済み 6 種のドメイン別パレット（紫やベージュ一辺倒を回避） |
-| コピー品質 | 空虚な AI バズワード＋無効な `href="#"` リンク | プレーンテキストのコピーを先に作成。**72 の決定論的 EN/ID ルール**で常套句を遮断 |
+| コピー品質 | 空虚な AI バズワード＋無効な `href="#"` リンク | プレーンテキストのコピーを先に作成。**77 の決定論的 EN/ID ルール**で常套句を遮断 |
 | アイコン | キラキラ絵文字、ロケット、線幅のばらつき | **カスタム 24×24 SVG 48 種**（`currentColor` 対応 4 スタイル）＋スプライト |
 | アクセシビリティ | 低コントラスト文字、`:focus-visible` 欠落、モバイルナビ非表示 | **WCAG 2.1 AA コントラスト**自動監査（`--suggest`）＋フォーカス／モーション検査 |
 | リデザイン安全性 | 有効なルート、入力欄、クリックハンドラーを無言で削除 | **`--before` / `--kept`** スナップショットでリンク・フォーム・ハンドラー・`#id` を保護 |
@@ -118,7 +118,7 @@ python3 scripts/slop_lint.py examples/slop-landing-id.html --lang id
 # ブランドカラーが紫の場合は該当ルールのみ無効化、またはファイル単位で判定
 python3 scripts/slop_lint.py src --disable css.purple --per-file
 
-# 全 72 リントルール＋6 リデザイン保護ルールを表示
+# 全 77 リントルール＋6 リデザイン保護ルールを表示
 python3 scripts/slop_lint.py --list-rules
 
 # WCAG 2.1 コントラスト監査（単体実行・最も近い合格 HEX を提案）
@@ -189,7 +189,7 @@ DNS 設定表（`A` / `CNAME` / `TXT`、メール用 `MX` レコード保護）�
 ## GitHub Action として利用
 
 ```yaml
-- uses: aimannly/anti-slop-web@v2.5.0
+- uses: aimannly/anti-slop-web@v2.6.0
   with:
     paths: dist
     min-score: "85"

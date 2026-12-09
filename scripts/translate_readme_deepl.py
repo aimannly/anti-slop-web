@@ -28,7 +28,7 @@ import urllib.error
 import urllib.request
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
-VERSION = "2.5.0"
+VERSION = "3.0.0"
 
 FREE_API_URL = "https://api-free.deepl.com/v2/translate"
 PRO_API_URL = "https://api.deepl.com/v2/translate"

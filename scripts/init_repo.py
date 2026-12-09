@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 from typing import Sequence
 
-VERSION = "2.5.0"
+VERSION = "3.0.0"
 
 TARGET_FILES: tuple[str, ...] = (
     "README.md",

@@ -105,6 +105,56 @@ def _add_computed(
     _add(findings, doc, rule_id, cat, sev, msg, hint, line, excerpt, points, overrides=overrides)
 
 
+
+_PROOF_SOURCE_GUARD = re.compile(
+    r"(?:\b20\d\d\b|\bQ[1-4]\s+20\d\d\b|\bsince\s+\d{4}\b|\bas\s+of\s+|\b(?:annual\s+report|survey|census|audit|source:|status\s+page)\b|\bincluding\s+[A-Z][a-z]+|https?://)",
+    re.I,
+)
+_SPEED_METRIC_GUARD = re.compile(
+    r"(?:\b\d+(?:\.\d+)?\s*(?:ms|µs|us|ns|fps|mb/s|gb/s|req/s|ops/s|rps|qps)\b|\bp9[059]\b)",
+    re.I,
+)
+_SECURITY_STD_GUARD = re.compile(
+    r"(?:\bSOC\s*2\b|\bISO\s*27001\b|\bAES-?(?:128|256)\b|\bTLS\s*1\.[23]\b|\bHIPAA\b|\bPCI[-\s]?DSS\b|\bFedRAMP\b|\bFIPS\s*140\b)",
+    re.I,
+)
+
+
+def _containing_sentence(text: str, start: int, end: int) -> str:
+    left = max(text.rfind("\n", 0, start), text.rfind(".", 0, start), text.rfind("!", 0, start), text.rfind("?", 0, start))
+    right_candidates = [pos for ch in ("\n", ".", "!", "?") if (pos := text.find(ch, end)) != -1]
+    right = min(right_candidates) if right_candidates else len(text)
+    return text[left + 1 : right]
+
+
+
+_LABEL_COMPANY_NAME_RE = re.compile(r"<label\b[^>]*>[^<]*\bcompany\s+name\b[^<]*</label>", re.I | re.S)
+
+
+def _is_label_company_name(rule_id: str, doc: Doc, match_text: str, line: int) -> bool:
+    if rule_id != "copy.placeholder" or match_text.strip().lower() != "company name":
+        return False
+    raw_lines = doc.raw.splitlines()
+    if 1 <= line <= len(raw_lines):
+        snippet = "\n".join(raw_lines[max(0, line - 2) : min(len(raw_lines), line + 1)])
+        if _LABEL_COMPANY_NAME_RE.search(snippet):
+            return True
+    return False
+
+
+def _is_contextually_justified(rule_id: str, text: str, start: int, end: int) -> bool:
+    if rule_id not in ("proof.trusted-by", "copy.lightning-fast", "copy.bank-level"):
+        return False
+    sent = _containing_sentence(text, start, end)
+    if rule_id == "proof.trusted-by":
+        return bool(_PROOF_SOURCE_GUARD.search(sent))
+    if rule_id == "copy.lightning-fast":
+        return bool(_SPEED_METRIC_GUARD.search(sent))
+    if rule_id == "copy.bank-level":
+        return bool(_SECURITY_STD_GUARD.search(sent))
+    return False
+
+
 def _check_text(
     doc: Doc,
     findings: list[Finding],
@@ -119,7 +169,12 @@ def _check_text(
     for rule in RULES:
         if rule.scope != "text" or not rule.pattern or rule.lang not in active_langs:
             continue
-        matches = list(re.finditer(rule.pattern, text, rule.flags))
+        matches = [
+            m
+            for m in re.finditer(rule.pattern, text, rule.flags)
+            if not _is_contextually_justified(rule.id, text, m.start(), m.end())
+            and not _is_label_company_name(rule.id, doc, m.group(0), doc.text.line_at(m.start()))
+        ]
         if not matches:
             continue
         _, unit_pts = _sev_points(rule.severity, overrides or {}, rule.id)
@@ -366,7 +421,7 @@ def _check_counts(
             "css.center",
             center_lines[0],
             f"centered text used {len(center_lines)} times",
-            min(unit_pts * (len(center_lines) - 5), 9.0),
+            min(unit_pts * (len(center_lines) - 5), 6.0),
             overrides=overrides,
         )
 
@@ -394,7 +449,7 @@ def _check_counts(
     # 4. Motion without prefers-reduced-motion (full docs or stylesheets with @keyframes)
     has_motion = bool(
         re.search(
-            r"@keyframes\b|\banimation(?:-name)?\s*:|\bscroll-behavior\s*:\s*smooth\b",
+            r"@keyframes\b|\banimation(?:-name)?\s*:(?!\s*none\b)|\bscroll-behavior\s*:\s*smooth\b",
             css_joined,
             re.I,
         )
@@ -404,7 +459,7 @@ def _check_counts(
         motion_line = 1
         for start_line, css in doc.css:
             m = re.search(
-                r"@keyframes\b|\banimation(?:-name)?\s*:|\bscroll-behavior\s*:\s*smooth\b",
+                r"@keyframes\b|\banimation(?:-name)?\s*:(?!\s*none\b)|\bscroll-behavior\s*:\s*smooth\b",
                 css,
                 re.I,
             )
@@ -511,8 +566,17 @@ def _check_counts(
             )
 
     # ---------------- Markup & Component checks ----------------
-    imgs = [(a, l) for t, a, l in doc.tags if t == "img"]
-    missing_alt = [(a, l) for a, l in imgs if "alt" not in a]
+    missing_alt = []
+    for idx, (t, a, l) in enumerate(doc.tags):
+        if t != "img" or "alt" in a:
+            continue
+        if idx in doc.hidden_tags or idx in doc.labelled_link_imgs:
+            continue
+        role = a.get("role", "").strip().lower()
+        cls_tokens = set(a.get("class", "").split())
+        if role in {"presentation", "none"} or "hidden" in cls_tokens or "sr-only" in cls_tokens:
+            continue
+        missing_alt.append((a, l))
     if missing_alt:
         _, unit_pts = _sev_points("medium", overrides or {}, "a11y.img-alt")
         _add_computed(
@@ -521,7 +585,7 @@ def _check_counts(
             "a11y.img-alt",
             missing_alt[0][1],
             f"{len(missing_alt)} image(s) without alt",
-            min(unit_pts * len(missing_alt), 12.0),
+            min(unit_pts * len(missing_alt), 3.0),
             overrides=overrides,
         )
 
@@ -534,7 +598,13 @@ def _check_counts(
         href = attrs["href"].strip()
         low = href.lower()
         if low in {"", "#", "javascript:void(0)", "javascript:void(0);", "javascript:;"}:
-            dead_lines.append(line)
+            is_interactive_widget = (
+                bool(attrs.get("onclick", "").strip())
+                or attrs.get("role", "").strip().lower() in {"button", "menuitem", "tab"}
+                or any(k in attrs for k in ("aria-expanded", "aria-controls", "aria-haspopup", "aria-describedby"))
+            )
+            if not is_interactive_widget:
+                dead_lines.append(line)
         elif (
             doc.is_full_document
             and href.startswith("#")
@@ -554,7 +624,7 @@ def _check_counts(
             "structure.dead-links",
             dead_lines[0],
             f"{len(dead_lines)} dead link(s) (href=\"#\" / empty / javascript:void)",
-            min(unit_pts * len(dead_lines), 6.0),
+            min(unit_pts * len(dead_lines), 4.5),
             overrides=overrides,
         )
 
@@ -612,6 +682,8 @@ def _check_counts(
             continue
         if tag == "input" and attrs.get("type", "text").lower() in skip_input_types:
             continue
+        if idx in doc.hidden_tags:
+            continue
         inp_id = attrs.get("id", "")
         has_label = (
             idx in doc.wrapped_inputs
@@ -633,7 +705,7 @@ def _check_counts(
 
     # Emoji confetti with exact first line
     emoji_matches = list(EMOJI_RE.finditer(doc.text.text))
-    if len(emoji_matches) > 2:
+    if len(emoji_matches) > 3:
         _, unit_pts = _sev_points("medium", overrides or {}, "copy.emoji")
         first_line = doc.text.line_at(emoji_matches[0].start())
         _add_computed(
@@ -642,13 +714,19 @@ def _check_counts(
             "copy.emoji",
             first_line,
             f"{len(emoji_matches)} emoji in copy",
-            min(unit_pts * (len(emoji_matches) - 2), 9.0),
+            min(unit_pts * (len(emoji_matches) - 3), 9.0),
             overrides=overrides,
         )
 
-    # Rhetorical-question headlines
+    # Rhetorical-question headlines (always flag hero <h1>?; flag <h2>? only on marketing hooks)
+    _RHETORICAL_H2_RE = re.compile(
+        r"^(?:ready to|tired of|still |want to|looking for|need a|what if|why settle|can you|are you ready|siap |capek |lelah |masih |ingin |mau )",
+        re.I,
+    )
     for tag, text, line in doc.headings:
-        if tag in {"h1", "h2"} and text.endswith("?") and len(text) <= 90:
+        if not (text.endswith("?") and len(text) <= 90):
+            continue
+        if tag == "h1" or (tag == "h2" and _RHETORICAL_H2_RE.search(text.strip())):
             _add_computed(
                 findings,
                 doc,

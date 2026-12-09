@@ -22,9 +22,10 @@ from .rules_visual import (
 from .rules_copy import ID_SIGNAL_WORDS
 
 class _MarkupParser(HTMLParser):
-    def __init__(self, skip_code: bool = True) -> None:
+    def __init__(self, skip_code: bool = True, is_vue: bool = False) -> None:
         super().__init__(convert_charrefs=True)
         self.skip_code = skip_code
+        self.is_vue = is_vue
         self.parts: list[tuple[int, str]] = []
         self.tags: list[tuple[str, dict[str, str], int]] = []
         self.headings: list[tuple[str, str, int]] = []
@@ -33,10 +34,13 @@ class _MarkupParser(HTMLParser):
         self.ids: set[str] = set()
         self.label_fors: set[str] = set()
         self.wrapped_inputs: set[int] = set()
+        self.hidden_tags: set[int] = set()
+        self.labelled_link_imgs: set[int] = set()
 
         self._heading: list | None = None
         self._control: list | None = None
         self._nav_stack: list[tuple[int, list[str]]] = []
+        self._hidden_stack: list[str] = []
         self._label_depth = 0
         self._skip_depth = 0
 
@@ -45,11 +49,21 @@ class _MarkupParser(HTMLParser):
         line = self.getpos()[0]
         data = {k.lower(): (v if v is not None else "") for k, v in attrs}
         self.tags.append((tag, data, line))
+        tag_idx = len(self.tags) - 1
+
+        is_hidden_self = (
+            data.get("aria-hidden", "").strip().lower() == "true"
+            or "hidden" in data
+        )
+        if is_hidden_self:
+            self._hidden_stack.append(tag)
+        if self._hidden_stack:
+            self.hidden_tags.add(tag_idx)
 
         if data.get("id"):
             self.ids.add(data["id"])
 
-        if tag in {"title", "noscript", "template", "style", "script"}:
+        if tag in {"title", "noscript", "style", "script"} or (tag == "template" and not self.is_vue):
             self._skip_depth += 1
         elif self.skip_code and tag in {"code", "pre", "kbd", "samp"}:
             self._skip_depth += 1
@@ -70,6 +84,12 @@ class _MarkupParser(HTMLParser):
         elif tag == "img" and self._control is not None:
             if data.get("alt", "").strip():
                 self._control[4] = True
+            parent_attrs = self._control[1]
+            if (
+                parent_attrs.get("aria-label", "").strip()
+                or parent_attrs.get("aria-labelledby", "").strip()
+            ):
+                self.labelled_link_imgs.add(tag_idx)
 
         if tag == "nav":
             self._nav_stack.append((line, []))
@@ -77,12 +97,14 @@ class _MarkupParser(HTMLParser):
     def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         tag_l = tag.lower()
         self.handle_starttag(tag_l, attrs)
-        if tag_l in {"title", "noscript", "template", "style", "script"}:
+        if tag_l in {"title", "noscript", "style", "script"} or (tag_l == "template" and not self.is_vue):
             self._skip_depth = max(0, self._skip_depth - 1)
         elif self.skip_code and tag_l in {"code", "pre", "kbd", "samp"}:
             self._skip_depth = max(0, self._skip_depth - 1)
         if tag_l in {"a", "button"} and self._control is not None:
             self._flush_control()
+        if self._hidden_stack and self._hidden_stack[-1] == tag_l:
+            self._hidden_stack.pop()
 
     def _flush_control(self) -> None:
         if self._control is None:
@@ -96,7 +118,7 @@ class _MarkupParser(HTMLParser):
 
     def handle_endtag(self, tag: str) -> None:
         tag = tag.lower()
-        if tag in {"title", "noscript", "template", "style", "script"}:
+        if tag in {"title", "noscript", "style", "script"} or (tag == "template" and not self.is_vue):
             self._skip_depth = max(0, self._skip_depth - 1)
         elif self.skip_code and tag in {"code", "pre", "kbd", "samp"}:
             self._skip_depth = max(0, self._skip_depth - 1)
@@ -114,6 +136,9 @@ class _MarkupParser(HTMLParser):
 
         if tag == "nav" and self._nav_stack:
             self.nav_labels.append(self._nav_stack.pop())
+
+        if self._hidden_stack and self._hidden_stack[-1] == tag:
+            self._hidden_stack.pop()
 
     def handle_data(self, data: str) -> None:
         if not data.strip():
@@ -206,6 +231,8 @@ class Doc:
         self.ids: set[str] = set()
         self.label_fors: set[str] = set()
         self.wrapped_inputs: set[int] = set()
+        self.hidden_tags: set[int] = set()
+        self.labelled_link_imgs: set[int] = set()
         self.title = ""
         self.html_lang: str | None = None
         self.is_css = self.ext in CSS_EXT
@@ -281,7 +308,7 @@ class Doc:
         if self.is_jsx and mode == "document":
             self.is_full_document = True
 
-        parser = _MarkupParser(skip_code=skip_code)
+        parser = _MarkupParser(skip_code=skip_code, is_vue=(self.ext == ".vue"))
         try:
             parser.feed(cleaned)
             parser.close()
@@ -296,6 +323,8 @@ class Doc:
         self.ids = parser.ids
         self.label_fors = parser.label_fors
         self.wrapped_inputs = parser.wrapped_inputs
+        self.hidden_tags = parser.hidden_tags
+        self.labelled_link_imgs = parser.labelled_link_imgs
 
         for tag, attrs, line in parser.tags:
             style = attrs.get("style")

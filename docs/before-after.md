@@ -1,16 +1,16 @@
 # Before & After Showcase: AI Slop -> Professional Website
 
-Three end-to-end transformations built and verified offline using `anti-slop-web` v2.3.0. Each pair uses a **different industry, language/stack, and WCAG-verified colour kit** from [`references/design-tokens.md`](../references/design-tokens.md) to show that removing AI slop does **not** force every site into the same warm-beige template.
+Three end-to-end transformations built and verified offline using `anti-slop-web` v2.6.0. Each pair uses a **different industry, language/stack, and WCAG-verified color kit** from [`references/design-tokens.md`](../references/design-tokens.md) to show that removing AI slop does **not** force every site into the same warm-beige template.
 
 ## Summary scorecard
 
-| Case | Domain & language | Token kit | Before (`slop_lint.py`) | After (`slop_lint.py`) | WCAG 2.1 AA pairs |
+| Case | Domain & language | Token kit | Before (`slop_lint.py`) | After (`slop_lint.py --check-contrast`) | WCAG 2.1 AA pairs |
 |---|---|---|---|---|---|
-| **1. Roster** | Clinic staff scheduling (EN) | Kit A: Warm Paper & Moss | **0.0/100 (F)** · 48 findings (1 critical) | **100.0/100 (A)** · 0 findings | 28/28 pass |
-| **2. NotaBengkel** | Motorcycle workshop POS (ID) | Kit B: Limestone & Terracotta | **14.0/100 (F)** · 21 findings (1 critical) | **100.0/100 (A)** · 0 findings | 21/21 pass |
-| **3. HookLog** | Webhook relay & replay API (EN / Tailwind) | Kit C: Cool Chalk & Cobalt | **18.0/100 (F)** · 24 findings (1 critical) | **100.0/100 (A)** · 0 findings | 25/25 pass |
+| **1. Roster** | Clinic staff scheduling (EN) | Kit A: Warm Paper & Moss | **0.0/100 (F)** · 50 findings (1 critical) | **100.0/100 (A)** · 0 findings | 28/28 pass |
+| **2. NotaBengkel** | Motorcycle workshop POS (ID) | Kit B: Limestone & Terracotta | **9.0/100 (F)** · 23 findings (1 critical) | **100.0/100 (A)** · 0 findings | 21/21 pass |
+| **3. HookLog** | Webhook relay & replay API (EN / Tailwind) | Kit C: Cool Chalk & Cobalt | **11.0/100 (F)** · 26 findings (1 critical) | **100.0/100 (A)** · 0 findings | 25/25 pass |
 
-*(All scores reproduced locally via `python3 scripts/slop_lint.py <file> --check-contrast` and `python3 scripts/token_contrast.py <file>`.)*
+*(All scores reproduced locally on v2.6.0 via `python3 scripts/slop_lint.py <file>` for slop pages, `python3 scripts/slop_lint.py <file> --check-contrast` for clean pages, and `python3 scripts/token_contrast.py <file>`.)*
 
 ---
 
@@ -18,7 +18,7 @@ Three end-to-end transformations built and verified offline using `anti-slop-web
 
 ![Case 1 Before and After: Clinic Staff Scheduling SaaS](before-after-clinic.png)
 
-- **Before:** [`examples/slop-landing.html`](../examples/slop-landing.html) ([full screenshot](slop-landing.png)) - **0.0/100 (F)**, 48 findings (`copy -45`, `visual -32`, `structure -19`, `proof -11`, `a11y -1.5`).
+- **Before:** [`examples/slop-landing.html`](../examples/slop-landing.html) ([full screenshot](slop-landing.png)) - **0.0/100 (F)**, 50 findings (`copy -45`, `visual -32`, `structure -19`, `proof -14`, `a11y -1.5`; 51 findings with `--check-contrast`).
 - **After:** [`examples/clean-landing.html`](../examples/clean-landing.html) ([full screenshot](clean-landing.png)) - **100.0/100 (A)**, 0 findings, 28/28 WCAG AA pairs passing.
 - **Brief:** Clinic managers (10-40 staff) who build next month's shift roster in Excel at 9pm.
 - **Reference decisions borrowed (not surfaces):** Basecamp long-form + price letter, Stripe artifact beside claim (`48/16` scale, restrained `2-3px` radii), original warm paper/moss palette (`#f5f2ea` / `#1f5c45`).
@@ -37,7 +37,7 @@ Three end-to-end transformations built and verified offline using `anti-slop-web
 
 ![Case 2 Before and After: Motorcycle Workshop in Bahasa Indonesia](before-after-bengkel-id.png)
 
-- **Before:** [`examples/slop-landing-id.html`](../examples/slop-landing-id.html) ([full screenshot](slop-landing-id.png)) - **14.0/100 (F)**, 21 findings (`copy -45`, `structure -25`, `visual -11`, `proof -5`, incl. `copy.id.*`, `copy.id.mixed-register`, and critical `html.placeholder-img`).
+- **Before:** [`examples/slop-landing-id.html`](../examples/slop-landing-id.html) ([full screenshot](slop-landing-id.png)) - **9.0/100 (F)**, 23 findings (`copy -45`, `structure -25`, `visual -16`, `proof -5`, incl. `copy.id.*`, `copy.id.mixed-register`, and critical `html.placeholder-img`).
 - **After:** [`examples/clean-landing-id.html`](../examples/clean-landing-id.html) ([full screenshot](clean-landing-id.png)) - **100.0/100 (A)**, 0 findings, 21/21 WCAG AA pairs passing.
 - **Brief:** Independent motorcycle workshop owners (2-8 mechanics) still writing service receipts and oil stock in paper ledgers.
 - **Token kit:** Kit B — Limestone & Terracotta (`#f6f3ee` background, `#1f1a17` ink, `#a63d20` accent), completely distinct from Case 1.
@@ -56,7 +56,7 @@ Three end-to-end transformations built and verified offline using `anti-slop-web
 
 ![Case 3 Before and After: Developer Webhook API Tool](before-after-devtool.png)
 
-- **Before:** [`examples/slop-tailwind.html`](../examples/slop-tailwind.html) ([full screenshot](slop-tailwind.png)) - **18.0/100 (F)**, 24 findings (`copy -29`, `structure -25`, `visual -25`, `a11y -3`, caught directly from Tailwind utility classes without building CSS).
+- **Before:** [`examples/slop-tailwind.html`](../examples/slop-tailwind.html) ([full screenshot](slop-tailwind.png)) - **11.0/100 (F)**, 26 findings (`visual -32`, `copy -29`, `structure -25`, `a11y -3`, caught directly from Tailwind utility classes without building CSS).
 - **After:** [`examples/clean-devtool.html`](../examples/clean-devtool.html) ([full screenshot](clean-devtool.png)) - **100.0/100 (A)**, 0 findings, 25/25 WCAG AA pairs passing.
 - **Brief:** Backend engineers (2-20 person teams) debugging dropped Stripe/Midtrans webhooks in server logs.
 - **Token kit:** Kit C — Cool Chalk & Cobalt (`#f7f8fa` background, `#0f172a` ink, `#1d4ed8` accent, monospace console & code blocks).

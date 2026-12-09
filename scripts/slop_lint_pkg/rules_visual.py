@@ -30,7 +30,8 @@ VISUAL_CSS_RULES: list[Rule] = [
         r"|rgba?\(\s*(?:124\s*,\s*58\s*,\s*237|139\s*,\s*92\s*,\s*246|168\s*,\s*85\s*,\s*247|147\s*,\s*51\s*,\s*234|99\s*,\s*102\s*,\s*241|217\s*,\s*70\s*,\s*239|192\s*,\s*38\s*,\s*211|236\s*,\s*72\s*,\s*153|219\s*,\s*39\s*,\s*119)\b"
         r"|\b(violet|purple|indigo|fuchsia|pink)[- ]?(400|500|600|700)\b",
         scope="css",
-        max_points=18,
+        max_points=12,
+        cap_findings=3,
         lang="any",
     ),
     Rule(
@@ -50,7 +51,7 @@ VISUAL_CSS_RULES: list[Rule] = [
         "css.glow",
         "visual",
         "low",
-        r"(?:box-shadow\s*:\s*(?!inset)[^;]*?\b0(?:px)?\s+0(?:px)?\s+(?:[1-9]\d|[1-9]\d{2,})px|drop-shadow\(\s*0(?:px)?\s+0(?:px)?\s+(?:[1-9]\d|[1-9]\d{2,})px)",
+        "Diffuse neon glow shadow (0 0 >=10px blur).",
         "Shadows should describe elevation, not emit light. Use 0 1px 2px rgba(0,0,0,.08).",
         r"(?:box-shadow\s*:\s*(?!inset)[^;]*?\b0(?:px)?\s+0(?:px)?\s+(?:[1-9]\d|[1-9]\d{2,})px|drop-shadow\(\s*0(?:px)?\s+0(?:px)?\s+(?:[1-9]\d|[1-9]\d{2,})px)",
         scope="css",
@@ -100,7 +101,7 @@ COMPUTED_RULES: dict[str, tuple[str, str, str, str]] = {
     ),
     "structure.h1": (
         "structure",
-        "high",
+        "low",
         "A page needs exactly one <h1>.",
         "One <h1> states the page's job. Demote secondary display titles to <h2>.",
     ),
@@ -154,19 +155,19 @@ COMPUTED_RULES: dict[str, tuple[str, str, str, str]] = {
     ),
     "copy.generic-cta": (
         "copy",
-        "medium",
+        "low",
         'Generic CTA label ("Get started", "Learn more", "Click here", "Submit").',
         'Name the next concrete step instead (e.g. "Build January\'s roster", "See a sample week").',
     ),
     "copy.id.generic-cta": (
         "copy",
-        "medium",
+        "low",
         'Label tombol CTA generik ("Mulai sekarang", "Pelajari lebih lanjut", "Hubungi kami").',
         'Sebutkan langkah konkretnya (mis. "Kirim jadwal bulan Januari", "Lihat contoh laporan").',
     ),
     "copy.id.mixed-register": (
         "copy",
-        "medium",
+        "high",
         'Sapaan tidak konsisten: mencampur "Anda" (formal) dan "kamu" (kasual) di halaman yang sama.',
         "Pilih satu register sapaan dan gunakan konsisten di seluruh halaman.",
     ),

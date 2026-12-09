@@ -13,8 +13,8 @@
 에이전트 스킬, 커스텀 SVG 아이콘 시스템, 결정론적 린터, WCAG 2.1 대비 감사 도구, 리디자인 보호 안전장치, 품질 게이트 기반 Vercel 자동 배포 도구를 외부 의존성 없는 Python으로 구현했습니다.
 
 [![CI](https://github.com/aimannly/anti-slop-web/actions/workflows/ci.yml/badge.svg)](../../.github/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-2.5.0-1f5c45)](../../CHANGELOG.md)
-[![Lint Rules](https://img.shields.io/badge/rules-72%20lint%20%2B%206%20redesign-0f172a)](../../scripts/slop_lint.py)
+[![Version](https://img.shields.io/badge/version-2.6.0-1f5c45)](../../CHANGELOG.md)
+[![Lint Rules](https://img.shields.io/badge/rules-77%20lint%20%2B%206%20redesign-0f172a)](../../scripts/slop_lint.py)
 [![SVG Icons](https://img.shields.io/badge/custom%20SVGs-52-a63d20)](../../references/icon-system.md)
 [![Python](https://img.shields.io/badge/python-3.11%2B-1d4ed8)](../../scripts/slop_lint.py)
 [![Dependencies](https://img.shields.io/badge/dependencies-0-14532d)](../../scripts/slop_lint.py)
@@ -36,7 +36,7 @@ AI가 생성한 웹사이트는 흔히 두 가지 패턴으로 실패합니다. 
 ![사례 1 Before & After: 클리닉 근무표 관리 SaaS (0.0/100 → 100.0/100)](../before-after-clinic.png)
 
 <p align="center">
-  <em>사례 1(영어 · Kit A: Warm Paper &amp; Moss) — <a href="../../examples/slop-landing.html"><code>slop-landing.html</code></a>(<strong>0.0/100</strong>, 검출 48건) → <a href="../../examples/clean-landing.html"><code>clean-landing.html</code></a>(<strong>100.0/100</strong>, 검출 0건, WCAG AA 28/28 통과)</em>
+  <em>사례 1(영어 · Kit A: Warm Paper &amp; Moss) — <a href="../../examples/slop-landing.html"><code>slop-landing.html</code></a>(<strong>0.0/100</strong>, 검출 50건) → <a href="../../examples/clean-landing.html"><code>clean-landing.html</code></a>(<strong>100.0/100</strong>, 검출 0건, WCAG AA 28/28 통과)</em>
 </p>
 
 | 사례 2 · 인도네시아 오토바이 정비소(`lang="id"`, Kit B: Limestone & Terracotta) | 사례 3 · 개발자 Webhook API(Tailwind, Kit C: Cool Chalk & Cobalt) |
@@ -55,7 +55,7 @@ AI가 생성한 웹사이트는 흔히 두 가지 패턴으로 실패합니다. 
 | 항목 | 기본 AI 프롬프트(*"모던한 사이트 만들어 줘"*) | `anti-slop-web` 적용 시 |
 |---|---|---|
 | 시각 방향 | 보라/핑크 그라데이션, `backdrop-blur`, 글로우 그림자, `rounded-3xl` | WCAG 검증 업종별 6종 팔레트(보라·베이지 획일화 방지) |
-| 문구 품질 | 공허한 AI 유행어 + 무효한 `href="#"` 링크 | 일반 텍스트 카피 먼저 작성; **72개 결정론적 EN/ID 규칙**으로 상투어 차단 |
+| 문구 품질 | 공허한 AI 유행어 + 무효한 `href="#"` 링크 | 일반 텍스트 카피 먼저 작성; **77개 결정론적 EN/ID 규칙**으로 상투어 차단 |
 | 아이콘 | 반짝이 이모지, 로켓, 제각각인 선 두께 | **커스텀 24×24 SVG 48종**(단색/`currentColor` 4개 스타일) + 스프라이트 |
 | 접근성 | 저대비 텍스트, `:focus-visible` 누락, 모바일 메뉴 숨김 | 자동 **WCAG 2.1 AA 대비** 검사(`--suggest`) + 포커스/모션 게이트 |
 | 리디자인 안전성 | 정상 라우트, 입력 필드, 클릭 핸들러를 예고 없이 삭제 | **`--before` / `--kept`** 스냅샷으로 링크·폼·입력·핸들러·`#id` 보호 |
@@ -118,7 +118,7 @@ python3 scripts/slop_lint.py examples/slop-landing-id.html --lang id
 # 실제 브랜드 색상이 보라색이면 해당 규칙만 비활성화하거나 파일별로 기준 적용
 python3 scripts/slop_lint.py src --disable css.purple --per-file
 
-# 전체 72개 린트 규칙 + 6개 리디자인 보호 규칙 확인
+# 전체 77개 린트 규칙 + 6개 리디자인 보호 규칙 확인
 python3 scripts/slop_lint.py --list-rules
 
 # 단독 WCAG 2.1 대비 감사 및 가장 가까운 통과 HEX 제안
@@ -189,7 +189,7 @@ python3 scripts/deploy_vercel.py ./site --prod --kept .slop-before.json
 ## GitHub Action 사용
 
 ```yaml
-- uses: aimannly/anti-slop-web@v2.5.0
+- uses: aimannly/anti-slop-web@v2.6.0
   with:
     paths: dist
     min-score: "85"

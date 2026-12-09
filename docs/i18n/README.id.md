@@ -13,8 +13,8 @@
 Skill agen AI, sistem ikon SVG kustom, linter deterministik, auditor kontras WCAG 2.1, pengaman redesign, dan skrip deploy Vercel berpenjaga lint — ditulis dalam Python tanpa dependensi eksternal.
 
 [![CI](https://github.com/aimannly/anti-slop-web/actions/workflows/ci.yml/badge.svg)](../../.github/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-2.5.0-1f5c45)](../../CHANGELOG.md)
-[![Lint Rules](https://img.shields.io/badge/rules-72%20lint%20%2B%206%20redesign-0f172a)](../../scripts/slop_lint.py)
+[![Version](https://img.shields.io/badge/version-2.6.0-1f5c45)](../../CHANGELOG.md)
+[![Lint Rules](https://img.shields.io/badge/rules-77%20lint%20%2B%206%20redesign-0f172a)](../../scripts/slop_lint.py)
 [![SVG Icons](https://img.shields.io/badge/custom%20SVGs-52-a63d20)](../../references/icon-system.md)
 [![Python](https://img.shields.io/badge/python-3.11%2B-1d4ed8)](../../scripts/slop_lint.py)
 [![Dependencies](https://img.shields.io/badge/dependencies-0-14532d)](../../scripts/slop_lint.py)
@@ -36,7 +36,7 @@ Berikut perbandingan hasil dari *brief* yang sama persis **sebelum** dan **sesud
 ![Kasus 1 Before dan After: SaaS Penjadwalan Staf Klinik (0.0/100 menjadi 100.0/100)](../before-after-clinic.png)
 
 <p align="center">
-  <em>Kasus 1 (Bahasa Inggris · Kit A: Warm Paper &amp; Moss) — <a href="../../examples/slop-landing.html"><code>slop-landing.html</code></a> (<strong>0.0/100</strong>, 48 temuan) → <a href="../../examples/clean-landing.html"><code>clean-landing.html</code></a> (<strong>100.0/100</strong>, 0 temuan, 28/28 lulus WCAG AA)</em>
+  <em>Kasus 1 (Bahasa Inggris · Kit A: Warm Paper &amp; Moss) — <a href="../../examples/slop-landing.html"><code>slop-landing.html</code></a> (<strong>0.0/100</strong>, 50 temuan) → <a href="../../examples/clean-landing.html"><code>clean-landing.html</code></a> (<strong>100.0/100</strong>, 0 temuan, 28/28 lulus WCAG AA)</em>
 </p>
 
 | Kasus 2 · Bengkel Motor Indonesia (`lang="id"`, Kit B: Limestone & Terracotta) | Kasus 3 · API Webhook Developer (Tailwind, Kit C: Cool Chalk & Cobalt) |
@@ -55,7 +55,7 @@ Rincian lengkap, perbandingan *copy*, tangkapan layar penuh desktop, dan perinta
 | Aspek | Prompt AI bawaan (*"buatkan situs modern"*) | Dengan `anti-slop-web` |
 |---|---|---|
 | Arah visual | Gradasi ungu/merah muda, `backdrop-blur`, efek *glow*, `rounded-3xl` | 6 palet sesuai domain yang terverifikasi WCAG (tidak terjebak ungu atau krem monoton) |
-| Kualitas teks | Kata klise generik + tautan mati `href="#"` | Naskah teks polos lebih dulu; **72 aturan deterministik EN/ID** menyaring klise |
+| Kualitas teks | Kata klise generik + tautan mati `href="#"` | Naskah teks polos lebih dulu; **77 aturan deterministik EN/ID** menyaring klise |
 | Ikon | Emoji kilau, roket, ketebalan garis tidak seragam | **48 ikon SVG kustom 24×24** dalam 4 gaya monokrom/`currentColor` + *sprite* |
 | Aksesibilitas | Teks redup berkontras rendah, tanpa `:focus-visible`, navigasi seluler tersembunyi | Pemeriksa **kontras WCAG 2.1 AA** otomatis (`--suggest`) + gerbang fokus/gerak |
 | Keamanan redesign | Menghapus rute aktif, input, atau *event handler* tanpa pemberitahuan | Snapshot **`--before` / `--kept`** mengunci tautan, formulir, input, handler, dan `#id` |
@@ -118,7 +118,7 @@ python3 scripts/slop_lint.py examples/slop-landing-id.html --lang id
 # Nonaktifkan aturan untuk warna merek asli, atau cek ambang per berkas
 python3 scripts/slop_lint.py src --disable css.purple --per-file
 
-# Tampilkan seluruh 72 aturan lint + 6 aturan pengaman redesign
+# Tampilkan seluruh 77 aturan lint + 6 aturan pengaman redesign
 python3 scripts/slop_lint.py --list-rules
 
 # Auditor kontras WCAG 2.1 mandiri dengan saran hex terdekat yang lulus
@@ -191,7 +191,7 @@ Tabel konfigurasi DNS lengkap (`A` / `CNAME` / `TXT`, keamanan `MX` email) dan t
 Pasang [`action.yml`](../../action.yml) bawaan pada workflow repositori Anda:
 
 ```yaml
-- uses: aimannly/anti-slop-web@v2.5.0
+- uses: aimannly/anti-slop-web@v2.6.0
   with:
     paths: dist
     min-score: "85"

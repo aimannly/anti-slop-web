@@ -40,7 +40,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-VERSION = "2.5.0"
+VERSION = "3.0.0"
 HERE = Path(__file__).resolve().parent
 SLOP_LINT = HERE / "slop_lint.py"
 

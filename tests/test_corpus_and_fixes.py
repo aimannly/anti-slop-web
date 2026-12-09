@@ -125,12 +125,90 @@ class V24LinterLoopholeFixes(unittest.TestCase):
         self.assertNotIn("proof.stars", good_rules)
         self.assertNotIn("proof.first-name-testimonial", good_rules)
 
+    def test_unsourced_scale_claims_and_sourced_guard(self) -> None:
+        bad = (
+            '<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width">'
+            "<title>Growth</title></head><body><main><h1>Platform</h1>"
+            "<p>Join 50,000+ happy customers worldwide.</p>\n"
+            "<p>Built for 10,000+ teams and millions of users across thousands of companies.</p>"
+            "</main></body></html>"
+        )
+        good = (
+            '<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width">'
+            "<title>Growth</title></head><body><main><h1>Platform</h1>"
+            "<p>Used by 12,400 teams as of Q3 2026 according to our 2026 annual report.</p>"
+            "</main></body></html>"
+        )
+        bad_f = self._lint_text(bad)
+        good_f = self._lint_text(good)
+        hits = [f for f in bad_f if f.rule == "proof.trusted-by"]
+        self.assertGreaterEqual(len(hits), 2, bad_f)
+        self.assertTrue(hits[0].hint)
+        self.assertFalse(any(f.rule == "proof.trusted-by" for f in good_f), good_f)
+
+    def test_streamline_bank_level_lightning_fast_and_all_in_one_with_guards(self) -> None:
+        bad = (
+            '<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width">'
+            "<title>App</title></head><body><main><h1>All-in-one solution</h1>"
+            "<p>Streamline your workflow with lightning fast performance and bank-level security.</p>"
+            "</main></body></html>"
+        )
+        good = (
+            '<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width">'
+            "<title>Hardware</title></head><body><main><h1>All-in-one desktop PC</h1>"
+            "<p>Lightning fast 12 ms p95 query latency and bank-level security audited to SOC 2 Type II with AES-256.</p>"
+            "</main></body></html>"
+        )
+        bad_f = self._lint_text(bad)
+        good_f = self._lint_text(good)
+        bad_rules = {f.rule for f in bad_f}
+        for rid in ("copy.streamline", "copy.bank-level", "copy.lightning-fast", "copy.one-stop"):
+            self.assertIn(rid, bad_rules, bad_f)
+            self.assertTrue(next(f.hint for f in bad_f if f.rule == rid))
+        good_rules = {f.rule for f in good_f}
+        for rid in ("copy.streamline", "copy.bank-level", "copy.lightning-fast", "copy.one-stop"):
+            self.assertNotIn(rid, good_rules, good_f)
+
+    def test_indonesian_v26_rules_positive_and_false_positive_guard(self) -> None:
+        bad = (
+            '<!doctype html><html lang="id"><head><meta name="viewport" content="width=device-width">'
+            "<title>Produk</title></head><body><main>"
+            "<h1>Misi kami adalah mentransformasi masa depan kerja di Indonesia</h1>"
+            '<p>5/5 bintang "Cepat sekali dipakai!" — Budi, Pemilik</p>'
+            "</main></body></html>"
+        )
+        good = (
+            '<!doctype html><html lang="id"><head><meta name="viewport" content="width=device-width">'
+            "<title>Klinik</title></head><body><main>"
+            "<h1>Jadwal kerja perawat dan laporan harian klinik Anda</h1>"
+            '<p>"Memangkas waktu rekap sif dari 4 jam menjadi 25 menit." — drg. Maya Santoso, Klinik Melati Makassar</p>'
+            "</main></body></html>"
+        )
+        bad_f = self._lint_text(bad)
+        good_f = self._lint_text(good)
+        bad_rules = {f.rule for f in bad_f}
+        for rid in ("copy.id.misi-transformasi", "copy.id.masa-depan-kerja", "proof.first-name-testimonial"):
+            self.assertIn(rid, bad_rules, bad_f)
+            self.assertTrue(next(f.hint for f in bad_f if f.rule == rid))
+        good_rules = {f.rule for f in good_f}
+        for rid in ("copy.id.misi-transformasi", "copy.id.masa-depan-kerja", "proof.first-name-testimonial"):
+            self.assertNotIn(rid, good_rules, good_f)
+
+    def test_all_python_files_in_repo_parse_on_python_311(self) -> None:
+        py_files = sorted(
+            p for p in ROOT.rglob("*.py") if "__pycache__" not in p.parts
+        )
+        self.assertGreaterEqual(len(py_files), 15)
+        for py in py_files:
+            ast.parse(py.read_text(encoding="utf-8"), filename=str(py), feature_version=(3, 11))
+
 
 class CorpusEvaluationTests(unittest.TestCase):
     def test_benchmark_corpus_has_zero_fp_and_zero_fn(self) -> None:
         report = eval_corpus.evaluate_corpus(ROOT / "tests" / "corpus", min_score=85.0, check_contrast=True)
         self.assertGreaterEqual(report["counts"]["clean"], 20)
         self.assertGreaterEqual(report["counts"]["slop"], 20)
+        self.assertEqual(report["counts"]["fp"], 0, report["files"])
         self.assertGreaterEqual(report["metrics"]["precision"], 0.85, report["files"])
         self.assertGreaterEqual(report["metrics"]["recall"], 0.85, report["files"])
 

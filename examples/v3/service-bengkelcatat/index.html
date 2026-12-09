@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BengkelCatat — Kasir, SPK, dan Stok Suku Cadang Bengkel</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "BengkelCatat",
+    "description": "Aplikasi kasir, surat perintah kerja (SPK), dan pencatatan stok suku cadang untuk bengkel motor dan mobil skala 1-5 cabang di Indonesia.",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Paket Bengkel Tunggal",
+        "price": "149000",
+        "priceCurrency": "IDR",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "Paket Multi-Cabang",
+        "price": "349000",
+        "priceCurrency": "IDR",
+        "availability": "https://schema.org/InStock"
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #334155;
+      --border: #cbd5e1;
+      --accent: #0b3d91;
+      --accent-ink: #ffffff;
+      --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+    }
+    a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 64px;
+      padding: 12px 0;
+      gap: 12px 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 20px; font-size: 14px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .nav-links a:hover { color: var(--accent); }
+    .hero {
+      padding: 48px 0 40px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: start;
+    }
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 3.4vw, 42px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+    .lede {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 54ch;
+    }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent);
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      display: inline-block;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .fact-line {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .board {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .board-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .board-title { font-size: 13px; font-weight: 700; font-family: var(--font-mono); }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .board-foot {
+      padding: 10px 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--bg);
+    }
+    section { padding: 40px 0; border-top: 1px solid var(--border); }
+    h2 { margin: 0 0 14px; font-size: 24px; letter-spacing: -0.02em; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+    .calc-controls { display: flex; gap: 10px; align-items: center; margin: 14px 0; flex-wrap: wrap; }
+    .calc-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 16px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+    .price-big {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 800;
+      margin: 8px 0 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    blockquote {
+      margin: 0;
+      padding: 20px 24px;
+      background: var(--surface);
+      border-left: 4px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    blockquote p { margin: 0 0 10px; font-size: 16px; }
+    blockquote footer { font-size: 13.5px; color: var(--muted); }
+    .form-grid { display: grid; gap: 12px; max-width: 480px; }
+    label { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 4px; }
+    input[type="text"], input[type="tel"] {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .form-msg { margin-top: 10px; font-size: 13.5px; font-weight: 600; color: var(--accent); }
+    footer.site-foot {
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    @media (max-width: 860px) {
+      .hero, .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">BengkelCatat</a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#fitur">Fitur Nyata</a>
+        <a href="#harga">Harga</a>
+        <a href="#daftar">Coba 14 Hari</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <div class="hero">
+      <div>
+        <div class="brand-tag">BengkelCatat · Kasir &amp; SPK Bengkel</div>
+        <h1>Catat antrean servis, cetak SPK thermal, dan tutup buku sebelum jam 5 sore.</h1>
+        <p class="lede">Aplikasi kasir, surat perintah kerja (SPK), dan pencatatan stok suku cadang untuk bengkel motor dan mobil skala 1–5 cabang di Indonesia. Berjalan offline dengan printer Bluetooth 58mm/80mm.</p>
+        <div class="cta-row">
+          <a class="btn" href="#daftar">Mulai Uji Coba 14 Hari</a>
+          <a class="btn-secondary" href="#harga">Lihat Rincian Harga</a>
+        </div>
+        <p class="fact-line">Dipakai 184 bengkel aktif di 19 kota (per 1 Desember 2026) · Rata-rata cetak SPK + nota 38 detik · Uji coba 14 hari tanpa kartu kredit.</p>
+      </div>
+
+      <div class="board" data-sample="true" aria-label="Data contoh papan antrean SPK harian">
+        <div class="board-head">
+          <span class="board-title">Data Contoh SPK · 09 Des 2026</span>
+          <div class="tabs" role="tablist" aria-label="Filter status antrean">
+            <button type="button" class="tab-btn active" id="tab-all" data-filter="all">Semua (4)</button>
+            <button type="button" class="tab-btn" id="tab-part" data-filter="part">Menunggu Part (1)</button>
+            <button type="button" class="tab-btn" id="tab-done" data-filter="done">Selesai (1)</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Nopol</th><th>Pekerjaan</th><th>Status</th><th class="num">Estimasi</th></tr>
+            </thead>
+            <tbody id="spk-body">
+              <tr data-status="work"><td class="mono">DD 4821 XY</td><td>Servis CVT + Oli</td><td>Dikerjakan</td><td class="num">Rp185.000</td></tr>
+              <tr data-status="part"><td class="mono">B 2190 KLA</td><td>Ganti Kampas Rem</td><td>Menunggu Part</td><td class="num">Rp320.000</td></tr>
+              <tr data-status="work"><td class="mono">DE 1402 AB</td><td>Tune Up Injeksi</td><td>Dikerjakan</td><td class="num">Rp140.000</td></tr>
+              <tr data-status="done"><td class="mono">DD 7719 QA</td><td>Ganti Oli + Filter</td><td>Selesai</td><td class="num">Rp115.000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="board-foot" id="spk-summary">Menampilkan 4 SPK aktif · Cetak nota via Bluetooth thermal 58mm/80mm.</div>
+      </div>
+    </div>
+
+    <section id="fitur">
+      <h2>Yang sudah berjalan hari ini vs yang belum ada</h2>
+      <div class="two-col">
+        <div class="panel">
+          <h3>Sudah tersedia</h3>
+          <ul>
+            <li>Antrean servis harian berdasarkan nomor polisi dan estimasi jam selesai.</li>
+            <li>Cetak SPK dan nota servis lewat printer Bluetooth thermal 58mm/80mm.</li>
+            <li>Pengingat jadwal ganti oli otomatis ke WhatsApp pelanggan.</li>
+            <li>Mode kasir offline dengan sinkronisasi otomatis saat internet kembali.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Belum tersedia (transparan sejak awal)</h3>
+          <ul>
+            <li>Integrasi pajak e-Faktur otomatis.</li>
+            <li>Aplikasi mobile khusus pelanggan akhir (saat ini khusus staf bengkel).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="harga">
+      <h2>Harga transparan sesuai jumlah cabang</h2>
+      <div class="two-col">
+        <div class="panel">
+          <h3>Kalkulator Paket Bengkel</h3>
+          <p>Ubah jumlah cabang (1–5) untuk melihat biaya bulanan persis:</p>
+          <div class="calc-controls">
+            <button type="button" class="calc-btn" id="branch-dec" aria-label="Kurangi cabang">-</button>
+            <span class="mono" id="branch-count">1 cabang</span>
+            <button type="button" class="calc-btn" id="branch-inc" aria-label="Tambah cabang">+</button>
+          </div>
+          <div class="price-big" id="price-output">Rp149.000/bulan</div>
+          <p id="plan-desc">Paket Bengkel Tunggal Rp149.000/bulan (1 cabang, maks. 3 akun) · Paket Multi-Cabang Rp349.000/bulan per cabang (2–5 cabang, transfer stok antar-cabang).</p>
+        </div>
+        <div>
+          <blockquote>
+            <p>"Dulu tutup buku bengkel bisa sampai jam 9 malam karena cek bon kertas. Sekarang laporan harian sudah keluar sebelum bengkel tutup jam 5."</p>
+            <footer>— Hendra Kusuma, Pemilik Bengkel Maju Jaya Motor, Makassar (Okt 2026)</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="daftar">
+      <h2>Aktifkan uji coba 14 hari tanpa kartu kredit</h2>
+      <form id="trial-form" class="form-grid" novalidate>
+        <div>
+          <label for="workshop-name">Nama bengkel</label>
+          <input id="workshop-name" name="workshop_name" type="text" required>
+        </div>
+        <div>
+          <label for="wa-number">Nomor WhatsApp aktif</label>
+          <input id="wa-number" name="wa_number" type="tel" required>
+        </div>
+        <div>
+          <button type="submit" class="btn" id="submit-trial">Kirim Jadwal Aktivasi</button>
+        </div>
+        <div id="form-status" class="form-msg" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      PT Catat Servis Nusantara · halo@bengkelcatat.id · WhatsApp 0812-3400-8890 (Senin–Sabtu, 08:00–17:00 WITA).
+    </div>
+  </footer>
+
+  <script>
+    const rows = Array.from(document.querySelectorAll('#spk-body tr'));
+    const summaryEl = document.getElementById('spk-summary');
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        let visible = 0;
+        rows.forEach(r => {
+          const show = f === 'all' || r.dataset.status === f;
+          r.style.display = show ? '' : 'none';
+          if (show) visible += 1;
+        });
+        summaryEl.textContent = `Menampilkan ${visible} SPK aktif · Filter: ${btn.textContent}.`;
+      });
+    });
+
+    let branches = 1;
+    const countEl = document.getElementById('branch-count');
+    const priceEl = document.getElementById('price-output');
+    const descEl = document.getElementById('plan-desc');
+    function renderPrice() {
+      countEl.textContent = `${branches} cabang`;
+      if (branches === 1) {
+        priceEl.textContent = 'Rp149.000/bulan';
+        descEl.textContent = 'Paket Bengkel Tunggal · maks. 3 akun mekanik/kasir, cetak struk thermal 58mm/80mm.';
+      } else {
+        const total = (branches * 349000).toLocaleString('id-ID');
+        priceEl.textContent = `Rp${total}/bulan`;
+        descEl.textContent = `Paket Multi-Cabang (Rp349.000/bulan x ${branches} cabang) · transfer stok antar-cabang & laporan laba rugi harian.`;
+      }
+    }
+    document.getElementById('branch-inc').addEventListener('click', () => { if (branches < 5) { branches += 1; renderPrice(); } });
+    document.getElementById('branch-dec').addEventListener('click', () => { if (branches > 1) { branches -= 1; renderPrice(); } });
+
+    document.getElementById('trial-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('workshop-name').value.trim();
+      const wa = document.getElementById('wa-number').value.trim();
+      const out = document.getElementById('form-status');
+      if (!name || !wa) {
+        out.textContent = 'Isi nama bengkel dan nomor WhatsApp aktif terlebih dahulu.';
+        return;
+      }
+      out.textContent = `Permintaan aktivasi untuk ${name} dicatat. Tim akan menghubungi ${wa} di jam kerja WITA.`;
+    });
+  </script>
+</body>
+</html>

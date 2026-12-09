@@ -13,8 +13,8 @@
 Skill para agentes, sistema de iconos SVG personalizados, linter determinista, auditor de contraste WCAG 2.1, red de seguridad para rediseños y desplegador automático en Vercel con control de calidad — escrito en Python sin dependencias externas.
 
 [![CI](https://github.com/aimannly/anti-slop-web/actions/workflows/ci.yml/badge.svg)](../../.github/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-2.5.0-1f5c45)](../../CHANGELOG.md)
-[![Lint Rules](https://img.shields.io/badge/rules-72%20lint%20%2B%206%20redesign-0f172a)](../../scripts/slop_lint.py)
+[![Version](https://img.shields.io/badge/version-2.6.0-1f5c45)](../../CHANGELOG.md)
+[![Lint Rules](https://img.shields.io/badge/rules-77%20lint%20%2B%206%20redesign-0f172a)](../../scripts/slop_lint.py)
 [![SVG Icons](https://img.shields.io/badge/custom%20SVGs-52-a63d20)](../../references/icon-system.md)
 [![Python](https://img.shields.io/badge/python-3.11%2B-1d4ed8)](../../scripts/slop_lint.py)
 [![Dependencies](https://img.shields.io/badge/dependencies-0-14532d)](../../scripts/slop_lint.py)
@@ -36,7 +36,7 @@ Así lucen exactamente los mismos requisitos **antes** y **después** de aplicar
 ![Caso 1 Antes y Después: SaaS de gestión de turnos para clínicas (0.0/100 a 100.0/100)](../before-after-clinic.png)
 
 <p align="center">
-  <em>Caso 1 (Inglés · Kit A: Warm Paper &amp; Moss) — <a href="../../examples/slop-landing.html"><code>slop-landing.html</code></a> (<strong>0.0/100</strong>, 48 hallazgos) → <a href="../../examples/clean-landing.html"><code>clean-landing.html</code></a> (<strong>100.0/100</strong>, 0 hallazgos, 28/28 WCAG AA aprobados)</em>
+  <em>Caso 1 (Inglés · Kit A: Warm Paper &amp; Moss) — <a href="../../examples/slop-landing.html"><code>slop-landing.html</code></a> (<strong>0.0/100</strong>, 50 hallazgos) → <a href="../../examples/clean-landing.html"><code>clean-landing.html</code></a> (<strong>100.0/100</strong>, 0 hallazgos, 28/28 WCAG AA aprobados)</em>
 </p>
 
 | Caso 2 · Taller de motos en Indonesia (`lang="id"`, Kit B: Limestone & Terracotta) | Caso 3 · API de webhooks para desarrolladores (Tailwind, Kit C: Cool Chalk & Cobalt) |
@@ -55,7 +55,7 @@ Consulta el desglose completo, las diferencias de redacción, las capturas compl
 | Aspecto | Prompt de IA por defecto (*«haz un sitio moderno»*) | Con `anti-slop-web` |
 |---|---|---|
 | Dirección visual | Degradado púrpura/rosa, `backdrop-blur`, sombras brillantes, `rounded-3xl` | 6 paletas por sector verificadas bajo WCAG (sin monotonía púrpura ni beige) |
-| Calidad de textos | Clichés vacíos de IA + enlaces rotos `href="#"` | Borrador en texto plano primero; **72 reglas deterministas EN/ID** bloquean clichés |
+| Calidad de textos | Clichés vacíos de IA + enlaces rotos `href="#"` | Borrador en texto plano primero; **77 reglas deterministas EN/ID** bloquean clichés |
 | Iconos | Emojis de destellos, cohetes, grosores de trazo inconsistentes | **48 SVG personalizados de 24×24** en 4 familias `currentColor` + *sprite* |
 | Accesibilidad | Texto apagado de bajo contraste, sin `:focus-visible`, menú móvil oculto | Auditoría automática de **contraste WCAG 2.1 AA** (`--suggest`) + control de foco y movimiento |
 | Seguridad en rediseño | Elimina en silencio rutas activas, campos o manejadores de eventos | Instantáneas **`--before` / `--kept`** bloquean enlaces, formularios, campos, manejadores y `#id` |
@@ -118,7 +118,7 @@ python3 scripts/slop_lint.py examples/slop-landing-id.html --lang id
 # Desactivar una regla para colores de marca reales o validar cada archivo por separado
 python3 scripts/slop_lint.py src --disable css.purple --per-file
 
-# Listar las 72 reglas de análisis + 6 reglas de preservación de rediseño
+# Listar las 77 reglas de análisis + 6 reglas de preservación de rediseño
 python3 scripts/slop_lint.py --list-rules
 
 # Auditoría WCAG 2.1 independiente con sugerencias de color hexadecimal accesible
@@ -189,7 +189,7 @@ La tabla DNS completa (`A` / `CNAME` / `TXT`, protección de registros `MX` de c
 ## GitHub Action
 
 ```yaml
-- uses: aimannly/anti-slop-web@v2.5.0
+- uses: aimannly/anti-slop-web@v2.6.0
   with:
     paths: dist
     min-score: "85"

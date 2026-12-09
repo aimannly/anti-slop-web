@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KirimHook API — WhatsApp OTP, SMS Transaksional &amp; Webhook Relay Jakarta</title>
+  <meta name="description" content="API provider pengiriman OTP WhatsApp (Rp120/pesan), SMS transaksional (Rp240/pesan), dan replay webhook Midtrans/Xendit di region Jakarta (ap-southeast-3).">
+  <!-- Catatan produksi: seluruh domain .example (canonical, og:url, og:image, status.kirimhook.example, api.kirimhook.example, eng@kirimhook.example) adalah placeholder yang wajib diganti dengan domain produksi sebelum rilis. -->
+  <link rel="canonical" href="https://kirimhook.example/">
+  <meta property="og:title" content="KirimHook API — WhatsApp OTP, SMS Transaksional &amp; Webhook Relay Jakarta">
+  <meta property="og:description" content="REST API pengiriman OTP WhatsApp, auto-fallback SMS lokal, dan replay webhook HMAC-SHA256 di Jakarta dengan 1.000 kredit sandbox gratis.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kirimhook.example/">
+  <meta property="og:image" content="https://kirimhook.example/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KirimHook API — WhatsApp OTP, SMS Transaksional &amp; Webhook Relay Jakarta">
+  <meta name="twitter:description" content="REST API pengiriman OTP WhatsApp, auto-fallback SMS lokal, dan replay webhook HMAC-SHA256 di Jakarta dengan 1.000 kredit sandbox gratis.">
+  <meta name="twitter:image" content="https://kirimhook.example/og-image.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "KirimHook",
+    "description": "API provider pengiriman OTP WhatsApp, SMS transaksional, dan webhook replay di region Jakarta (ap-southeast-3).",
+    "offers": [
+      { "@type": "Offer", "name": "Pay-as-you-go WhatsApp Utility", "price": "120", "priceCurrency": "IDR", "availability": "https://schema.org/InStock" },
+      { "@type": "Offer", "name": "Pay-as-you-go SMS Transaksional", "price": "240", "priceCurrency": "IDR", "availability": "https://schema.org/InStock" },
+      { "@type": "Offer", "name": "Paket Growth", "price": "490000", "priceCurrency": "IDR", "availability": "https://schema.org/InStock" }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0e1111;
+      --surface: #171c1c;
+      --ink: #f4f7f5;
+      --muted: #cdd8d3;
+      --border: #2b3535;
+      --accent: #a3e635;
+      --accent-ink: #0e1111;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+    }
+    * { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: clip; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      overflow-wrap: break-word;
+    }
+    a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible, input:focus-visible, pre[tabindex="0"]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding: 10px 14px;
+      font-weight: 700;
+      z-index: 100;
+    }
+    .skip-link:focus { left: 12px; top: 12px; }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 62px;
+      padding: 8px 0;
+      gap: 4px 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 4px; font-size: 14px; align-items: center; flex-wrap: wrap; }
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 8px;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .hero {
+      padding: 40px 0 36px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 32px;
+      align-items: start;
+    }
+    .hero > *, .two-col > * { min-width: 0; }
+    .brand-lead {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0 0 10px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(24px, 3.2vw, 40px);
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+    }
+    .lede {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 15.5px;
+      max-width: 56ch;
+    }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-ghost {
+      display: inline-block;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .route-box {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .route-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 10px;
+    }
+    .route-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .route-steps li {
+      padding: 8px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-sm);
+    }
+    .route-steps strong { color: var(--ink); font-family: var(--font-mono); font-size: 13px; }
+    .sandbox {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      min-width: 0;
+    }
+    .sandbox-top {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      gap: 10px;
+    }
+    .sandbox-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .sandbox-label {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .tab-scroll-wrap {
+      position: relative;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .tab-scroll-wrap::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 32px;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(to right, rgba(23, 28, 28, 0), var(--surface) 88%);
+      transition: opacity 150ms ease;
+    }
+    .sdk-bar .tab-scroll-wrap::after {
+      background: linear-gradient(to right, rgba(14, 17, 17, 0), var(--bg) 88%);
+    }
+    .tab-scroll-wrap.has-more-right::after { opacity: 1; }
+    .pill-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+    .tab-scroll-wrap.has-more-right .pill-row { padding-right: 28px; }
+    .seg-btn {
+      min-height: 44px;
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      max-width: 100%;
+    }
+    .seg-btn[aria-selected="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+    .sdk-bar {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+    }
+    pre {
+      margin: 0;
+      padding: 14px;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+      background: var(--bg);
+      white-space: pre;
+    }
+    .sandbox-actions {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .resp-meta {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .resp-box {
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+      background: var(--surface);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    noscript .noscript-box {
+      display: block;
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    section { padding: 38px 0; border-top: 1px solid var(--border); }
+    h2 { margin: 0 0 16px; font-size: clamp(20px, 2.4vw, 26px); letter-spacing: -0.02em; }
+    .two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      min-width: 0;
+    }
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-family: var(--font-mono); font-size: 13px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .calc-bar { display: flex; gap: 10px; align-items: center; margin: 14px 0; flex-wrap: wrap; }
+    .calc-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .big-num {
+      font-family: var(--font-mono);
+      font-size: clamp(22px, 2.5vw, 28px);
+      font-weight: 700;
+      color: var(--accent);
+      margin: 6px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .muted { color: var(--muted); font-size: 14px; }
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--muted);
+    }
+    @media (max-width: 600px) {
+      .table-wrap { overflow-x: visible; }
+      table.endpoint-table,
+      table.endpoint-table tbody,
+      table.endpoint-table tr,
+      table.endpoint-table td { display: block; width: 100%; }
+      table.endpoint-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      table.endpoint-table tr {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 12px 14px;
+        margin-bottom: 12px;
+      }
+      table.endpoint-table td {
+        padding: 6px 0;
+        border-bottom: 0;
+        text-align: left;
+        white-space: normal;
+      }
+      table.endpoint-table td:first-child::before { display: none; }
+      table.endpoint-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 2px;
+      }
+    }
+    @media (max-width: 900px) {
+      .hero, .two-col { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#main-content">kirimhook<span>.api</span></a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#endpoints">Endpoint &amp; SDK</a>
+        <a href="#harga">Harga</a>
+        <a href="#cakupan">Batasan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap">
+    <div class="hero">
+      <div>
+        <p class="brand-lead">KirimHook · Jalur OTP &amp; Webhook Jakarta (ap-southeast-3)</p>
+        <h1>Kirim OTP WhatsApp, fallback SMS lokal, dan replay webhook gagal dari satu REST API.</h1>
+        <p class="lede">Dibuat untuk tim engineering Indonesia yang butuh pengiriman pesan transaksional dengan idempotency key bawaan, verifikasi HMAC-SHA256 untuk Midtrans dan Xendit, serta SDK resmi Node.js, Python, dan Go.</p>
+        <div class="cta-row">
+          <a class="btn" href="mailto:eng@kirimhook.example?subject=Aktivasi%201.000%20Kredit%20Sandbox%20KirimHook">Ambil 1.000 Kredit Sandbox</a>
+          <a class="btn-ghost" href="#endpoints">Lihat Spesifikasi Endpoint</a>
+        </div>
+
+        <div class="route-box" role="group" aria-label="Alur pengiriman dan failover KirimHook">
+          <p class="route-title">Alur eksekusi per request (latensi terukur <a href="https://status.kirimhook.example/latency-2026-11">42 ms p95, laporan status Nov 2026</a>):</p>
+          <ol class="route-steps">
+            <li><strong>1. POST /v1/whatsapp</strong> — kirim OTP WhatsApp Utility (Rp120/pesan) dengan <code>Idempotency-Key</code> anti-duplikat.</li>
+            <li><strong>2. Auto-Fallback /v1/sms</strong> — jika nomor tidak terdaftar WhatsApp, dialihkan ke SMS lokal (Rp240/pesan).</li>
+            <li><strong>3. Webhook HMAC-SHA256</strong> — status pengiriman &amp; replay Midtrans/Xendit disimpan 30 hari di Jakarta.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="sandbox" data-sample="true" aria-label="Contoh interaktif request dan response KirimHook API">
+        <div class="sandbox-top">
+          <div class="sandbox-head-row">
+            <span class="sandbox-label">Contoh Request / Response Sandbox</span>
+            <button type="button" class="seg-btn" id="btn-copy">Salin Kode</button>
+          </div>
+          <div class="tab-scroll-wrap"><div class="pill-row" role="tablist" aria-label="Pilih endpoint API">
+            <button type="button" class="seg-btn" id="ep-wa" role="tab" aria-selected="true" aria-controls="code-view" data-ep="wa">/v1/whatsapp</button>
+            <button type="button" class="seg-btn" id="ep-sms" role="tab" aria-selected="false" aria-controls="code-view" data-ep="sms">/v1/sms</button>
+            <button type="button" class="seg-btn" id="ep-wh" role="tab" aria-selected="false" aria-controls="code-view" data-ep="wh">/v1/webhooks/replay</button>
+          </div></div>
+        </div>
+        <div class="sdk-bar">
+          <div class="tab-scroll-wrap"><div class="pill-row" role="tablist" aria-label="Pilih bahasa SDK">
+            <button type="button" class="seg-btn" id="sdk-curl" role="tab" aria-selected="true" aria-controls="code-view" data-sdk="curl">cURL</button>
+            <button type="button" class="seg-btn" id="sdk-node" role="tab" aria-selected="false" aria-controls="code-view" data-sdk="node">Node.js</button>
+            <button type="button" class="seg-btn" id="sdk-py" role="tab" aria-selected="false" aria-controls="code-view" data-sdk="py">Python</button>
+          </div></div>
+        </div>
+        <pre id="code-view" role="tabpanel" tabindex="0" aria-label="Cuplikan kode request (geser horizontal untuk membaca penuh)"><code>curl -X POST https://api.kirimhook.example/v1/whatsapp \
+  -H "Authorization: Bearer $KH_KEY" \
+  -H "Idempotency-Key: otp-order-8821" \
+  -d '{"to":"+6281200008821","template":"otp_login","code":"482910"}'</code></pre>
+        <div class="sandbox-actions">
+          <button type="button" class="btn" id="btn-send-sim">Simulasi Kirim (200 OK)</button>
+          <span class="resp-meta" id="resp-meta">Siap diuji · ap-southeast-3</span>
+        </div>
+        <div class="resp-box" id="resp-body" role="status" aria-live="polite">{
+  "status": "idle",
+  "hint": "Klik Simulasi Kirim untuk melihat contoh respons JSON 200 OK lengkap tanpa terpotong."
+}</div>
+        <noscript>
+          <div class="noscript-box">
+            <strong>Mode tanpa JavaScript:</strong> Cuplikan cURL di atas siap dijalankan langsung. Endpoint tambahan: <code>POST /v1/sms</code> (Rp240/pesan) dan <code>POST /v1/webhooks/replay</code> (retensi 30 hari). Contoh respons 200 OK: <code>{"id":"msg_wa_01J9X","status":"queued","region":"ap-southeast-3","latency_ms":42}</code>.
+          </div>
+        </noscript>
+      </div>
+    </div>
+
+    <section id="endpoints">
+      <h2>Endpoint terpadu, SDK resmi, dan integrasi webhook</h2>
+      <div class="table-wrap">
+        <table class="endpoint-table" role="table">
+          <thead role="rowgroup">
+            <tr role="row"><th role="columnheader">Endpoint / Integrasi</th><th role="columnheader">Fungsi Nyata</th><th role="columnheader" class="num">Tarif / Batas</th></tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row"><td role="cell" class="brand" data-label="Endpoint / Integrasi">POST /v1/whatsapp</td><td role="cell" data-label="Fungsi Nyata">Kirim pesan WhatsApp Utility &amp; OTP dengan idempotency key</td><td role="cell" class="num" data-label="Tarif">Rp120/pesan</td></tr>
+            <tr role="row"><td role="cell" class="brand" data-label="Endpoint / Integrasi">POST /v1/sms</td><td role="cell" data-label="Fungsi Nyata">Fallback SMS transaksional lokal Indonesia</td><td role="cell" class="num" data-label="Tarif">Rp240/pesan</td></tr>
+            <tr role="row"><td role="cell" class="brand" data-label="Endpoint / Integrasi">POST /v1/webhooks/replay</td><td role="cell" data-label="Fungsi Nyata">Putar ulang webhook gagal (Midtrans &amp; Xendit, HMAC-SHA256)</td><td role="cell" class="num" data-label="Tarif">Retensi 30 hari</td></tr>
+            <tr role="row"><td role="cell" class="brand" data-label="Endpoint / Integrasi">SDK Resmi</td><td role="cell" data-label="Fungsi Nyata">Node.js, Python, dan Go (zero-config retry + backoff)</td><td role="cell" class="num" data-label="Tarif">200 req/detik (Growth)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="harga">
+      <h2>Harga transparan: bayar per pesan atau paket Growth</h2>
+      <div class="two-col">
+        <div class="panel">
+          <h3>Estimasi Biaya WhatsApp Utility</h3>
+          <p class="muted">Tarif dasar: Pay-as-you-go Rp120/pesan (tanpa langganan) atau Paket Growth Rp490.000/bulan (termasuk 5.000 pesan, 200 req/detik, retensi log 30 hari).</p>
+          <div class="calc-bar">
+            <button type="button" class="calc-btn" id="vol-dec" aria-label="Kurangi volume pesan">-</button>
+            <strong class="brand" id="vol-label">5.000 pesan/bulan</strong>
+            <button type="button" class="calc-btn" id="vol-inc" aria-label="Tambah volume pesan">+</button>
+          </div>
+          <div data-sample="true">
+            <div class="big-num" id="cost-output">Rp490.000/bulan</div>
+            <p class="muted" id="cost-note">Simulasi 5.000 pesan/bulan: Paket Growth Rp490.000/bulan (lebih hemat dibanding PAYG 5.000 × Rp120 = Rp600.000).</p>
+          </div>
+          <noscript>
+            <div class="noscript-box">
+              <strong>Tabel estimasi statis (tanpa JavaScript):</strong> 1.000 pesan = Rp120.000 (PAYG) · 5.000 pesan = Rp490.000 (Growth) · 10.000 pesan = Rp1.090.000 (Growth + kelebihan Rp120/pesan).
+            </div>
+          </noscript>
+        </div>
+        <div class="panel" id="cakupan">
+          <h3>Transparansi: yang sudah ada vs belum tersedia</h3>
+          <p><strong>Sudah tersedia hari ini:</strong> REST API WhatsApp Utility (Rp120/pesan), SMS Transaksional (Rp240/pesan), Webhook Replay Midtrans &amp; Xendit (HMAC-SHA256), SDK Node.js, Python, dan Go, serta 1.000 kredit sandbox gratis tanpa kartu kredit.</p>
+          <p class="muted"><strong>Belum tersedia:</strong> Voice call OTP (panggilan suara otomatis) dan region Eropa (eu-central-1).</p>
+          <a class="btn" href="mailto:eng@kirimhook.example?subject=Sandbox%20API%20Key">Minta API Key Sandbox</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">PT Kirim Jalur Data · KirimHook API · eng@kirimhook.example · Region Jakarta (ap-southeast-3).</div>
+  </footer>
+
+  <script>
+    const SNIPPETS = {
+      wa: {
+        curl: `curl -X POST https://api.kirimhook.example/v1/whatsapp \\\n  -H "Authorization: Bearer $KH_KEY" \\\n  -H "Idempotency-Key: otp-order-8821" \\\n  -d '{"to":"+6281200008821","template":"otp_login","code":"482910"}'`,
+        node: `import { KirimHook } from "kirimhook";\nconst kh = new KirimHook(process.env.KH_KEY);\nawait kh.whatsapp.send({\n  to: "+6281200008821",\n  template: "otp_login",\n  code: "482910",\n  idempotencyKey: "otp-order-8821"\n});`,
+        py: `import os\nfrom kirimhook import KirimHook\n\nkh = KirimHook(api_key=os.environ["KH_KEY"])\nres = kh.whatsapp.send(\n    to="+6281200008821",\n    template="otp_login",\n    code="482910",\n    idempotency_key="otp-order-8821",\n)`,
+        resp: {
+          id: "msg_wa_01J9X7K2M8",
+          status: "queued",
+          channel: "whatsapp_utility",
+          region: "ap-southeast-3",
+          idempotency_key: "otp-order-8821",
+          latency_ms: 42
+        }
+      },
+      sms: {
+        curl: `curl -X POST https://api.kirimhook.example/v1/sms \\\n  -H "Authorization: Bearer $KH_KEY" \\\n  -H "Idempotency-Key: sms-order-8822" \\\n  -d '{"to":"+6281200008821","text":"Kode masuk Anda: 482910 (berlaku 5 menit)"}'`,
+        node: `await kh.sms.send({\n  to: "+6281200008821",\n  text: "Kode masuk Anda: 482910 (berlaku 5 menit)",\n  idempotencyKey: "sms-order-8822"\n});`,
+        py: `import os\nfrom kirimhook import KirimHook\n\nkh = KirimHook(api_key=os.environ["KH_KEY"])\nres = kh.sms.send(\n    to="+6281200008821",\n    text="Kode masuk Anda: 482910 (berlaku 5 menit)",\n    idempotency_key="sms-order-8822",\n)`,
+        resp: {
+          id: "msg_sms_01J9Y4P9Q2",
+          status: "sent",
+          channel: "sms_transactional",
+          carrier_route: "id-domestic-direct",
+          region: "ap-southeast-3",
+          fallback_from: "whatsapp_unreachable",
+          latency_ms: 42
+        }
+      },
+      wh: {
+        curl: `curl -X POST https://api.kirimhook.example/v1/webhooks/replay \\\n  -H "Authorization: Bearer $KH_KEY" \\\n  -d '{"provider":"midtrans","http_status":502,"since":"2026-12-08T00:00:00Z"}'`,
+        node: `await kh.webhooks.replay({\n  provider: "midtrans",\n  httpStatus: 502,\n  since: "2026-12-08T00:00:00Z"\n});`,
+        py: `res = kh.webhooks.replay(\n    provider="midtrans",\n    http_status=502,\n    since="2026-12-08T00:00:00Z",\n)`,
+        resp: {
+          replayed_count: 14,
+          provider: "midtrans",
+          hmac_sha256_verified: true,
+          region: "ap-southeast-3",
+          retention_days: 30,
+          latency_ms: 42
+        }
+      }
+    };
+
+    let curEp = "wa";
+    let curSdk = "curl";
+    const codeView = document.getElementById("code-view");
+    const respMeta = document.getElementById("resp-meta");
+    const respBody = document.getElementById("resp-body");
+
+    function renderSnippet() {
+      codeView.textContent = SNIPPETS[curEp][curSdk];
+    }
+
+    function wireTabGroup(selector, onSelect) {
+      const tabs = Array.from(document.querySelectorAll(selector));
+      tabs.forEach((btn, idx) => {
+        btn.addEventListener("click", () => {
+          tabs.forEach(b => b.setAttribute("aria-selected", "false"));
+          btn.setAttribute("aria-selected", "true");
+          onSelect(btn);
+        });
+        btn.addEventListener("keydown", e => {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            const next = tabs[(idx + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+            next.focus();
+            next.click();
+          }
+        });
+      });
+    }
+
+    wireTabGroup("[data-ep]", btn => { curEp = btn.dataset.ep; renderSnippet(); });
+    wireTabGroup("[data-sdk]", btn => { curSdk = btn.dataset.sdk; renderSnippet(); });
+
+    document.getElementById("btn-send-sim").addEventListener("click", () => {
+      respMeta.textContent = `HTTP 200 OK · 42 ms · ${curEp.toUpperCase()} (${curSdk})`;
+      respBody.textContent = JSON.stringify(SNIPPETS[curEp].resp, null, 2);
+    });
+
+    document.getElementById("btn-copy").addEventListener("click", () => {
+      const btn = document.getElementById("btn-copy");
+      btn.textContent = "Tersalin";
+      setTimeout(() => { btn.textContent = "Salin Kode"; }, 1200);
+    });
+
+    const VOLUMES = [1000, 3000, 5000, 10000, 25000, 50000];
+    let vIdx = 2;
+    const volLabel = document.getElementById("vol-label");
+    const costOut = document.getElementById("cost-output");
+    const costNote = document.getElementById("cost-note");
+
+    function renderCost() {
+      const vol = VOLUMES[vIdx];
+      volLabel.textContent = `${vol.toLocaleString("id-ID")} pesan/bulan`;
+      const payg = vol * 120;
+      const growth = 490000 + Math.max(0, vol - 5000) * 120;
+      if (payg < growth) {
+        costOut.textContent = `Rp${payg.toLocaleString("id-ID")}/bulan`;
+        costNote.textContent = `Simulasi ${vol.toLocaleString("id-ID")} pesan/bulan: Pay-as-you-go Rp120/pesan (lebih hemat Rp${(growth - payg).toLocaleString("id-ID")} dibanding Paket Growth).`;
+      } else {
+        costOut.textContent = `Rp${growth.toLocaleString("id-ID")}/bulan`;
+        costNote.textContent = `Simulasi ${vol.toLocaleString("id-ID")} pesan/bulan: Paket Growth Rp490.000/bulan + kelebihan Rp120/pesan (lebih hemat Rp${(payg - growth).toLocaleString("id-ID")} dibanding PAYG Rp${payg.toLocaleString("id-ID")}; 200 req/detik).`;
+      }
+    }
+    document.getElementById("vol-inc").addEventListener("click", () => { if (vIdx < VOLUMES.length - 1) { vIdx += 1; renderCost(); } });
+    document.getElementById("vol-dec").addEventListener("click", () => { if (vIdx > 0) { vIdx -= 1; renderCost(); } });
+
+    function syncTabScrollHints() {
+      document.querySelectorAll(".tab-scroll-wrap").forEach(wrap => {
+        const row = wrap.querySelector(".pill-row");
+        if (!row) return;
+        const more = (row.scrollWidth - row.clientWidth - row.scrollLeft) > 2;
+        wrap.classList.toggle("has-more-right", more);
+      });
+    }
+    document.querySelectorAll(".tab-scroll-wrap .pill-row").forEach(row => {
+      row.addEventListener("scroll", syncTabScrollHints, { passive: true });
+    });
+    window.addEventListener("resize", syncTabScrollHints);
+    syncTabScrollHints();
+  </script>
+</body>
+</html>

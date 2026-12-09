@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Print Python version
+        run: python --version
       - name: Unit tests
         run: python -m unittest discover -s tests -v
       - name: Clean examples must pass lint and WCAG contrast
@@ -56,5 +58,7 @@ jobs:
         run: |
           python scripts/translate_readme_deepl.py --dry-run
           python scripts/init_repo.py --check
-      - name: Evaluate benchmark corpus
-        run: python scripts/eval_corpus.py
+      - name: Evaluate synthetic regression corpus & real-world holdout
+        run: |
+          python scripts/eval_corpus.py
+          python scripts/eval_corpus.py --corpus tests/corpus_realworld

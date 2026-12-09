@@ -13,8 +13,8 @@
 面向 AI 智能体的网站设计技能、自定义 SVG 图标系统、确定性静态检查器、WCAG 2.1 对比度审计工具、重构保护机制以及带质量门禁的 Vercel 自动部署工具——完全基于零依赖 Python 编写。
 
 [![CI](https://github.com/aimannly/anti-slop-web/actions/workflows/ci.yml/badge.svg)](../../.github/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-2.5.0-1f5c45)](../../CHANGELOG.md)
-[![Lint Rules](https://img.shields.io/badge/rules-72%20lint%20%2B%206%20redesign-0f172a)](../../scripts/slop_lint.py)
+[![Version](https://img.shields.io/badge/version-2.6.0-1f5c45)](../../CHANGELOG.md)
+[![Lint Rules](https://img.shields.io/badge/rules-77%20lint%20%2B%206%20redesign-0f172a)](../../scripts/slop_lint.py)
 [![SVG Icons](https://img.shields.io/badge/custom%20SVGs-52-a63d20)](../../references/icon-system.md)
 [![Python](https://img.shields.io/badge/python-3.11%2B-1d4ed8)](../../scripts/slop_lint.py)
 [![Dependencies](https://img.shields.io/badge/dependencies-0-14532d)](../../scripts/slop_lint.py)
@@ -36,7 +36,7 @@ AI 生成的网站通常有两种可预测的通病：**经典模板味**（紫�
 ![案例 1 改造前后对比：诊所员工排班 SaaS（0.0/100 提升至 100.0/100）](../before-after-clinic.png)
 
 <p align="center">
-  <em>案例 1（英文 · Kit A：Warm Paper &amp; Moss）—— <a href="../../examples/slop-landing.html"><code>slop-landing.html</code></a>（<strong>0.0/100</strong>，48 项问题）→ <a href="../../examples/clean-landing.html"><code>clean-landing.html</code></a>（<strong>100.0/100</strong>，0 项问题，28/28 项通过 WCAG AA）</em>
+  <em>案例 1（英文 · Kit A：Warm Paper &amp; Moss）—— <a href="../../examples/slop-landing.html"><code>slop-landing.html</code></a>（<strong>0.0/100</strong>，50 项问题）→ <a href="../../examples/clean-landing.html"><code>clean-landing.html</code></a>（<strong>100.0/100</strong>，0 项问题，28/28 项通过 WCAG AA）</em>
 </p>
 
 | 案例 2 · 印尼摩托车维修店（`lang="id"`，Kit B：Limestone & Terracotta） | 案例 3 · 开发者 Webhook API（Tailwind，Kit C：Cool Chalk & Cobalt） |
@@ -55,7 +55,7 @@ AI 生成的网站通常有两种可预测的通病：**经典模板味**（紫�
 | 维度 | 默认 AI 提示词（*“做一个现代网站”*） | 使用 `anti-slop-web` |
 |---|---|---|
 | 视觉方向 | 紫粉渐变、`backdrop-blur`、霓虹发光阴影、`rounded-3xl` | 6 套通过 WCAG 校验的行业配色（不陷入紫色或单调米色） |
-| 文案质量 | 空洞的 AI 营销套话 + 无效的 `href="#"` 链接 | 先写纯文本 copy deck；**72 条确定性英/印尼语规则**拦截陈词滥调 |
+| 文案质量 | 空洞的 AI 营销套话 + 无效的 `href="#"` 链接 | 先写纯文本 copy deck；**77 条确定性英/印尼语规则**拦截陈词滥调 |
 | 图标系统 | 闪烁表情符号、火箭图标、描边粗细不统一 | **48 个自定义 24×24 SVG 图标**（4 套单色/`currentColor` 风格）+ 雪碧图 |
 | 无障碍性 | 低对比度浅灰文字、缺少 `:focus-visible`、隐藏移动端导航 | 自动 **WCAG 2.1 AA 对比度**检查（`--suggest`）+ 焦点与减弱动效门禁 |
 | 重构安全 | 悄悄删掉有效路由、表单输入框或点击事件处理器 | **`--before` / `--kept`** 快照锁定链接、表单、输入框、事件处理器与 `#id` |
@@ -118,7 +118,7 @@ python3 scripts/slop_lint.py examples/slop-landing-id.html --lang id
 # 若品牌主色本身为紫色可单独关闭规则，或按单文件卡控分数
 python3 scripts/slop_lint.py src --disable css.purple --per-file
 
-# 查看全部 72 条检查规则 + 6 条重构保护规则
+# 查看全部 77 条检查规则 + 6 条重构保护规则
 python3 scripts/slop_lint.py --list-rules
 
 # 独立 WCAG 2.1 对比度审计并推荐最接近的合规 HEX 色值
@@ -189,7 +189,7 @@ python3 scripts/deploy_vercel.py ./site --prod --kept .slop-before.json
 ## 作为 GitHub Action 使用
 
 ```yaml
-- uses: aimannly/anti-slop-web@v2.5.0
+- uses: aimannly/anti-slop-web@v2.6.0
   with:
     paths: dist
     min-score: "85"

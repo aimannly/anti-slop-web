@@ -25,7 +25,7 @@ if str(_HERE) not in sys.path:
 
 import slop_lint  # noqa: E402
 
-VERSION = "2.5.0"
+VERSION = "3.0.0"
 
 
 def evaluate_corpus(
@@ -149,6 +149,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     except FileNotFoundError as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
+
+    total_files = report["counts"]["clean"] + report["counts"]["slop"]
+    if total_files == 0:
+        report["status"] = "empty"
+        if args.json:
+            print(json.dumps(report, indent=2))
+        else:
+            print(f"anti-slop-web corpus eval {VERSION} ({report['corpus']})")
+            print("  Status: EMPTY (0 clean, 0 slop). Populate real-world HTML pages and log them in SOURCES.md.")
+        return 0
 
     if args.json:
         print(json.dumps(report, indent=2))

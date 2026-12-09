@@ -1,4 +1,4 @@
-.PHONY: test lint contrast demo deploy-check translate-check eval-corpus check-all clean
+.PHONY: test lint contrast demo deploy-check translate-check eval-corpus eval-realworld check-all clean
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -25,6 +25,9 @@ translate-check:
 
 eval-corpus:
 	python3 scripts/eval_corpus.py
+
+eval-realworld:
+	python3 scripts/eval_corpus.py --corpus tests/corpus_realworld
 
 check-all: test lint contrast deploy-check translate-check eval-corpus
 

@@ -164,3 +164,25 @@ Deployment is intentionally separated so routine UI/design tasks do not load dep
 - Six-line brief, copy deck, and (when studying references) `DESIGN.md` match the shipped page.
 - All links, internal `#id` anchors, images, and form actions resolve (for redesigns, `--kept .slop-before.json` passes with zero unplanned drops).
 - Verified at 360px, 768px, and 1440px with usable mobile navigation, visible `:focus-visible` states, and honored `prefers-reduced-motion`.
+
+## v3.0.0 Modular Skills, Contracts, & Verified Reference Builds
+
+For multi-step production builds, pair this entrypoint with the modular skills under `skills/`:
+
+- `skills/anti-slop-core/SKILL.md`: 3-tier rules, `FACTS.md` / `DESIGN.md` / `SPRINT_CONTRACT.md` workflow, and Layer 0 gate (`--design`, `--facts`, `--check-contrast`, `--check-agent-read`, `--check-code`).
+- `skills/anti-slop-ui/SKILL.md`: `scripts/deal.py`, mobile `<pre tabindex="0">` horizontal code scroll, non-wrapping tab bars with right-edge fade hints, `>=44px` touch targets, `<=600px` stacked ARIA tables, font honesty (self-host `.woff2` or system stack), `color-scheme: dark` + dark scrollbars, and `<noscript>`/`prefers-reduced-motion` fallbacks.
+- `skills/anti-slop-copy/SKILL.md`: EN/ID anti-slop copy, actionable CTAs, sourced metrics, initial-HTML *Agent Read* parity, and SEO/OG/Twitter share metadata (`og:image` `1200x630`).
+- `skills/anti-slop-eval/SKILL.md`: Independent Evaluator protocol across `320`-`1920px`, keyboard Tab/Arrow checks, `200%` zoom, No-JS, APCA smallest-text contrast, and honest Swap Test.
+
+Study all three Chromium-verified reference builds in `examples/v3/` (never anchor on a single vertical):
+
+- `examples/v3/api-provider-kirimhook/` (Dark Software API Provider + `og-image.png`)
+- `examples/v3/service-bengkelcatat/` (Light Indonesian Service SaaS)
+- `examples/v3/tech-meterlab/` (Dark Technical Audio Tool)
+
+## Real User Critique & Non-Regression Protocol
+When responding to a user's visual or UX critique, never patch blindly or ship a screenshot with a known defect:
+
+1. Pinpoint the exact selector and DOM bounding box (`scripts/browser_gate.py` checks mobile edge gutters `>= 4px`, clipped tables/containers, and bloated mobile sticky headers).
+2. Patch only the targeted selector block (never blind first-match string replacement).
+3. Re-run `slop_lint.py --kept` + `browser_gate.py` AND inspect the fresh screenshots yourself before replying; loop until every critiqued issue is resolved with zero regressions.

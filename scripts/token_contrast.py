@@ -23,7 +23,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-VERSION = "2.5.0"
+VERSION = "3.0.0"
 
 NAMED_COLORS: dict[str, tuple[int, int, int, float]] = {
     "black": (0, 0, 0, 1.0),
@@ -179,6 +179,44 @@ def contrast_ratio(fg: tuple[int, int, int], bg: tuple[int, int, int]) -> float:
     return (hi + 0.05) / (lo + 0.05)
 
 
+
+def apca_luminance(rgb: tuple[int, int, int]) -> float:
+    """APCA 0.0.98G-4g perceptual screen luminance Y with black soft-clamp."""
+    r = (rgb[0] / 255.0) ** 2.4
+    g = (rgb[1] / 255.0) ** 2.4
+    b = (rgb[2] / 255.0) ** 2.4
+    y = 0.2126729 * r + 0.7151522 * g + 0.0721750 * b
+    if y < 0.022:
+        y += (0.022 - y) ** 1.414
+    return y
+
+
+def apca_contrast(fg: tuple[int, int, int], bg: tuple[int, int, int]) -> float:
+    """Compute signed APCA Lc value (-108 to +106). Positive = dark on light, negative = light on dark."""
+    y_txt = apca_luminance(fg)
+    y_bg = apca_luminance(bg)
+    if abs(y_bg - y_txt) < 0.0005:
+        return 0.0
+    if y_bg > y_txt:
+        sapc = (y_bg ** 0.56 - y_txt ** 0.57) * 1.14
+        if sapc < 0.1:
+            return 0.0
+        return (sapc - 0.027) * 100.0
+    sapc = (y_bg ** 0.65 - y_txt ** 0.62) * 1.14
+    if sapc > -0.1:
+        return 0.0
+    return (sapc + 0.027) * 100.0
+
+
+def apca_target_lc(decls: dict[str, str], selector: str, large_text: bool) -> float:
+    """Return minimum |Lc| target based on font-size/weight (Bronze Simple Mode)."""
+    fw = decls.get("font-weight", "").strip().lower()
+    is_bold = fw in {"bold", "bolder", "600", "700", "800", "900"} or (fw.isdigit() and int(fw) >= 600)
+    if large_text:
+        return 45.0 if is_bold else 60.0
+    return 60.0 if is_bold else 75.0
+
+
 def suggest_accessible_fg(
     fg: tuple[int, int, int],
     bg: tuple[int, int, int],
@@ -261,6 +299,9 @@ class ContrastResult:
     aaa_pass: bool
     inherited_bg: bool
     suggestion: str | None = None
+    apca_lc: float = 0.0
+    apca_target: float = 75.0
+    apca_pass: bool = True
 
     def as_dict(self) -> dict:
         data = {
@@ -277,6 +318,9 @@ class ContrastResult:
             "aa_pass": self.aa_pass,
             "aaa_pass": self.aaa_pass,
             "inherited_bg": self.inherited_bg,
+            "apca_lc": round(self.apca_lc, 1),
+            "apca_target": self.apca_target,
+            "apca_pass": self.apca_pass,
         }
         if self.suggestion is not None:
             data["suggestion"] = self.suggestion
@@ -478,6 +522,9 @@ def audit_css_chunks(
         aa_target = 3.0 if large else 4.5
         aa_pass = r >= aa_target
         aaa_pass = r >= (4.5 if large else 7.0)
+        lc = apca_contrast(fg_rgb, bg_rgb)
+        lc_target = apca_target_lc(decls, selector, large)
+        lc_pass = abs(lc) >= lc_target
         suggestion = None
         if include_suggestions and not aa_pass:
             suggestion = suggest_accessible_fg(fg_rgb, bg_rgb, target=aa_target)
@@ -498,6 +545,9 @@ def audit_css_chunks(
                 aaa_pass=aaa_pass,
                 inherited_bg=inherited,
                 suggestion=suggestion,
+                apca_lc=lc,
+                apca_target=lc_target,
+                apca_pass=lc_pass,
             )
         )
     return results

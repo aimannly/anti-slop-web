@@ -9,7 +9,11 @@ import os
 import sys
 from pathlib import Path
 
+from .agent_read import check_agent_read
+from .code_hygiene import check_js_error_masking, check_supply_chain
 from .checks import analyze_doc, score
+from .design_check import check_against_design, parse_design
+from .facts_check import check_against_facts, parse_facts
 from .models import SEVERITY_ORDER, VERSION, Finding
 from .parser import Doc
 from .redesign import build_snapshot, compare_snapshots, load_snapshot
@@ -93,6 +97,22 @@ def run(args: argparse.Namespace) -> int:
         print("slop_lint: --kept-only requires --kept <snapshot.json>", file=sys.stderr)
         return 2
 
+    facts_contract = None
+    if getattr(args, "facts", None):
+        try:
+            facts_contract = parse_facts(Path(args.facts))
+        except OSError as exc:
+            print(f"slop_lint: cannot read --facts {args.facts}: {exc}", file=sys.stderr)
+            return 2
+
+    design_contract = None
+    if getattr(args, "design", None):
+        try:
+            design_contract = parse_design(Path(args.design))
+        except OSError as exc:
+            print(f"slop_lint: cannot read --design {args.design}: {exc}", file=sys.stderr)
+            return 2
+
     before_snap: dict | None = None
     if args.kept:
         try:
@@ -149,6 +169,14 @@ def run(args: argparse.Namespace) -> int:
             min_severity=args.min_severity,
             check_contrast=check_contrast,
         )
+        if facts_contract is not None:
+            f_list.extend(check_against_facts(doc, facts_contract))
+        if design_contract is not None:
+            f_list.extend(check_against_design(doc, design_contract))
+        if getattr(args, "check_agent_read", False):
+            f_list.extend(check_agent_read(doc))
+        if getattr(args, "check_code", False):
+            f_list.extend(check_js_error_masking(doc))
         total_suppressed += sup
         all_findings.extend(f_list)
         fs_score, fs_grade, fs_breakdown = score(f_list)
@@ -164,6 +192,14 @@ def run(args: argparse.Namespace) -> int:
             }
         )
 
+    if getattr(args, "check_code", False):
+        checked_dirs: set[Path] = set()
+        for t in args.paths:
+            tp = Path(t)
+            d = tp if tp.is_dir() else tp.parent
+            if d not in checked_dirs:
+                checked_dirs.add(d)
+                all_findings.extend(check_supply_chain(d))
     total, grade, breakdown = score(all_findings)
     critical = sum(1 for f in all_findings if f.severity == "critical")
     fail_rank = SEVERITY_ORDER[fail_on]
@@ -326,6 +362,26 @@ def main(argv: list[str] | None = None) -> int:
         "--per-file",
         action="store_true",
         help="fail if any individual file scores below --min-score",
+    )
+    parser.add_argument(
+        "--facts",
+        metavar="FACTS_MD",
+        help="verify claims, prices, certifications, and absent sections against FACTS.md",
+    )
+    parser.add_argument(
+        "--design",
+        metavar="DESIGN_MD",
+        help="verify CSS colors and primary fonts against :root tokens in DESIGN.md",
+    )
+    parser.add_argument(
+        "--check-code",
+        action="store_true",
+        help="check JS/TS empty catch error masking and lockfile/requirements anti-slopsquatting hygiene",
+    )
+    parser.add_argument(
+        "--check-agent-read",
+        action="store_true",
+        help="audit initial static HTML for AI buyer-agent readability and JSON-LD parity",
     )
     parser.add_argument(
         "--check-contrast",
