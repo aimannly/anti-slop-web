@@ -20,6 +20,26 @@ from .redesign import build_snapshot, compare_snapshots, load_snapshot
 from .reporters import list_rules, render_markdown, render_sarif, render_text
 from .rules_visual import ALL_EXT, SKIP_DIRS
 
+
+def _safe_relpath(path: Path | str, start: Path | str) -> str:
+    """Cross-drive safe os.path.relpath (Windows C: vs E: raises ValueError)."""
+    try:
+        return os.path.relpath(path, start)
+    except ValueError:
+        return str(Path(path).resolve())
+
+
+def _configure_utf8_stdio() -> None:
+    """Prevent Windows cp1252 UnicodeEncodeError when printing UTF-8 output."""
+    for stream in (sys.stdout, sys.stderr):
+        reconf = getattr(stream, "reconfigure", None)
+        if callable(reconf):
+            try:
+                reconf(encoding="utf-8", errors="replace")
+            except Exception:
+                pass
+
+
 def load_config(config_path: str | None, targets: list[str], disabled: bool) -> tuple[dict, str | None]:
     if disabled:
         return {}, None
@@ -51,7 +71,7 @@ def _matches_exclude(path: Path, excludes: list[str]) -> bool:
     if not excludes:
         return False
     try:
-        rel_posix = Path(os.path.relpath(path, Path.cwd())).as_posix()
+        rel_posix = Path(_safe_relpath(path, Path.cwd())).as_posix()
     except ValueError:
         rel_posix = path.as_posix()
     name = path.name
@@ -153,7 +173,7 @@ def run(args: argparse.Namespace) -> int:
     total_suppressed = 0
 
     for path in files:
-        rel = os.path.relpath(path, Path.cwd())
+        rel = _safe_relpath(path, Path.cwd())
         try:
             doc = Doc(path, rel, skip_code=not lint_code, mode=args.mode)
         except OSError as exc:
@@ -300,6 +320,7 @@ def run(args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    _configure_utf8_stdio()
     parser = argparse.ArgumentParser(
         prog="slop_lint",
         description="Detect AI-generated website cliches in HTML/CSS/Tailwind/Vue/Svelte/Astro/JSX/TSX.",

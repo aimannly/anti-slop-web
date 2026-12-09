@@ -131,6 +131,14 @@ def resolve_api_url(api_key: str, override_url: Optional[str] = None) -> str:
     return PRO_API_URL
 
 
+def _safe_relpath(path: pathlib.Path | str, start: pathlib.Path | str) -> str:
+    """Cross-drive safe os.path.relpath (Windows C: vs E: raises ValueError)."""
+    try:
+        return os.path.relpath(path, start)
+    except ValueError:
+        return str(pathlib.Path(path).resolve())
+
+
 def rebase_relative_target(
     target: str, source_dir: pathlib.Path, output_dir: pathlib.Path
 ) -> str:
@@ -145,7 +153,7 @@ def rebase_relative_target(
     if not path_part:
         return target
     abs_target = (source_dir / path_part).resolve()
-    rel = os.path.relpath(abs_target, output_dir.resolve()).replace(os.sep, "/")
+    rel = _safe_relpath(abs_target, output_dir.resolve()).replace(os.sep, "/")
     return rel + (sep + frag if sep else "")
 
 
@@ -201,7 +209,7 @@ def build_language_switcher(
     output_dir: pathlib.Path,
 ) -> str:
     """Build the top language switcher line with the active locale in bold."""
-    en_rel = os.path.relpath(source_path.resolve(), output_dir.resolve()).replace(
+    en_rel = _safe_relpath(source_path.resolve(), output_dir.resolve()).replace(
         os.sep, "/"
     )
     items = ["[English](" + en_rel + ")"]

@@ -164,7 +164,7 @@ class DeepLReadmeHelperTests(unittest.TestCase):
                 "--json",
             ],
             capture_output=True,
-            text=True,
+            text=True, encoding="utf-8",
         )
         self.assertEqual(proc.returncode, 0, msg=proc.stderr + proc.stdout)
         data = json.loads(proc.stdout)
@@ -186,7 +186,7 @@ class DeepLReadmeHelperTests(unittest.TestCase):
                 "NONEXISTENT_DEEPL_KEY_VAR_12345",
             ],
             capture_output=True,
-            text=True,
+            text=True, encoding="utf-8",
         )
         self.assertEqual(proc.returncode, 2)
 

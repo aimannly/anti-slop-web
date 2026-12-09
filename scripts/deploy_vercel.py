@@ -534,6 +534,12 @@ def render_human(report: dict) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
+    for _s in (sys.stdout, sys.stderr):
+        if hasattr(_s, "reconfigure"):
+            try:
+                _s.reconfigure(encoding="utf-8", errors="replace")
+            except Exception:
+                pass
     parser = argparse.ArgumentParser(
         prog="deploy_vercel",
         description="Lint-gated Vercel deployment helper with auto subdomain or custom domain support.",

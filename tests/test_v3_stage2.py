@@ -80,7 +80,7 @@ class TestStage2V3(unittest.TestCase):
                     "--json",
                 ],
                 capture_output=True,
-                text=True,
+                text=True, encoding="utf-8",
                 check=False,
             )
             self.assertEqual(proc.returncode, 0, proc.stderr)

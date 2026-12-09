@@ -567,6 +567,12 @@ def audit_file(path: Path, include_suggestions: bool = False) -> list[ContrastRe
 
 
 def main(argv: list[str] | None = None) -> int:
+    for _s in (sys.stdout, sys.stderr):
+        if hasattr(_s, "reconfigure"):
+            try:
+                _s.reconfigure(encoding="utf-8", errors="replace")
+            except Exception:
+                pass
     parser = argparse.ArgumentParser(
         prog="token_contrast",
         description="Audit CSS/HTML color contrast against WCAG 2.1 AA/AAA.",

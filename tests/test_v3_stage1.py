@@ -21,7 +21,7 @@ def _run_lint(*args: str) -> tuple[int, dict]:
     proc = subprocess.run(
         [sys.executable, str(SLOP_LINT), "--json", *args],
         capture_output=True,
-        text=True,
+        text=True, encoding="utf-8",
         check=False,
     )
     return proc.returncode, json.loads(proc.stdout)
@@ -43,7 +43,7 @@ class TestStage1V3(unittest.TestCase):
         proc = subprocess.run(
             [sys.executable, str(TOKEN_CONTRAST), "--json", str(ROOT / "examples" / "clean-landing.html")],
             capture_output=True,
-            text=True,
+            text=True, encoding="utf-8",
             check=False,
         )
         data = json.loads(proc.stdout)

@@ -266,7 +266,7 @@ class RepoAndSkillHygieneTests(unittest.TestCase):
         proc = subprocess.run(
             [sys.executable, str(ROOT / "scripts" / "init_repo.py"), "--owner", "bad handle!"],
             capture_output=True,
-            text=True,
+            text=True, encoding="utf-8",
         )
         self.assertEqual(proc.returncode, 2)
 

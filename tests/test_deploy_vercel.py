@@ -78,7 +78,7 @@ class DeployVercelCli(unittest.TestCase):
             cwd=ROOT,
             env=env,
             capture_output=True,
-            text=True,
+            text=True, encoding="utf-8",
         )
 
     def test_dry_run_passes_clean_site_and_masks_token(self):

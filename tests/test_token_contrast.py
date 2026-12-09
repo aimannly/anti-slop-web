@@ -56,7 +56,7 @@ class TokenContrastCli(unittest.TestCase):
         ok = subprocess.run(
             [sys.executable, str(SCRIPT), "--pair", "#1a1916", "#f5f2ea", "--json"],
             capture_output=True,
-            text=True,
+            text=True, encoding="utf-8",
         )
         self.assertEqual(ok.returncode, 0)
         data_ok = json.loads(ok.stdout)
@@ -66,7 +66,7 @@ class TokenContrastCli(unittest.TestCase):
         bad = subprocess.run(
             [sys.executable, str(SCRIPT), "--pair", "#a49e8f", "#fffdf7", "--suggest", "--json"],
             capture_output=True,
-            text=True,
+            text=True, encoding="utf-8",
         )
         self.assertEqual(bad.returncode, 1)
         data_bad = json.loads(bad.stdout)

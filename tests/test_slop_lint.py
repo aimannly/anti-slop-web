@@ -391,7 +391,7 @@ class Cli(unittest.TestCase):
             [sys.executable, str(SCRIPT), *args],
             cwd=cwd,
             capture_output=True,
-            text=True,
+            text=True, encoding="utf-8",
         )
 
     def test_clean_passes_with_default_85_threshold(self):
@@ -576,7 +576,7 @@ class RedesignPreservation(unittest.TestCase):
             [sys.executable, str(SCRIPT), *args],
             cwd=cwd,
             capture_output=True,
-            text=True,
+            text=True, encoding="utf-8",
         )
 
     def test_before_on_slop_page_writes_snapshot_and_exits_0(self):

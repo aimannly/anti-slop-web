@@ -365,6 +365,12 @@ def render_design_md(res: DealResult, project_name: str = "Project") -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
+    for _s in (sys.stdout, sys.stderr):
+        if hasattr(_s, "reconfigure"):
+            try:
+                _s.reconfigure(encoding="utf-8", errors="replace")
+            except Exception:
+                pass
     parser = argparse.ArgumentParser(
         prog="deal",
         description="Deal a deterministic non-slop design direction (palette, font, hero layout, moments).",

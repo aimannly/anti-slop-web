@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import subprocess
 import sys
@@ -21,7 +22,7 @@ def _run_lint(*args: str) -> tuple[int, dict]:
     proc = subprocess.run(
         [sys.executable, str(SLOP_LINT), "--json", *args],
         capture_output=True,
-        text=True,
+        text=True, encoding="utf-8",
         check=False,
     )
     return proc.returncode, json.loads(proc.stdout)
@@ -92,12 +93,12 @@ class TestStage3V3(unittest.TestCase):
             (d / "requirements.txt").write_text("requests==2.32.3\n", encoding="utf-8")
             self.assertEqual(check_supply_chain(d), [])
 
-    @unittest.skipUnless(Path("/usr/bin/chromium").is_file() and Path("/usr/bin/chromedriver").is_file(), "Chromium/chromedriver unavailable")
+    @unittest.skipUnless(importlib.util.find_spec("selenium") is not None and Path("/usr/bin/chromium").is_file() and Path("/usr/bin/chromedriver").is_file(), "selenium or Chromium/chromedriver unavailable")
     def test_browser_gate_catches_real_slop_landing_failures(self) -> None:
         proc = subprocess.run(
             [sys.executable, str(BROWSER_GATE), str(ROOT / "examples" / "slop-landing.html"), "--json"],
             capture_output=True,
-            text=True,
+            text=True, encoding="utf-8",
             check=False,
         )
         self.assertEqual(proc.returncode, 1)
@@ -205,7 +206,7 @@ class TestStage3V3(unittest.TestCase):
                 '<!doctype html><html lang="id"><head><title>App</title><style>body{background:#f7f4ee;color:#1b1a17}a{color:#e11d48}</style></head><body><main><h1>App</h1><p>Teks singkat.</p></main></body></html>',
                 encoding="utf-8",
             )
-            p1 = subprocess.run([sys.executable, str(ROOT / "scripts/slop_lint.py"), str(drift_html), "--design", str(design), "--quiet"], capture_output=True, text=True)
+            p1 = subprocess.run([sys.executable, str(ROOT / "scripts/slop_lint.py"), str(drift_html), "--design", str(design), "--quiet"], capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(p1.returncode, 1, f"Expected token drift to FAIL: {p1.stdout}")
 
             gen2_id = t / "gen2_id.html"
@@ -216,10 +217,11 @@ class TestStage3V3(unittest.TestCase):
                 '</main></body></html>',
                 encoding="utf-8",
             )
-            p2 = subprocess.run([sys.executable, str(ROOT / "scripts/slop_lint.py"), str(gen2_id), "--quiet"], capture_output=True, text=True)
+            p2 = subprocess.run([sys.executable, str(ROOT / "scripts/slop_lint.py"), str(gen2_id), "--quiet"], capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(p2.returncode, 1, f"Expected Gen-2 ID stealth copy to FAIL: {p2.stdout}")
 
 
+    @unittest.skipUnless(importlib.util.find_spec("selenium") is not None and Path("/usr/bin/chromium").is_file() and Path("/usr/bin/chromedriver").is_file(), "selenium or Chromium/chromedriver unavailable")
     def test_browser_gate_catches_mobile_edge_clip(self):
         import browser_gate
         with tempfile.TemporaryDirectory() as td:
