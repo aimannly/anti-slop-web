@@ -109,7 +109,6 @@ _QUICK_NAV_LINE_RE = re.compile(r"^\s*\[[^\]]+\]\(#[^)]+\)(?:\s*·\s*\[[^\]]+\]\
 
 _INLINE_CODE_RE = re.compile(r"(`+)([^`]|(?!(?<!`)\1(?!`))`)*?\1")
 _HTML_TAG_RE = re.compile(r"</?[A-Za-z][A-Za-z0-9-]*(?:\s+[^<>]*)?/?>")
-_HTML_COMMENT_RE = re.compile(r"<!--.*?-->")
 _HTML_ENTITY_RE = re.compile(r"&(?:#\d+|#x[0-9A-Fa-f]+|[A-Za-z][A-Za-z0-9]+);")
 _MD_LINK_TARGET_RE = re.compile(r"(\]\()([^)\s]+(?:\s+\"[^\"]*\")?)(\))")
 _AUTOLINK_RE = re.compile(r"https?://[^\s<>)\]]+")
@@ -244,7 +243,25 @@ def mask_inline(text: str) -> Tuple[str, List[str]]:
     working = text
     # Mask inline code spans FIRST so HTML comments/tags inside backticks never nest tokens.
     working = _INLINE_CODE_RE.sub(_stash_match, working)
-    working = _HTML_COMMENT_RE.sub(_stash_match, working)
+    # Mask HTML comments linearly (supports both --> and --!> without HTML regex)
+    comment_parts: List[str] = []
+    pos = 0
+    while pos < len(working):
+        c_start = working.find("<!--", pos)
+        if c_start == -1:
+            comment_parts.append(working[pos:])
+            break
+        comment_parts.append(working[pos:c_start])
+        end_std = working.find("-->", c_start + 4)
+        end_bang = working.find("--!>", c_start + 4)
+        candidates = [x for x in ((end_std + 3 if end_std != -1 else -1), (end_bang + 4 if end_bang != -1 else -1)) if x != -1]
+        if not candidates:
+            comment_parts.append(working[c_start:])
+            break
+        c_end = min(candidates)
+        comment_parts.append(_stash(working[c_start:c_end]))
+        pos = c_end
+    working = "".join(comment_parts)
     working = _HTML_TAG_RE.sub(_stash_match, working)
     # Lock link targets while keeping link display text translatable.
     working = _MD_LINK_TARGET_RE.sub(
@@ -729,7 +746,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     api_key = os.environ.get(args.api_key_env, "").strip()
     if not args.dry_run and not api_key:
         print(
-            f"Error: {args.api_key_env} is not set. Export your DeepL API key or pass --dry-run.",
+            "Error: DeepL API key environment variable is not set. Export your DeepL API key or pass --dry-run.",
             file=sys.stderr,
         )
         return 2
@@ -786,8 +803,6 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         "mode": "dry-run" if args.dry_run else "live",
         "source": str(source_path),
         "endpoint": api_url,
-        "api_key_env": args.api_key_env,
-        "api_key_set": bool(api_key),
         "total_estimated_chars": sum(int(r["estimated_translatable_chars"]) for r in results),
         "total_billed_chars": sum(int(r["billed_characters"]) for r in results),
         "results": results,

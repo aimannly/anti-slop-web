@@ -14,16 +14,89 @@ from __future__ import annotations
 import ast
 import json
 import re
+from html.parser import HTMLParser
 from pathlib import Path
 
 from .models import Finding
 from .parser import Doc
 
-_SCRIPT_BLOCK_RE = re.compile(r"<script\b(?![^>]*application/ld\+json)[^>]*>(.*?)</script>", re.S | re.I)
-_JS_EMPTY_CATCH_RE = re.compile(
-    r"\bcatch\s*(?:\([^)]*\))?\s*\{\s*(?://[^\n]*\s*|/\*.*?\*/\s*)*\}",
-    re.S,
-)
+
+class _ScriptExtractor(HTMLParser):
+    """Extract non-JSON-LD <script> bodies with 1-based start line numbers."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=False)
+        self._in_script = False
+        self._skip_script = False
+        self._buf: list[str] = []
+        self._start_line = 1
+        self.blocks: list[tuple[int, str]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() == "script":
+            attr_map = {k.lower(): (v or "").lower() for k, v in attrs}
+            self._in_script = True
+            self._skip_script = "application/ld+json" in attr_map.get("type", "")
+            self._buf = []
+            line, _ = self.getpos()
+            self._start_line = line
+
+    def handle_data(self, data: str) -> None:
+        if self._in_script and not self._skip_script:
+            self._buf.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() == "script" and self._in_script:
+            if not self._skip_script:
+                body = "".join(self._buf)
+                if body:
+                    self.blocks.append((self._start_line, body))
+            self._in_script = False
+            self._skip_script = False
+            self._buf = []
+
+
+def _find_empty_js_catches(js: str) -> list[tuple[int, str]]:
+    """Linear-time O(n) scanner for empty JS/TS catch blocks (immune to ReDoS)."""
+    results: list[tuple[int, str]] = []
+    n = len(js)
+    for m in re.finditer(r"\bcatch\b", js):
+        i = m.end()
+        while i < n and js[i].isspace():
+            i += 1
+        if i < n and js[i] == "(":
+            depth = 1
+            i += 1
+            while i < n and depth > 0:
+                if js[i] == "(":
+                    depth += 1
+                elif js[i] == ")":
+                    depth -= 1
+                i += 1
+            if depth != 0:
+                continue
+            while i < n and js[i].isspace():
+                i += 1
+        if i >= n or js[i] != "{":
+            continue
+        i += 1
+        while i < n:
+            if js[i].isspace():
+                i += 1
+            elif js.startswith("//", i):
+                nl = js.find("\n", i + 2)
+                i = n if nl == -1 else nl + 1
+            elif js.startswith("/*", i):
+                end_c = js.find("*/", i + 2)
+                if end_c == -1:
+                    i = n
+                    break
+                i = end_c + 2
+            else:
+                break
+        if i < n and js[i] == "}":
+            results.append((m.start(), js[m.start() : i + 1]))
+    return results
 _LOCKFILES = ("package-lock.json", "pnpm-lock.yaml", "yarn.lock", "bun.lock", "bun.lockb")
 
 
@@ -34,13 +107,17 @@ def check_js_error_masking(doc: Doc) -> list[Finding]:
     if ext in {".js", ".mjs", ".cjs", ".ts", ".jsx", ".tsx"}:
         blocks.append((1, doc.raw))
     else:
-        for m in _SCRIPT_BLOCK_RE.finditer(doc.raw):
-            base_line = doc.raw[: m.start(1)].count("\n") + 1
-            blocks.append((base_line, m.group(1)))
+        ext_parser = _ScriptExtractor()
+        try:
+            ext_parser.feed(doc.raw)
+            ext_parser.close()
+        except Exception:
+            pass
+        blocks.extend(ext_parser.blocks)
 
     for base_line, js in blocks:
-        for m in _JS_EMPTY_CATCH_RE.finditer(js):
-            line = base_line + js[: m.start()].count("\n")
+        for offset, excerpt_raw in _find_empty_js_catches(js):
+            line = base_line + js[:offset].count("\n")
             findings.append(
                 Finding(
                     rule="code.js-empty-catch",
@@ -48,7 +125,7 @@ def check_js_error_masking(doc: Doc) -> list[Finding]:
                     severity="critical",
                     file=doc.rel,
                     line=line,
-                    excerpt=re.sub(r"\s+", " ", m.group(0)).strip()[:70],
+                    excerpt=re.sub(r"\s+", " ", excerpt_raw).strip()[:70],
                     message="Silent error masking: empty catch {} block swallows runtime failures.",
                     hint="Log or surface the error to the user state (error UI) instead of swallowing it silently.",
                     points=15.0,

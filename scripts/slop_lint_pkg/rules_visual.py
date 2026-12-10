@@ -303,7 +303,6 @@ STRUCTURAL_ID_TAGS = {
 # --------------------------------------------------------------------------
 
 STYLE_BLOCK = re.compile(r"<style\b[^>]*>(.*?)</style>", re.S | re.I)
-SCRIPT_BLOCK = re.compile(r"<script\b[^>]*>.*?</script>", re.S | re.I)
 SVG_BLOCK = re.compile(r"<svg\b[^>]*>.*?</svg>", re.S | re.I)
 HTML_COMMENT = re.compile(r"<!--(.*?)-->", re.S)
 CSS_COMMENT = re.compile(r"/\*(.*?)\*/", re.S)
@@ -311,9 +310,58 @@ TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.S | re.I)
 HTML_TAG = re.compile(r"<html\b([^>]*)>", re.I)
 DOCTYPE_RE = re.compile(r"<!doctype\s+html", re.I)
 URL_CSS_RE = re.compile(r"url\(\s*['\"]?([^)'\"\s]+)['\"]?\s*\)", re.I)
-EMOJI_RE = re.compile(
-    "[\U0001F300-\U0001FAFF\U00002600-\U000027BF\U00002B00-\U00002BFF\U0001F1E6-\U0001F1FF]"
-)
+
+
+def strip_script_blocks(raw_html: str) -> str:
+    """Strip <script>...</script> blocks while preserving line numbers (no HTML regex)."""
+    low = raw_html.lower()
+    out: list[str] = []
+    pos = 0
+    n = len(raw_html)
+    while pos < n:
+        idx = low.find("<script", pos)
+        if idx == -1:
+            out.append(raw_html[pos:])
+            break
+        next_ch = low[idx + 7 : idx + 8]
+        if next_ch and not (next_ch.isspace() or next_ch in ">/"):
+            out.append(raw_html[pos : idx + 7])
+            pos = idx + 7
+            continue
+        out.append(raw_html[pos:idx])
+        gt = low.find(">", idx + 7)
+        if gt == -1:
+            out.append(raw_html[idx:])
+            break
+        end_idx = low.find("</script", gt + 1)
+        if end_idx == -1:
+            block = raw_html[idx:]
+            out.append("\n" * block.count("\n"))
+            break
+        end_gt = low.find(">", end_idx + 8)
+        if end_gt == -1:
+            block = raw_html[idx:]
+            out.append("\n" * block.count("\n"))
+            break
+        block = raw_html[idx : end_gt + 1]
+        out.append("\n" * block.count("\n"))
+        pos = end_gt + 1
+    return "".join(out)
+
+
+def find_emoji_offsets(text: str) -> list[int]:
+    """Return character offsets of emoji symbols without wide regex character ranges."""
+    offsets: list[int] = []
+    for idx, ch in enumerate(text):
+        cp = ord(ch)
+        if (
+            (0x1F300 <= cp <= 0x1FAFF)
+            or (0x2600 <= cp <= 0x27BF)
+            or (0x2B00 <= cp <= 0x2BFF)
+            or (0x1F1E6 <= cp <= 0x1F1FF)
+        ):
+            offsets.append(idx)
+    return offsets
 
 # Threshold documentation for computed count rules (surfaced in --list-rules)
 COMPUTED_THRESHOLDS: dict[str, int] = {

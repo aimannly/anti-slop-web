@@ -38,7 +38,7 @@ from .rules_copy import (
 from .rules_visual import (
     COMPUTED_RULES,
     DEAD_HREF_VALUES,
-    EMOJI_RE,
+    find_emoji_offsets,
     URL_CSS_RE,
     TW_GLASS_RE,
     TW_GLOW_RE,
@@ -704,17 +704,17 @@ def _check_counts(
             break
 
     # Emoji confetti with exact first line
-    emoji_matches = list(EMOJI_RE.finditer(doc.text.text))
-    if len(emoji_matches) > 3:
+    emoji_offsets = find_emoji_offsets(doc.text.text)
+    if len(emoji_offsets) > 3:
         _, unit_pts = _sev_points("medium", overrides or {}, "copy.emoji")
-        first_line = doc.text.line_at(emoji_matches[0].start())
+        first_line = doc.text.line_at(emoji_offsets[0])
         _add_computed(
             findings,
             doc,
             "copy.emoji",
             first_line,
-            f"{len(emoji_matches)} emoji in copy",
-            min(unit_pts * (len(emoji_matches) - 3), 9.0),
+            f"{len(emoji_offsets)} emoji in copy",
+            min(unit_pts * (len(emoji_offsets) - 3), 9.0),
             overrides=overrides,
         )
 

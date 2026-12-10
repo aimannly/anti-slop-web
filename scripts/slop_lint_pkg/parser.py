@@ -13,7 +13,7 @@ from .rules_visual import (
     HTML_COMMENT,
     HTML_TAG,
     JSX_EXT,
-    SCRIPT_BLOCK,
+    strip_script_blocks,
     STYLE_BLOCK,
     SVG_BLOCK,
     TITLE_RE,
@@ -301,7 +301,7 @@ class Doc:
                 self._collect_css_urls(start_line, stripped_css)
 
             cleaned = STYLE_BLOCK.sub(lambda m: "\n" * m.group(0).count("\n"), raw)
-            cleaned = SCRIPT_BLOCK.sub(lambda m: "\n" * m.group(0).count("\n"), cleaned)
+            cleaned = strip_script_blocks(cleaned)
             cleaned = SVG_BLOCK.sub(lambda m: "\n" * m.group(0).count("\n"), cleaned)
             cleaned = HTML_COMMENT.sub(lambda m: "\n" * m.group(0).count("\n"), cleaned)
 
