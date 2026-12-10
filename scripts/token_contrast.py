@@ -23,7 +23,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-VERSION = "3.0.0"
+VERSION = "3.0.1"
 
 NAMED_COLORS: dict[str, tuple[int, int, int, float]] = {
     "black": (0, 0, 0, 1.0),

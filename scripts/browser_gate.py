@@ -19,16 +19,39 @@ import functools
 import http.server
 import json
 import re
+import shutil
 import socketserver
 import sys
 import threading
 import time
 from pathlib import Path
+from typing import Any
 
-from selenium import webdriver
-from selenium.webdriver.chrome.options import Options
-from selenium.webdriver.chrome.service import Service
-from selenium.webdriver.common.by import By
+VERSION = "3.0.1"
+MISSING_DEPENDENCY_EXIT_CODE = 3
+DEPENDENCY_INSTALL_HINT = (
+    "browser_gate requires optional dependency 'selenium' plus local Chromium and chromedriver. "
+    "Install via: pip install 'anti-slop-web[browser]' (or pip install selenium) "
+    "and install Chromium + chromedriver (e.g., apt install chromium chromium-driver)."
+)
+
+
+class BrowserGateDependencyError(RuntimeError):
+    """Raised when selenium, Chromium, or chromedriver is missing."""
+
+
+try:
+    from selenium import webdriver
+    from selenium.webdriver.chrome.options import Options
+    from selenium.webdriver.chrome.service import Service
+    from selenium.webdriver.common.by import By
+    _SELENIUM_IMPORT_ERROR: ImportError | None = None
+except ImportError as _exc:
+    webdriver = None  # type: ignore[assignment]
+    Options = None  # type: ignore[assignment]
+    Service = None  # type: ignore[assignment]
+    By = None  # type: ignore[assignment]
+    _SELENIUM_IMPORT_ERROR = _exc
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
@@ -74,9 +97,35 @@ def _start_static_server(directory: Path) -> tuple[socketserver.TCPServer, int]:
     return srv, port
 
 
-def _make_driver() -> webdriver.Chrome:
+def _resolve_browser_binaries() -> tuple[str, str]:
+    if _SELENIUM_IMPORT_ERROR is not None or webdriver is None:
+        raise BrowserGateDependencyError(DEPENDENCY_INSTALL_HINT)
+    chromium = (
+        shutil.which("chromium")
+        or shutil.which("chromium-browser")
+        or shutil.which("google-chrome")
+        or ("/usr/bin/chromium" if Path("/usr/bin/chromium").is_file() else None)
+    )
+    chromedriver = (
+        shutil.which("chromedriver")
+        or ("/usr/bin/chromedriver" if Path("/usr/bin/chromedriver").is_file() else None)
+    )
+    if not chromium or not chromedriver:
+        missing = []
+        if not chromium:
+            missing.append("Chromium/Chrome binary")
+        if not chromedriver:
+            missing.append("chromedriver binary")
+        raise BrowserGateDependencyError(
+            f"Missing {', '.join(missing)}. {DEPENDENCY_INSTALL_HINT}"
+        )
+    return chromium, chromedriver
+
+
+def _make_driver() -> Any:
+    chromium, chromedriver = _resolve_browser_binaries()
     opts = Options()
-    opts.binary_location = "/usr/bin/chromium"
+    opts.binary_location = chromium
     opts.add_argument("--headless=new")
     opts.add_argument("--no-sandbox")
     opts.add_argument("--disable-dev-shm-usage")
@@ -84,12 +133,11 @@ def _make_driver() -> webdriver.Chrome:
     opts.add_argument("--force-device-scale-factor=1")
     opts.add_argument("--window-size=1440,900")
     opts.set_capability("goog:loggingPrefs", {"browser": "ALL"})
-    service = Service("/usr/bin/chromedriver")
+    service = Service(chromedriver)
     return webdriver.Chrome(service=service, options=opts)
 
 
-
-def _load_html(driver: webdriver.Chrome, url: str, html_text: str) -> None:
+def _load_html(driver: Any, url: str, html_text: str) -> None:
     driver.get(url)
     time.sleep(0.15)
     body_txt = driver.execute_script("return (document.body && document.body.innerText) || '';")
@@ -113,7 +161,9 @@ const out = {
   contrastSamples: [],
   edgeClipped: [],
   clippedContainers: [],
-  bloatedSticky: []
+  bloatedSticky: [],
+  wrappedMobileNav: [],
+  badgeButtonCollisions: []
 };
 
 document.querySelectorAll('img').forEach(img => {
@@ -193,6 +243,51 @@ if (window.innerWidth <= 480) {
       }
     }
   });
+  document.querySelectorAll('header nav').forEach(nav => {
+    const links = Array.from(nav.querySelectorAll('a, button')).filter(el => {
+      const cs = getComputedStyle(el);
+      const r = el.getBoundingClientRect();
+      return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 2 && r.height > 2;
+    });
+    if (links.length >= 2) {
+      const tops = [];
+      links.forEach(el => {
+        const t = Math.round(el.getBoundingClientRect().top);
+        if (!tops.some(x => Math.abs(x - t) <= 10)) tops.push(t);
+      });
+      if (tops.length > 1) {
+        out.wrappedMobileNav.push({rows: tops.length, count: links.length, firstLabel: (links[0].innerText || '').trim().slice(0, 24)});
+      }
+    }
+  });
+}
+
+if (window.innerWidth >= 1024) {
+  document.querySelectorAll('tr, .row, .card').forEach(row => {
+    const btns = Array.from(row.querySelectorAll('button')).filter(b => getComputedStyle(b).display !== 'none');
+    const badges = Array.from(row.querySelectorAll('[class*="badge"], [class*="status"], [class*="pill"]')).filter(b => {
+      if (b.closest('button, a')) return false;
+      const cs = getComputedStyle(b);
+      return cs.display !== 'none' && parseFloat(cs.borderTopWidth) >= 1 && cs.borderTopStyle !== 'none';
+    });
+    if (!btns.length || !badges.length) return;
+    badges.forEach(bd => {
+      const bcs = getComputedStyle(bd);
+      btns.forEach(bt => {
+        const tcs = getComputedStyle(bt);
+        if (
+          parseFloat(tcs.borderTopWidth) >= 1 &&
+          bcs.borderTopColor === tcs.borderTopColor &&
+          bcs.backgroundColor === tcs.backgroundColor
+        ) {
+          out.badgeButtonCollisions.push({
+            badge: (bd.innerText || '').trim().slice(0, 24),
+            button: (bt.innerText || '').trim().slice(0, 24),
+          });
+        }
+      });
+    });
+  });
 }
 
 return out;
@@ -204,6 +299,7 @@ def run_browser_gate(
     screenshots_dir: Path | None = None,
     interaction_clicks: list[str] | None = None,
 ) -> dict:
+    _resolve_browser_binaries()
     srv, port = _start_static_server(html_file.parent)
     url = f"http://127.0.0.1:{port}/{html_file.name}"
     html_text = html_file.read_text(encoding="utf-8", errors="replace")
@@ -264,10 +360,20 @@ def run_browser_gate(
                     report["fail_reasons"].append(
                         f"Bloated sticky/fixed <{s0['tag']}> on mobile {w}x{h} ({s0['height']}px > {s0['maxAllowed']}px)"
                     )
+                if audit.get("wrappedMobileNav"):
+                    wn = audit["wrappedMobileNav"][0]
+                    report["fail_reasons"].append(
+                        f"Mobile <nav> wrapped onto {wn['rows']} rows at {w}x{h} ({wn['count']} items); keep single-row or use horizontal scroll/toggle"
+                    )
             if severe:
                 report["fail_reasons"].append(f"{len(severe)} console SEVERE error(s) at {w}x{h}")
 
             if w == 1440:
+                if audit.get("badgeButtonCollisions"):
+                    c0 = audit["badgeButtonCollisions"][0]
+                    report["fail_reasons"].append(
+                        f"Status badge '{c0['badge']}' mimics adjacent <button> '{c0['button']}' border/fill silhouette; use borderless tint or dot indicator"
+                    )
                 if not audit["lang"]:
                     report["a11y_issues"].append("Missing <html lang>")
                 if audit["h1Count"] != 1:
@@ -361,6 +467,7 @@ def run_browser_gate(
     finally:
         driver.quit()
         srv.shutdown()
+        srv.server_close()
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -371,11 +478,29 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json", action="store_true", help="Output JSON report")
     args = parser.parse_args(argv)
 
-    res = run_browser_gate(
-        Path(args.html_file).resolve(),
-        screenshots_dir=Path(args.screenshots).resolve() if args.screenshots else None,
-        interaction_clicks=args.click,
-    )
+    for stream in (sys.stdout, sys.stderr):
+        reconf = getattr(stream, "reconfigure", None)
+        if callable(reconf):
+            try:
+                reconf(encoding="utf-8", errors="replace")
+            except Exception:
+                pass
+    try:
+        res = run_browser_gate(
+            Path(args.html_file).resolve(),
+            screenshots_dir=Path(args.screenshots).resolve() if args.screenshots else None,
+            interaction_clicks=args.click,
+        )
+    except BrowserGateDependencyError as exc:
+        if args.json:
+            print(json.dumps({
+                "passed": False,
+                "error": str(exc),
+                "exit_code": MISSING_DEPENDENCY_EXIT_CODE,
+            }, indent=2, ensure_ascii=False))
+        else:
+            print(f"browser_gate: ERROR (exit {MISSING_DEPENDENCY_EXIT_CODE}): {exc}", file=sys.stderr)
+        return MISSING_DEPENDENCY_EXIT_CODE
     if args.json:
         print(json.dumps(res, indent=2, ensure_ascii=False))
     else:

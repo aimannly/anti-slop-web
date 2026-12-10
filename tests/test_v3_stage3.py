@@ -247,5 +247,60 @@ class TestStage3V3(unittest.TestCase):
                 f"Expected mobile edge-clipped failure, got: {res['fail_reasons']}",
             )
 
+    def test_v3_examples_all_have_og_image_and_meta_tags(self):
+        v3_root = ROOT / "examples" / "v3"
+        for name in ("api-provider-kirimhook", "service-bengkelcatat", "tech-meterlab"):
+            d = v3_root / name
+            self.assertTrue((d / "og-image.png").is_file(), f"Missing og-image.png in {name}")
+            html = (d / "index.html").read_text(encoding="utf-8")
+            for tag in ('property="og:title"', 'property="og:description"', 'property="og:type"', 'property="og:url"', 'property="og:image"', 'name="twitter:card"'):
+                self.assertIn(tag, html, f"Missing {tag} in {name}/index.html")
+
+    def test_browser_gate_graceful_exit_without_selenium(self):
+        """Running browser_gate.py without selenium must exit 3 with a clear hint and no traceback."""
+        runner = (
+            "import sys; "
+            "sys.meta_path.insert(0, type('BlockSelenium', (), {"
+            "'find_spec': staticmethod(lambda name, *a, **kw: (_ for _ in ()).throw(ImportError('blocked selenium')) if name == 'selenium' or name.startswith('selenium.') else None)"
+            "})()); "
+            "import runpy; "
+            f"sys.argv = ['browser_gate.py', r'{(ROOT / 'examples' / 'clean-landing.html').resolve()}']; "
+            f"runpy.run_path(r'{(ROOT / 'scripts' / 'browser_gate.py').resolve()}', run_name='__main__')"
+        )
+        proc = subprocess.run([sys.executable, "-c", runner], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(proc.returncode, 3, f"Expected exit 3, got {proc.returncode}: {proc.stderr}")
+        self.assertNotIn("Traceback", proc.stderr)
+        self.assertNotIn("Traceback", proc.stdout)
+        self.assertIn("anti-slop-web[browser]", proc.stderr)
+        self.assertIn("selenium", proc.stderr.lower())
+
+    @unittest.skipUnless(importlib.util.find_spec("selenium") is not None and Path("/usr/bin/chromium").is_file() and Path("/usr/bin/chromedriver").is_file(), "selenium or Chromium/chromedriver unavailable")
+    def test_browser_gate_catches_wrapped_nav_and_badge_button_collision(self):
+        import browser_gate
+        with tempfile.TemporaryDirectory() as td:
+            bad = Path(td) / "bad_ui.html"
+            bad.write_text(
+                """<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UI Bug</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #fff; color: #111; }
+  header { display: flex; justify-content: space-between; flex-wrap: wrap; padding: 8px 16px; }
+  nav { display: flex; flex-wrap: wrap; gap: 16px; }
+  nav a { padding: 8px 12px; color: #111; }
+  main { padding: 16px; }
+  .badge, .act-btn { border: 1px solid #1d4ed8; background: #ffffff; color: #1d4ed8; padding: 6px 10px; border-radius: 6px; }
+</style></head><body>
+<header><a href="#top">Pustaka</a><nav><a href="#a">Daftar Pinjaman Panjang</a><a href="#b">Aturan &amp; Denda</a><a href="#c">Meja Layanan</a></nav></header>
+<main><h1>Daftar</h1><table><tr><td><span class="badge">Dipinjam</span></td><td><button class="act-btn" type="button">Perpanjang</button></td></tr></table></main>
+</body></html>""",
+                encoding="utf-8",
+            )
+            res = browser_gate.run_browser_gate(bad)
+            self.assertFalse(res["passed"])
+            reasons = " | ".join(res["fail_reasons"])
+            self.assertIn("wrapped", reasons)
+            self.assertIn("mimics adjacent <button>", reasons)
+
 if __name__ == "__main__":
     unittest.main()

@@ -408,7 +408,7 @@ class Cli(unittest.TestCase):
         proc = self.run_cli("examples/slop-landing.html", "--json")
         data = json.loads(proc.stdout)
         self.assertEqual(data["tool"], "slop_lint")
-        self.assertEqual(data["version"], "3.0.0")
+        self.assertEqual(data["version"], "3.0.1")
         self.assertEqual(data["min_score"], 85.0)
         self.assertFalse(data["passed"])
         self.assertIn("file_scores", data)
@@ -419,7 +419,7 @@ class Cli(unittest.TestCase):
     def test_markdown_and_sarif_output(self):
         md = self.run_cli("examples/slop-landing.html", "--format", "markdown")
         self.assertEqual(md.returncode, 1)
-        self.assertIn("## anti-slop-web 3.0.0 - FAIL", md.stdout)
+        self.assertIn("## anti-slop-web 3.0.1 - FAIL", md.stdout)
         self.assertIn("| File | Line | Severity |", md.stdout)
 
         sarif = self.run_cli("examples/slop-landing.html", "--format", "sarif")

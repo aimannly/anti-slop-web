@@ -20,7 +20,7 @@ import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-VERSION = "3.0.0"
+VERSION = "3.0.1"
 
 BUSINESS_KINDS = ("software", "tech", "gaming", "product", "service", "place")
 

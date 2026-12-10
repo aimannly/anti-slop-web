@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="htmx gives you access to AJAX, CSS Transitions, WebSockets and Server Sent Events directly in HTML, using attributes, so you can build modern user interfaces with the simplicity and power of hypertext
+
+    htmx is small (~14k min.gz’d), dependency-free, extendable, IE11 compatible &amp; has reduced code base sizes by 67% when compared with react" name="description"/>
+<title>&lt;/&gt; htmx - high power tools for html</title>
+<link href="https://htmx.org/" rel="canonical"/>
+<link href="/atom.xml" rel="alternate" title="Sitewide Atom feed" type="application/atom+xml"/>
+<style data-inlined-from="https://htmx.org/css/site.css">:root {
+  --alertBackground: whitesmoke;
+  --alertBorder: lightgrey;
+  --alertShadow: darkgray;
+  --anchorColor: #3366cc;
+  --bodyBackground: white;
+  --footerBackground: #f6f6f6;
+  --lightBlue: #3d72d7;
+  --midBlue: #3366cc;
+  --searchBorder: #eee;
+  --textColor: #111;
+  --topNavBackground: linear-gradient(#fff, #f4f5f5);
+  --topNavBorder: #d0d0d0;
+  --topNavShadow: #efefef;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --alertBackground: #161719;
+    --alertBorder: #41464b;
+    --alertShadow: rgba(0, 0, 0, 0.15);
+    --anchorColor: var(--midBlue);
+    --bodyBackground: #1f1f1f;
+    --footerBackground: #1a1d1e;
+    --midBlue: #5b96d5;
+    --searchBorder: #495057;
+    --textColor: #c7c4c1;
+    --topNavBackground: linear-gradient(#161718, #1b1d1f);
+    --topNavBorder: #41464b;
+    --topNavShadow: #2d2d2d;
+  }
+
+  .dark-invert {
+    filter: invert(1);
+  }
+
+  .dark-visible {
+    display: block;
+  }
+
+  .dark-hidden {
+    display: none;
+  }
+}
+
+body {
+  overflow-x:hidden;
+  margin: 0px;
+  line-height: 1.5em;
+  font-size: 16px;
+  color: var(--textColor);
+  background-color: var(--bodyBackground);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif !important;
+}
+
+@media (prefers-color-scheme: light) {
+  .dark-visible {
+    display: none;
+  }
+}
+
+table {
+  font-size: 16px;
+}
+
+.alert {
+  border: 1px solid var(--alertBorder);
+  margin: 24px 8px;
+  padding: 12px;
+  background-color: var(--alertBackground);
+  filter: drop-shadow(3px 3px var(--alertShadow));
+}
+
+.info-table table tbody tr td:first-of-type {
+  white-space: nowrap;
+}
+
+.full-width {
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+
+.logo {
+  color: inherit;
+  text-decoration: none;
+
+  font-size: 28px;
+  font-weight: bold;
+
+}
+.logo b {
+  font-weight: inherit;
+  color: var(--midBlue);
+}
+
+/*
+.light {
+}
+
+.content{
+}
+*/
+
+.top-nav {
+  line-height: 30px;
+  border-bottom: 1px solid var(--topNavBorder);
+  margin: 0px;
+  background-image: var(--topNavBackground);
+  box-shadow: 0px 4px 15px 0px var(--topNavShadow);
+  margin-bottom:1em;
+}
+
+.hide {
+  display:none;
+}
+
+.active a {
+  font-weight: bold;
+}
+
+body .content code {
+  font-size: 0.9em;
+}
+
+code:not(code[class*="language-"]) {
+  background: #3465a41f;
+  border-radius: 2px;
+  padding: 2px 5px;
+}
+
+.dark-hero {
+  background: url(https://htmx.org/img/topo.svg), linear-gradient(#1f1f1f, #2d2d2d) ;
+  height: 240px;
+  line-height: 240px;
+  text-align: center;
+  vertical-align: center;
+  color: whitesmoke;
+  margin-top: -2em;
+  box-shadow:
+          inset 0px 11px 8px -10px #262626,
+          inset 0px -11px 8px -10px #262626;
+  border-bottom: 1px solid var(--topNavBorder);
+}
+  .dark-hero * {
+      opacity: 0;
+      transition: all 500ms ease-in;
+  }
+  .dark-hero sub {
+      display: inline-block;
+      position: relative;
+      top: 40px;
+  }
+  .dark-hero.appear * {
+      opacity: 1;
+      top: 10px;
+  }
+  .dark-hero .logo {
+      font-size: 100px;
+  }
+  .dark-hero .blue {
+      color: var(--lightBlue);
+  }
+
+p {
+  margin: 0.5em 0;
+}
+
+blockquote {
+  border-left: 4px solid whitesmoke;
+  margin: 1em;
+  padding-left: 0.5em;
+}
+
+table {
+  width: 100%;
+}
+
+.hero {
+  text-align: center;
+  font-size: 5em;
+  margin: 0;
+  line-height: 1em;
+}
+
+time {
+  font-weight: bold;
+}
+
+a {
+text-decoration: none;
+color: var(--midBlue)
+}
+
+.center {
+  text-align: center;
+}
+
+.nav {
+  margin-bottom: 1em;
+}
+  .nav ul {
+      list-style: none;
+      padding-left: 12px;
+  }
+
+.hamburger {
+  display: none;
+}
+
+h2:not(:first-child) {
+  margin-top: 42px;
+}
+h3 {
+  margin-top: 32px;
+}
+h4 {
+  margin-top: 16px;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+ul {
+    margin-left: 12px;
+}
+
+ul li {
+    padding: 4px;
+}
+
+ol {
+    margin-left: 12px;
+}
+
+ol li {
+    padding: 4px;
+}
+
+@media(max-width:45rem) {
+  #nav {
+      height: 0px;
+      overflow: hidden;
+      text-align: center;
+      font-size: 22px;
+  }
+  #nav.show {
+      height: initial;
+      overflow: visible;
+  }
+  .hero {
+      font-size: 2.5em;
+  }
+  pre[class*="language-"]  {
+      overflow-x: scroll !important;
+      border-radius: 0 !important;
+  }
+  .info-table  {
+      overflow-x: scroll !important;
+  }
+  .no-mobile {
+      display: none !important;
+  }
+  .hamburger {
+      display: revert;
+      float: right;
+  }
+  .nav {
+      font-size: 1.2em;
+      line-height: 1.3em;
+  }
+}
+
+@media(min-width:45em) {
+  .col {
+      display: table-cell;
+  }
+  .\31 {
+      width: 5%;
+  }
+  .\33 {
+      width: 22%;
+  }
+  .\34 {
+      width: 30%;
+  }
+  .\35 {
+      width: 40%;
+  }
+  .\32 {
+      width: 15%;
+  }
+  .content .row .nav,
+  .logo-wrapper{
+      width:12rem;
+  }
+  .row {
+      display: table;
+      table-layout: fixed;
+      /* border-spacing: 1em 0; */
+  }
+}
+
+.w-100,
+.row {
+  width: 100%;
+}
+
+.card:focus {
+  outline: 0;
+  border: solid var(--midBlue);
+}
+
+hr {
+  outline: 0;
+}
+
+.card {
+  padding: 1em;
+  border: solid #eee;
+}
+
+a[href]:hover, .btn:hover {
+  opacity: .6;
+}
+
+.c {
+  padding: 0 .7em;
+  max-width: 40em;
+  margin: auto;
+}
+
+.c.wide-content {
+  width: 100%
+}
+
+@media (min-width: 640px){
+  .c.wide-content {
+    max-width: 640px
+  }
+}
+
+@media (min-width: 768px){
+  .c.wide-content {
+    max-width: 768px
+  }
+}
+
+@media (min-width: 1024px){
+  .c.wide-content {
+    max-width: 1024px
+  }
+}
+
+@media (min-width: 1280px){
+  .c.wide-content {
+    max-width: 1280px
+  }
+}
+
+@media (min-width: 1536px){
+  .c.wide-content {
+    max-width: 1536px
+  }
+}
+
+.btn.primary {
+  color: white;
+  background: var(--midBlue);
+  border: solid var(--midBlue);
+}
+
+.btn.danger {
+  color: white;
+  background: #d9534f;
+  border: solid #d9534f;
+}
+
+td {
+  padding: 0.2em 0.2em 0.2em 0;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+th {
+  padding: 0.2em 0.2em 0.2em 0;
+  text-align: left;
+  border-bottom: 2px solid #eee;
+}
+
+tbody > tr > th[scope="rowgroup"] {
+  font-style: italic;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+}
+
+.btn {
+  padding: 1em;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  background: Canvas;
+  border: solid;
+  cursor:pointer;
+  border-radius: 8px;
+}
+
+pre {
+  overflow: auto;
+  font-size: 0.9em;
+  background-color: #272822;
+}
+
+table.delete-row-example .htmx-swapping {
+opacity: 0;
+transition: visibility 0s 1s, opacity 1s linear;
+}
+
+/* MENU */
+
+.menu{
+  padding:1em 0;
+}
+
+.github-stars span {
+    position: relative;
+    top: 4px;
+}
+
+/* Content */
+
+.content {
+  padding-top:1em;
+}
+
+h1,h2,h3,h4{
+  margin-bottom: .65em;
+  font-weight: 600;
+  line-height: 1em;
+}
+
+/* UL in content */
+:not(.nav) ul{
+  padding-left: 1em;
+}
+
+.nav ul{
+  padding-left: 0;
+}
+
+.nav ul ul {
+  padding-left:12px;
+}
+
+
+@media(min-width:45em) {
+
+    /* Avoid nav jump */
+  .github-stars {
+    width: 98px;
+  }
+
+    /* Menu */
+  .menu,
+  .navigation > nav{
+      display:flex;
+      align-items:center;
+  }
+  .navigation{
+     flex:1;
+     display:flex;
+     justify-content: space-between;
+     padding-left: calc(1em + 1.5vw);
+  }
+  .navigation-items > *:not(:last-child){
+      margin-right: calc(.5em + .7vw);
+  }
+
+  /* Content */
+  .content .col:not(:nth-child(1)):not(.nav) {
+      padding-left: calc(1em + 1.5vw);
+  }
+  .content .nav > p,
+  .content .nav #contents{
+      position: sticky;
+
+  }
+
+  .content .nav #contents{
+      top: 3.5em;
+  }
+  .content .nav #contents > ul {
+      max-height: calc(100vh - 5rem);
+      overflow-y: scroll;
+  }
+
+  .content .nav > p
+  {
+      position: sticky;
+      top: 2vh;
+  }
+
+  .shift-up-img {
+      position:relative;
+      top:-120px
+  }
+
+}
+
+
+.logo-wrapper {
+white-space: nowrap;
+}
+
+table td:first-child code {
+display: block;
+background: none;
+}
+
+figure {
+    margin: 12px;
+}
+
+figcaption {
+    text-align: center;
+    font-style: italic;
+}
+
+.search-box {
+    transition: all .2s ease-in-out;
+    width: 2.5rem;
+    padding: 4px 6px;
+    border: 2px solid var(--searchBorder);
+    border-radius: 10px;
+    margin-right: 10px;
+    outline: 0;
+}
+
+.search-box::placeholder {
+    text-align: right;
+}
+
+.search-box:hover, .search-box:not(:placeholder-shown) {
+    border: 2px solid var(--midBlue);
+}
+
+.search-box:active, .search-box:focus, .search-box:not(:placeholder-shown) {
+    width: 10rem;
+}
+
+footer {
+margin-top: 2em;
+padding-top: 2em;
+padding-bottom: 5em;
+background-color: var(--footerBackground);
+}
+
+footer .footer-menu {
+text-align: right;
+}
+
+@media(max-width:45rem) {
+footer .footer-haiku {
+  margin-bottom: 3em;
+}
+
+footer .footer-menu {
+  padding-top: 3em;
+  border-top: 1px solid #eee;
+  text-align: left;
+}
+}
+pre[class|="language"] {
+  line-height: 1.3;
+  padding: .5rem;
+  margin: .5rem 0;
+  border-radius: .25rem;
+  color: lightgray;
+}
+.zola-anchor {
+  color: var(--textColor);
+}
+
+.zola-anchor:hover::after {
+  content: ' #';
+}
+</style>
+<link href="https://htmx.org/favicon.svg" rel="icon" type="image/svg+xml"/>
+
+
+
+
+<meta content="Zola v.TODO" name="generator"/>
+</head>
+<body hx-ext="class-tools, preload">
+<header class="top-nav">
+<div class="c">
+<div class="menu">
+<div class="logo-wrapper">
+<a class="logo light" href="/">&lt;<b>/</b>&gt; htm<b>x</b></a>
+<svg _="on click toggle .show on #nav" class="hamburger" height="25" style="margin-bottom:-5px" viewbox="0 0 100 80" width="25">
+<rect height="20" rx="10" style="fill:rgb(52, 101, 164)" width="100"></rect>
+<rect height="20" rx="10" style="fill:rgb(52, 101, 164)" width="100" y="30"></rect>
+<rect height="20" rx="10" style="fill:rgb(52, 101, 164)" width="100" y="60"></rect>
+</svg>
+</div>
+<div class="navigation" hx-boost="true" id="nav">
+<nav class="navigation-items" preload="mouseover">
+<div><a href="/docs/">docs</a></div>
+<div><a href="/reference/">reference</a></div>
+<div><a href="/examples/">examples</a></div>
+<div><a href="/talk/">talk</a></div>
+<div><a href="/essays/">essays</a></div>
+<div hx-disable="">
+<form action="https://google.com/search" aria-label="Sitewide" role="search">
+<input name="q" type="hidden" value="+[inurl:https://htmx.org]"/>
+<label>
+<span style="display:none;">Search</span>
+<input class="search-box" name="q" placeholder="🔍️" type="text"/>
+</label>
+</form>
+</div>
+<div>
+<div class="github-stars" hx-preserve="true" id="github-stars">
+<a aria-label="Star bigskysoftware/htmx on GitHub" class="github-button" data-color-scheme="no-preference: light; light: light; dark: dark;" data-icon="octicon-star" data-show-count="true" href="https://github.com/bigskysoftware/htmx">star</a>
+</div>
+</div>
+</nav>
+</div>
+</div>
+</div>
+</header>
+<main class="c content">
+<style type="text/css">
+.wuw {
+  display:none;
+}
+.uwu {
+  display:none;
+}
+body.lmao .dark-hero .main {
+    display:none;
+}
+body.lmao .dark-hero .wuw {
+    display:block;
+    padding-top: 24px;
+}
+body.lmao .dark-hero .uwu {
+    display:none;
+}
+body.kawaii .dark-hero .main {
+    display:none;
+}
+body.kawaii .dark-hero .wuw {
+    display:none;
+}
+body.kawaii .dark-hero .uwu {
+    display:block;
+    padding-top: 24px;
+}
+
+body.ads .ad {
+  display: block;
+  text-align: center;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+
+body.ads .ad a:hover {
+  opacity: 100%;
+}
+
+body .ad {
+  display: none;
+}
+
+body.ads .ad img {
+  max-width: 90vw;
+}
+
+</style>
+
+<div class="ad" style="margin-bottom: 30px">
+<a href="https://swag.htmx.org">
+<img alt="Ad: MacMall PowerBooks as low as 1999$!
+    Call 888-932-1569. Get your FREE 64MB RAM with your PowerBook!" src="https://htmx.org/img/ads_top.png"/>
+</a>
+</div>
+<div class="dark-hero full-width" classes="add appear">
+<div class="main">
+<span class="logo dark">&lt;<span class="blue">/</span>&gt; <span class="no-mobile">htm<span class="blue">x</span></span></span>
+<sub class="no-mobile"><i>high power tools for HTML</i></sub>
+</div>
+<div class="wuw">
+<a href="https://swag.htmx.org/products/shut-up-warren-tee">
+<img alt="shut up warren ⁺₊✦ uwu" src="https://htmx.org/img/wuw.png"/>
+</a>
+</div>
+<div class="uwu">
+<a href="https://swag.htmx.org/products/htmx-katakana-shirt">
+<img alt="htmx エイチティーエムエックス uwu" src="https://htmx.org/img/kawaii.png"/>
+</a>
+</div>
+</div>
+<div class="ad">
+<a href="https://swag.htmx.org">
+<img alt="Ads: Get Flash! FREE Microsoft Internet Explorer!
+    Netscape Now! (3.0) Site created with Microsoft® FrontPage™.
+    Powered by Microsoft BackOffice." src="https://htmx.org/img/ads_bottom.png"/>
+</a>
+</div>
+<div class="alert" style="border-radius: 8px">
+<b>NEWS:</b> htmx 4.0 <a href="https://four.htmx.org/announcements/2026-08-28-htmx-4.0.0-is-released">has been released</a>!  It is not currently marked as <code>latest</code> in NPM so that people using
+the 2.x line are not accidentally upgraded.  We will mark it <code>latest</code> at some point in 2027.  More details
+at <a href="https://four.htmx.org">https://four.htmx.org</a>
+</div>
+<h2>introduction</h2>
+<p>htmx gives you access to <a href="https://htmx.org/docs/#ajax">AJAX</a>, <a href="https://htmx.org/docs/#css_transitions">CSS Transitions</a>, <a href="https://htmx.org/docs/#websockets-and-sse">WebSockets</a> and <a href="https://htmx.org/docs/#websockets-and-sse">Server Sent Events</a>
+directly in HTML, using <a href="https://htmx.org/reference/#attributes">attributes</a>, so you can build
+<a href="https://htmx.org/examples/">modern user interfaces</a> with the <a href="https://en.wikipedia.org/wiki/HATEOAS" rel="noopener" target="_blank">simplicity</a> and
+<a href="https://www.ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm" rel="noopener" target="_blank">power</a> of hypertext</p>
+<p>htmx is small (<a href="https://cdn.jsdelivr.net/npm/htmx.org/dist/" rel="noopener" target="_blank">~16k min.gz’d</a>),
+<a href="https://github.com/bigskysoftware/htmx/blob/master/package.json" rel="noopener" target="_blank">dependency-free</a>,
+<a href="https://htmx.org/extensions" rel="noopener" target="_blank">extendable</a> &amp; has <strong>reduced</strong> code base sizes by <a href="https://htmx.org/essays/a-real-world-react-to-htmx-port/">67% when compared with react</a></p>
+<h2>motivation</h2>
+<ul>
+<li>Why should only <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a" rel="noopener" target="_blank"><code>&lt;a&gt;</code></a> &amp; <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form" rel="noopener" target="_blank"><code>&lt;form&gt;</code></a> be able to make HTTP requests?</li>
+<li>Why should only <a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/click_event" rel="noopener" target="_blank"><code>click</code></a> &amp; <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/submit_event" rel="noopener" target="_blank"><code>submit</code></a> events trigger them?</li>
+<li>Why should only <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/GET" rel="noopener" target="_blank"><code>GET</code></a> &amp; <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/POST" rel="noopener" target="_blank"><code>POST</code></a> methods be <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods" rel="noopener" target="_blank">available</a>?</li>
+<li>Why should you only be able to replace the <strong>entire</strong> screen?</li>
+</ul>
+<p>By removing these constraints, htmx completes HTML as a <a href="https://en.wikipedia.org/wiki/Hypertext" rel="noopener" target="_blank">hypertext</a></p>
+<h2>quick start</h2>
+<pre class="language-html" data-lang="html" style="background-color:#1f2329;color:#abb2bf;"><code class="language-html" data-lang="html"><span>  &lt;</span><span style="color:#e06c75;">script </span><span style="color:#d19a66;">src</span><span>=</span><span style="color:#98c379;">"https://cdn.jsdelivr.net/npm/htmx.org@2.0.11/dist/htmx.min.js" 
+</span><span>          </span><span style="color:#d19a66;">integrity</span><span>=</span><span style="color:#98c379;">"sha384-2OatzQy1H+Zd/IIrjr1TcuDGqLXeHhbooAyJY1KdQMKnr4LZ22k31GBLdYKHmVjg"
+</span><span>          </span><span style="color:#d19a66;">crossorigin</span><span>=</span><span style="color:#98c379;">"anonymous"</span><span>&gt;&lt;/</span><span style="color:#e06c75;">script</span><span>&gt;
+</span><span>  </span><span style="font-style:italic;color:#848da1;">&lt;!-- have a button POST a click via AJAX --&gt;
+</span><span>  &lt;</span><span style="color:#e06c75;">button </span><span style="color:#d19a66;">hx-post</span><span>=</span><span style="color:#98c379;">"/clicked" </span><span style="color:#d19a66;">hx-swap</span><span>=</span><span style="color:#98c379;">"outerHTML"</span><span>&gt;
+</span><span>    Click Me
+</span><span>  &lt;/</span><span style="color:#e06c75;">button</span><span>&gt;
+</span></code></pre>
+<p>The <a href="https://htmx.org/attributes/hx-post/"><code>hx-post</code></a> and <a href="https://htmx.org/attributes/hx-swap/"><code>hx-swap</code></a> attributes on
+this button tell htmx:</p>
+<blockquote>
+<p>“When a user clicks on this button, issue an AJAX request to /clicked, and replace the entire button with the HTML response”</p>
+</blockquote>
+<p>htmx is the successor to <a href="http://intercoolerjs.org" rel="noopener" target="_blank">intercooler.js</a></p>
+<p>Read the <a href="https://htmx.org/docs/#introduction">docs introduction</a> for a more in-depth… introduction.</p>
+<p>Note that htmx 2.x has dropped IE support.  If you require IE support you can use the <a href="https://v1.htmx.org" rel="noopener" target="_blank">1.x</a>
+code-line, which will be supported in perpetuity.</p>
+<h2><a name="book"></a>book</h2>
+<p>We are happy to announce the release of <a href="https://hypermedia.systems" rel="noopener" target="_blank">Hypermedia Systems</a>, a book on how to build
+<a href="https://htmx.org/essays/hypermedia-driven-applications/">Hypermedia-Driven Applications</a> using htmx &amp; more:</p>
+<div style="text-align: center;padding: 24px">
+<a href="https://www.amazon.com/dp/B0C9S88QV6/ref=sr_1_1?crid=1P0I3GXQK32TN"><img alt="Hypermedia Systems hardcover edition" src="https://htmx.org/img/hypermedia-systems.png"/></a>
+</div>
+<h2>sponsors <iframe height="32" src="https://github.com/sponsors/bigskysoftware/button" style="border: 1px solid gray; border-radius: 12px; float:right" title="Sponsor htmx" width="114"></iframe></h2>
+<p>htmx development can be supported via <a href="https://github.com/sponsors/bigskysoftware?o=esb" rel="noopener" target="_blank">GitHub Sponsors</a></p>
+<p>Thank you to all our generous <a href="https://github.com/sponsors/bigskysoftware?o=esb">supporters</a>, including:</p>
+<style>
+#sponsor-table td {
+  text-align: center;
+  padding: 16px;
+  min-height: 100px;
+  border-bottom: none;
+  width:33%;
+}
+
+@media only screen and (max-width: 760px)  {
+
+	/* Force table to not be like tables anymore */
+	table, thead, tbody, th, td, tr {
+		display: block;
+	}
+    #sponsor-table td {
+      width:90%;
+    }
+    #sponsor-table td * {
+      margin: auto;
+    }
+}
+
+</style>
+<div style="overflow-x: auto">
+<h1 style="margin-top:32px;text-align:center">Platinum Sponsor</h1>
+<div style="display: grid;grid-template-columns: 1fr">
+<div>
+<a data-github-account="commspace" href="https://www.commspace.co.za">
+<img alt="commspace" class="dark-hidden" src="https://htmx.org/img/commspace.svg" style="min-width:200px"/>
+<img alt="commspace" class="dark-visible" src="https://htmx.org/img/commspace-dark.svg" style="min-width:200px"/>
+</a>
+</div>
+</div>
+<h1 style="margin-top:12px;text-align:center">Gold Sponsor</h1>
+<div style="display: grid;grid-template-columns: 1fr; justify-items: center; margin-bottom:40px">
+<div>
+<a href="https://serpapi.com/?utm_source=bigsky_software&amp;utm_campaign=os_sponsorship">
+<img alt="Web Search API" class="dark-hidden" src="https://htmx.org/img/serpapi.svg" style="width:100%;max-width:320px"/>
+<img alt="Web Search API" class="dark-visible" src="https://htmx.org/img/serpapi-dark.svg" style="width:100%;max-width:320px"/>
+</a>
+</div>
+</div>
+<h2 id="silver-sponsors"><a aria-label="Anchor link for: silver-sponsors" class="zola-anchor" href="#silver-sponsors">Silver Sponsors</a></h2>
+<style>
+#silver-sponsors div {
+  text-align: center;
+  padding: 12px;
+}
+#silver-sponsors div a * {
+    width: 80%;
+}
+#silver-sponsors img {
+    min-width: 150px;
+}
+</style>
+<div id="silver-sponsors" style="display: grid;grid-template-columns: repeat(3, 1fr); align-items: center; justify-items: center; ">
+<div>
+<a data-github-account="JetBrainsOfficial" href="https://www.jetbrains.com"><img alt="Jetbrains" src="https://htmx.org/img/jetbrains.svg"/></a>
+</div>
+<div>
+<a href="https://github.blog/2023-04-12-github-accelerator-our-first-cohort-and-whats-next"><img alt="GitHub" class="dark-invert" src="https://htmx.org/img/GitHub_Logo.png" style="max-width:80%;min-width:100px;"/></a>
+</div>
+<div>
+<a data-github-account="craftcms" href="https://craftcms.com">
+<img alt="craft cms" class="dark-hidden" src="https://htmx.org/img/logo-craft-cms.svg"/>
+<img alt="craft cms" class="dark-visible" src="https://htmx.org/img/logo-craft-cms-dark.svg"/>
+</a>
+</div>
+<div>
+<a data-github-account="ButterCMS" href="https://buttercms.com/?utm_campaign=sponsorship&amp;utm_medium=banner&amp;utm_source=htmxhome">
+<img alt="ButterCMS" class="dark-invert" src="https://htmx.org/img/butter-cms.svg" style="min-width: 150px;"/>
+</a>
+</div>
+<div>
+<a data-github-account="Black-HOST" href="https://black.host">
+<img alt="Black Host" class="dark-invert" src="https://htmx.org/img/blackhost-logo.svg"/>
+</a>
+</div>
+<div>
+<a href="https://www.v7n.com/">
+<img alt="V7N" class="dark-hidden" src="https://htmx.org/img/v7n-logo.png"/>
+<img alt="V7N" class="dark-visible" src="https://htmx.org/img/v7n-logo-dark.png"/>
+</a>
+</div>
+<div>
+<a data-github-account="sekunho" href="https://tacohiro.systems/"><img alt="Hiro The Doggo" src="https://htmx.org/img/sekun-doggo.jpg" style="border: 2px solid lightgray; border-radius:20px"/></a>
+</div>
+<div>
+<a href="https://dasfilter.shop/pages/affiliates">
+<img alt="Das Filter" class="dark-hidden" src="https://htmx.org/img/das-filter.svg"/>
+<img alt="Das Filter" class="dark-visible" src="https://htmx.org/img/das-filter-dark.svg"/>
+</a>
+</div>
+<div>
+<a href="https://www.pullapprove.com/?utm_campaign=sponsorship&amp;utm_medium=banner&amp;utm_source=htmx">
+<img alt="PullApprove" class="dark-hidden" src="https://htmx.org/img/pullapprove-logo.svg"/>
+<img alt="PullApprove" class="dark-visible" src="https://htmx.org/img/pullapprove-logo-dark.svg"/>
+</a>
+</div>
+<div>
+<a data-github-account="uibakery" href="https://uibakery.io">
+<img alt="UI Bakery" class="dark-hidden" src="https://htmx.org/img/ui-bakery.svg"/>
+<img alt="UI Bakery" class="dark-visible" src="https://htmx.org/img/ui-bakery-dark.svg"/></a>
+</div>
+<div>
+<a data-github-account="tracebit-com" href="https://tracebit.com/?utm_source=htmx">
+<img alt="Tracebit Cloud Canaries" class="dark-hidden" src="https://htmx.org/img/tracebit-logo.png"/>
+<img alt="Tracebit Cloud Canaries" class="dark-visible" src="https://htmx.org/img/tracebit-logo-dark.png"/>
+</a>
+</div>
+<div>
+<a data-github-account="pubkey" href="https://rxdb.info/?utm_source=sponsor&amp;utm_medium=githubsponsor&amp;utm_campaign=githubsponsor-htmx">
+<img alt="RxDB JavaScript Database" src="https://htmx.org/img/rxdb.svg"/></a>
+</div>
+<div>
+<a href="https://www.ohne-makler.net/"><img alt="Ohne-Makler" src="https://htmx.org/img/ohne-makler.svg" style="width:100%;max-width:150px"/></a>
+</div>
+<div>
+<a data-github-account="cased" href="https://cased.com///">
+<img alt="Developer friendly DevOps" class="dark-hidden" src="https://htmx.org/img/Cased_Logo_DarkBlue.svg" style="width:100%;max-width:250px"/>
+<img alt="Developer friendly DevOps" class="dark-visible" src="https://htmx.org/img/Cased_Logo_Beige-01.svg" style="width:100%;max-width:250px"/>
+</a>
+</div>
+<div>
+<a data-github-account="llcorg" href="https://www.llc.org/">
+<img alt="How to start an LLC - a guide from LLC.org, proud open source sponsor" src="https://htmx.org/img/llc-org.svg" style="width:100%;max-width:250px"/>
+</a>
+</div>
+<div>
+<a data-github-account="VPSServerCom" href="https://www.vpsserver.com/">
+<img alt="VPS Server Hosting in the Cloud: Cost Efficiency" class="dark-hidden" src="https://htmx.org/img/vps-server-logo.svg" style="width:100%;max-width:250px"/>
+<img alt="VPS Server Hosting in the Cloud: Cost Efficiency" class="dark-visible" src="https://htmx.org/img/vps-server-logo-dark.svg" style="width:100%;max-width:250px"/>
+</a>
+</div>
+<div>
+<a data-github-account="appleple" href="https://www.a-blogcms.jp/">
+<img alt="a-blog cms" src="https://htmx.org/img/ablogcms_logo.svg" style="width:100%;max-width:250px"/>
+</a>
+</div>
+<div>
+<a data-github-account="CoverageCritic" href="https://broadbandmap.com/">
+<img alt="Find Internet Providers With Broadband Map" class="dark-hidden" src="https://htmx.org/img/BroadbandMapLogo2LineLightMode.png" style="width:100%;max-width:250px"/>
+<img alt="Find Internet Providers With Broadband Map" class="dark-visible" src="https://htmx.org/img/BroadbandMapLogo2LineDarkMode.png" style="width:100%;max-width:250px"/>
+</a>
+</div>
+<div>
+<a data-github-account="Follower24" href="https://www.follower24.de/">
+<img alt="Follower24" class="dark-hidden" src="https://htmx.org/img/follower_light.svg" style="width:100%;max-width:250px"/>
+<img alt="Follower24" class="dark-visible" src="https://htmx.org/img/follower_dark.svg" style="width:100%;max-width:250px"/>
+</a>
+</div>
+<div>
+<a data-github-account="ExchangeRate-API" href="https://www.exchangerate-api.com">
+<img alt="The Accurate &amp; Reliable Exchange Rate API" class="dark-hidden" src="https://htmx.org/img/exchange-rate-api.png" style="width:100%;max-width:250px"/>
+<img alt="The Accurate &amp; Reliable Exchange Rate API" class="dark-visible" src="https://htmx.org/img/exchange-rate-api-dark.png" style="width:100%;max-width:250px"/>
+</a>
+</div>
+<div>
+<a data-github-account="mersano" href="https://instant-famous.com/">
+<img alt="Instant Famous" src="https://htmx.org/img/rsz_instant_famous.png" style="width:100%;max-width:250px"/>
+</a>
+</div>
+<div>
+<a data-github-account="blacksandsmedia" href="https://hellostake.com/au/referral-code">
+<img alt="Stake" src="https://htmx.org/img/stake.jpeg" style="width:100%;max-width:250px"/>
+</a>
+</div>
+<div>
+<a href="https://prospex.ch">
+<img alt="Prospex" class="dark-invert" src="https://htmx.org/img/prospex.svg" style="width:100%;max-width:250px"/>
+</a>
+</div>
+</div>
+<div style="text-align: center;font-style: italic;margin-top: 26px;">ʕ •ᴥ•ʔ made in montana</div>
+<footer>
+<div class="c content">
+<div class="row">
+<div class="6 col footer-haiku">
+<h2>haiku</h2>
+<p><em>
+                    javascript fatigue:<br/>
+                    longing for a hypertext<br/>
+                    already in hand
+                </em></p>
+</div>
+<div class="6 col footer-menu">
+<div><a href="/docs/">docs</a></div>
+<div><a href="/reference/">reference</a></div>
+<div><a href="/examples/">examples</a></div>
+<div><a href="/talk/">talk</a></div>
+<div><a href="/essays/">essays</a></div>
+<div><a href="https://twitter.com/htmx_org">@htmx_org</a></div>
+</div>
+</div>
+<div class="row" style="text-align: center;">
+<div class="col">
+<img alt="" src="https://htmx.org/img/bss_bars.png" style="max-width: 30px; margin-top: 3em;"/>
+</div>
+</div>
+</div>
+</footer>
+
+
+</div></main></body>
+</html>

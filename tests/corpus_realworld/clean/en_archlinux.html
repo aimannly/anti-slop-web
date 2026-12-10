@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="#08C" name="theme-color"/>
+<title>Arch Linux</title>
+<style data-inlined-from="https://archlinux.org/static/archlinux_common_style/navbar.css">/* inlined @import https://archlinux.org/static/archlinux_common_style/generic.css */
+:root {
+    --archlinux-blue: #08c;
+    --archlinux-blue-light1: #f6f9fc;
+    --archlinux-blue-light2: #ecf2f5;
+    --archlinux-blue-bright: #0ae;
+    --archlinux-blue-dark1: #2a2e33;
+    --archlinux-blue-dark2: #191b1e;
+
+    --primary: var(--archlinux-blue-light1);
+    --link: var(--archlinux-blue);
+    --link-hover: #363636;
+
+    --scheme-main: var(--scheme-main);
+    --body-background-color: var(--primary);
+
+    --footer-background-color: var(--primary);
+    --footer-padding: 1rem 1.5rem 1rem;
+
+    --archlinux-color-green: rgb(0, 128, 0);
+    --archlinux-color-red: rgb(207, 0, 0);
+    --archlinux-color-orange: rgb(255, 164, 5);
+
+    --archlinux-gray-900: rgba(0, 0, 0, 0.9);
+}
+
+
+
+#archnavbar {
+    --archnavbar-logo: url("https://archlinux.org/static/archlinux_common_style/archlogo.svg");
+    --archnavbar-logo-width: 190px;
+    --archnavbar-logo-height: 40px;
+
+    --archnavbar-font-color: #999;
+    --archnavbar-font-color-hover: white;
+    --archnavbar-font-size: 14px;
+    --archnavbar-font-family: sans-serif;
+
+    --archnavbar-background-color: #333;
+    --archnavbar-border: 5px solid var(--archlinux-blue);
+
+    background: var(--archnavbar-background-color) none repeat scroll 0 0 !important;
+    border-bottom: var(--archnavbar-border) !important;
+    min-height: var(--archnavbar-logo-height) !important;
+    padding: 10px 15px !important;
+    box-sizing: unset;
+
+    #logo {
+        background: rgba(0, 0, 0, 0) var(--archnavbar-logo) no-repeat scroll 0 0 !important;
+        background-size: 100% !important;
+        height: var(--archnavbar-logo-height) !important;
+        width: var(--archnavbar-logo-width) !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        float: left !important;
+
+        & a {
+            display: block !important;
+            height: var(--archnavbar-logo-height) !important;
+            width: var(--archnavbar-logo-width) !important;
+            text-indent: -9999px !important;
+        }
+    }
+
+    & #archnavbarlist li a {
+        color: var(--archnavbar-font-color);
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    & ul {
+        display: block;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        text-align: right;
+        font-size: 0;
+        letter-spacing: 0;
+
+        & li {
+            display: inline-block;
+            font-size: var(--archnavbar-font-size);
+            font-family: var(--archnavbar-font-family) !important;
+            line-height: 1.4;
+            letter-spacing: 0;
+            padding-top: 14px;
+            padding-right: 15px;
+            padding-left: 15px;
+            margin: 0;
+
+            & a:hover {
+                color: var(--archnavbar-font-color-hover) !important;
+                text-decoration: underline !important;
+            }
+        }
+    }
+}
+</style>
+<style data-inlined-from="https://archlinux.org/static/archweb.css" media="screen">/*
+ * Font sizing based on 16px browser defaults (use em):
+ *   14px = 0.875em
+ *   13px = 0.812em
+ *   12px = 0.75em
+ *   11px = 0.6875em
+ */
+
+/* simple reset */
+* {
+    margin: 0;
+    padding: 0;
+    line-height: 1.4;
+}
+
+/* general styling */
+body {
+    min-width: 650px;
+    background: #f6f9fc;
+    color: #222;
+    font: normal 100% sans-serif;
+    text-align: center;
+}
+
+p {
+    margin: .33em 0 1em;
+}
+
+ol,
+ul {
+    margin-bottom: 1em;
+    padding-left: 2em;
+}
+
+    ul {
+        list-style: square;
+    }
+
+code {
+    font-family: monospace, monospace;
+    background: #ffd;
+    padding: 0.15em 0.25em;
+}
+
+pre {
+    font-family: monospace, monospace;
+    border: 1px solid #bdb;
+    background: #dfd;
+    padding: 0.5em;
+    margin: 1em;
+}
+
+    pre code {
+        display: block;
+        background: none;
+        overflow: auto;
+    }
+
+blockquote {
+    margin: 1.5em 2em;
+}
+
+input {
+    vertical-align: middle;
+}
+
+select[multiple] {
+    padding: 1px 0;
+}
+
+    select[multiple] option {
+        padding: 0 0.5em 0 0.3em;
+    }
+
+input[type=submit] {
+    padding: 0 0.6em;
+}
+
+.clear {
+    clear: both;
+}
+
+.hide {
+    display: none;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #888;
+}
+
+img {
+    border: 0;
+}
+
+/* scale fonts down to a sane default (16 * .812 = 13px) */
+#content {
+    font-size: 0.812em;
+}
+
+/* link style */
+a {
+    text-decoration: none;
+}
+
+    a:link,
+    a:visited,
+    th a:visited {
+        color: #08c;
+    }
+
+    a:hover,
+    a:focus,
+    a:visited,
+    a:visited:hover {
+        color: #08c;
+        text-decoration: underline;
+    }
+
+/* special anchor elements */
+a.headerlink {
+    visibility: hidden;
+    padding-left: 0.5em;
+}
+
+h3:hover > a.headerlink {
+    visibility: visible;
+}
+
+/* headings */
+h2 {
+    font-size: 1.5em;
+    margin-bottom: 0.5em;
+    border-bottom: 1px solid #888;
+}
+
+h3 {
+    font-size: 1.25em;
+    margin-top: .5em;
+}
+
+h4 {
+    font-size: 1.15em;
+    margin-top: 1em;
+}
+
+h5 {
+    font-size: 1em;
+    margin-top: 1em;
+}
+
+/* general layout */
+#content {
+    width: 95%;
+    margin: 0 auto;
+    text-align: left;
+}
+
+#content-left-wrapper {
+    float: left;
+    width: 100%; /* req to keep content above sidebar in source code */
+}
+
+#content-left {
+    margin: 0 340px 0 0;
+}
+
+#content-right {
+    float: left;
+    width: 300px;
+    margin-left: -300px;
+}
+
+div.box {
+    margin-bottom: 1.5em;
+    padding: 0.65em;
+    background: #ecf2f5;
+    border: 1px solid #bcd;
+}
+
+#footer {
+    clear: both;
+    margin: 2em 0 1em;
+}
+
+    #footer p {
+        margin: 0;
+        text-align: center;
+        font-size: 0.85em;
+    }
+
+/* alignment */
+div.center,
+table.center,
+img.center {
+    width: auto;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+p.center,
+td.center,
+th.center {
+    text-align: center;
+}
+
+/* table generics */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    table .wrap {
+        white-space: normal;
+    }
+
+th,
+td {
+    white-space: nowrap;
+    text-align: left;
+}
+
+    th {
+        vertical-align: middle;
+        font-weight: bold;
+    }
+
+    td {
+        vertical-align: top;
+    }
+
+/* table pretty styles */
+table.pretty2 {
+    width: auto;
+    margin-top: 0.25em;
+    margin-bottom: 0.5em;
+    border-collapse: collapse;
+    border: 1px solid #bbb;
+}
+
+    .pretty2 th {
+        padding: 0.35em;
+        background: #eee;
+        border: 1px solid #bbb;
+    }
+
+    .pretty2 td {
+        padding: 0.35em;
+        border: 1px dotted #bbb;
+    }
+
+table.compact {
+    width: auto;
+}
+
+    .compact td {
+        padding: 0.25em 0 0.25em 1.5em;
+    }
+
+
+/* definition lists */
+dl {
+    clear: both;
+}
+
+    dl dt,
+    dl dd {
+        margin-bottom: 4px;
+        padding: 8px 0 4px;
+        font-weight: bold;
+        border-top: 1px dotted #bbb;
+    }
+
+    dl dt {
+        color: #333;
+        float:left;
+        padding-right:15px;
+    }
+
+/* forms and input styling */
+form p {
+    margin: 0.5em 0;
+}
+
+fieldset {
+    border: 0;
+}
+
+label {
+    width: 12em;
+    vertical-align: top;
+    display: inline-block;
+    font-weight: bold;
+}
+
+input[type=text],
+input[type=password],
+textarea {
+    padding: 0.10em;
+}
+
+form.general-form label,
+form.general-form .form-help {
+    width: 10em;
+    vertical-align: top;
+    display: inline-block;
+}
+
+form.general-form input[type=text],
+form.general-form textarea {
+    width: 45%;
+}
+
+/* archdev navbar */
+#archdev-navbar {
+    margin: 1.5em 0;
+}
+
+    #archdev-navbar ul {
+        list-style: none;
+        margin: -0.5em 0;
+        padding: 0;
+    }
+
+    #archdev-navbar li {
+        display: inline;
+        margin: 0;
+        padding: 0;
+        font-size: 0.9em;
+    }
+
+        #archdev-navbar li a {
+            padding: 0 0.5em;
+            color: #07b;
+        }
+
+/* error/info messages (x pkg is already flagged out-of-date, etc) */
+#sys-message {
+    width: 35em;
+    text-align: center;
+    margin: 1em auto;
+    padding: 0.5em;
+    background: #fff;
+    border: 1px solid #f00;
+}
+
+    #sys-message p {
+        margin: 0;
+    }
+
+ul.errorlist {
+    color: red;
+}
+
+form ul.errorlist {
+    margin: 0.5em 0;
+}
+
+/* JS sorting via tablesorter */
+table th.tablesorter-header {
+    padding-right: 20px;
+    background-image: url(data:image/gif;base64,R0lGODlhFQAJAIAAACMtMP///yH5BAEAAAEALAAAAAAVAAkAAAIXjI+AywnaYnhUMoqt3gZXPmVg94yJVQAAOw==);
+    background-repeat: no-repeat;
+    background-position: center right;
+    cursor: pointer;
+}
+
+table thead th.tablesorter-headerAsc {
+    background-color: #e4eeff;
+    background-image: url(data:image/gif;base64,R0lGODlhFQAEAIAAACMtMP///yH5BAEAAAEALAAAAAAVAAQAAAINjI8Bya2wnINUMopZAQA7);
+}
+
+table thead th.tablesorter-headerDesc {
+    background-color: #e4eeff;
+    background-image: url(data:image/gif;base64,R0lGODlhFQAEAIAAACMtMP///yH5BAEAAAEALAAAAAAVAAQAAAINjB+gC+jP2ptn0WskLQA7);
+}
+
+table thead th.sorter-false {
+    background-image: none;
+    cursor: default;
+}
+
+.tablesorter-header:focus {
+    outline: none;
+}
+
+/**
+ *  PAGE SPECIFIC STYLES
+ */
+
+/* home: introduction */
+#intro p.readmore {
+    margin: -0.5em 0 0 0;
+    font-size: .9em;
+    text-align: right;
+}
+
+/* home: news */
+#news {
+    margin-top: 1.5em;
+}
+
+    #news h3 {
+        float: left;
+        padding-bottom: .5em
+    }
+
+    #news div {
+        margin-bottom: 1em;
+    }
+
+        #news div p {
+            margin-bottom: 0.5em;
+        }
+
+    #news .more {
+        font-weight: normal;
+    }
+
+    #news .rss-icon {
+        float: right;
+        margin-top: 1em;
+    }
+
+    #news h4 {
+        clear: both;
+        font-size: 1em;
+        margin-top: 1.5em;
+        border-bottom: 1px dotted #bbb;
+    }
+
+    #news .timestamp {
+        float: right;
+        font-size: 0.85em;
+        margin: -1.8em 0.5em 0 0;
+    }
+
+/* home: arrowed headings */
+#news h3 a {
+    display: block;
+    background: #1794D1;
+    font-size: 15px;
+    padding: 2px 10px;
+    color: white;
+}
+
+    #news a:active {
+        color: white;
+    }
+
+h3 span.arrow {
+    display: block;
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid #1794D1;
+    margin: 0 auto;
+    font-size: 0;
+    line-height: 0px;
+}
+
+/* home: headings inside news previews */
+#news div.article-content h1,
+#news div.article-content h2,
+#news div.article-content h3,
+#news div.article-content h4,
+#news div.article-content h5 {
+    /* cancel styling for #news h3 */
+    float: none;
+    padding-bottom: 0em;
+    /* cancel styling for #news h4 */
+    clear: none;
+    border-bottom: none;
+    /* force the style of normal h5 */
+    font-size: 1em;
+    margin-top: 1em;
+    margin-bottom: 0em;
+}
+
+/* planet: posts */
+#planet {
+    margin-top: 1.5em;
+}
+
+    #planet h3 {
+        float: left;
+        padding-bottom: .5em
+    }
+
+    #planet div {
+        margin-bottom: 1em;
+    }
+
+        #planet div p {
+            margin-bottom: 0.5em;
+        }
+
+    #planet .more {
+        font-weight: normal;
+    }
+
+    #planet .rss-icon {
+        float: right;
+        margin-top: 1em;
+    }
+
+    #planet h4 {
+        clear: both;
+        font-size: 1em;
+        margin-top: 1.5em;
+        border-bottom: 1px dotted #bbb;
+    }
+
+    #planet .timestamp {
+        float: right;
+        font-size: 0.85em;
+        margin: -1.8em 0.5em 0 0;
+    }
+
+#planet .article-author {
+    font-style: italic;
+    text-align: right;
+}
+
+#nav-sidebar .planet-list {
+    list-style: square;
+    padding-left: 1em;
+}
+
+/* home: pkgsearch box */
+#pkgsearch {
+    padding: 1em 0.75em;
+    background: #3ad;
+    color: #fff;
+    border: 1px solid #08b;
+}
+
+    #pkgsearch label {
+        width: auto;
+        padding: 0.1em 0;
+    }
+
+    #pkgsearch input {
+        width: 10em;
+        float: right;
+        font-size: 1em;
+        color: #000;
+        background: #fff;
+        border: 1px solid #09c;
+    }
+
+    .pkgsearch-typeahead {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        z-index: 1000;
+        display: none;
+        float: left;
+        padding: 0.15em 0.1em;
+        margin: 0;
+        min-width: 10em;
+        font-size: 1em;
+        text-align: left;
+        list-style: none;
+        background-color: #f6f9fc;
+        border: 1px solid #09c;
+    }
+
+        .pkgsearch-typeahead li a {
+            color: #000;
+        }
+
+        .pkgsearch-typeahead li:hover a,
+        .pkgsearch-typeahead li.active a {
+            color: #07b;
+        }
+
+/* home: recent pkg updates */
+#pkg-updates h3 {
+    margin: 0 0 0.3em;
+}
+
+    #pkg-updates .more {
+        font-weight: normal;
+    }
+
+    #pkg-updates .rss-icon {
+        float: right;
+        margin: -2em 0 0 0;
+    }
+
+    #pkg-updates table {
+        margin: 0;
+    }
+
+    #pkg-updates td.pkg-name {
+        white-space: normal;
+    }
+
+    #pkg-updates td.pkg-arch {
+        text-align: right;
+    }
+
+    #pkg-updates span.testing {
+        font-style: italic;
+    }
+
+    #pkg-updates span.staging {
+        font-style: italic;
+        color: #ff8040;
+    }
+
+/* home: sidebar navigation */
+#nav-sidebar ul {
+    list-style: none;
+    margin: 0.5em 0 0.5em 1em;
+    padding: 0;
+}
+
+/* home: sidebar components (navlist, sponsors, pkgsearch, etc) */
+div.widget {
+    margin-bottom: 1.5em;
+}
+
+/* feeds page */
+#rss-feeds .rss {
+    padding-right: 20px;
+    background: url(https://archlinux.org/static/rss.svg) top right no-repeat;
+}
+
+/* artwork: logo images */
+#artwork img.inverted {
+    background: #333;
+    padding: 0;
+}
+
+#artwork div.imagelist img {
+    display: inline;
+    margin: 0.75em;
+}
+
+/* news: article list */
+.news-nav {
+    float: right;
+    margin-top: -2.2em;
+}
+
+    .news-nav .prev,
+    .news-nav .next {
+        margin: 0 1em;
+    }
+
+/* news: article pages */
+div.news-article .article-info {
+    margin: 0;
+    color: #999;
+}
+
+/* news: add/edit article */
+#newsform {
+    width: 60em;
+}
+
+    #newsform input[type=text],
+    #newsform textarea {
+        width: 75%;
+    }
+
+#news-preview {
+    display: none;
+}
+
+/* todolists: list */
+.todolist-nav {
+    float: right;
+    margin-top: -2.2em;
+}
+
+    .todolist-nav .prev,
+    .todolist-nav .next {
+        margin: 0 1em;
+    }
+
+/* donate: donor list */
+#donor-list ul {
+    width: 100%;
+}
+    /* max 4 columns, but possibly fewer if screen size doesn't allow for more */
+    #donor-list li {
+        float: left;
+        width: 25%;
+        min-width: 20em;
+    }
+
+/* download page */
+#arch-downloads h3 {
+    border-bottom: 1px dotted #bbb;
+}
+
+/* pkglists/devlists */
+table.results {
+    font-size: 0.846em;
+    border-top: 1px dotted #999;
+    border-bottom: 1px dotted #999;
+}
+
+    .results th {
+        padding: 0.5em 1em 0.25em 0.25em;
+        border-bottom: 1px solid #999;
+        white-space: nowrap;
+        background-color:#fff;
+    }
+
+    .results td {
+        padding: .3em 1em .3em 3px;
+    }
+
+    .results .flagged {
+        color: red;
+    }
+
+    .results tr.empty td {
+        text-align: center;
+    }
+
+    .results [hidden] {
+        display: none;
+    }
+
+/* pkglist: layout */
+#pkglist-about {
+    margin-top: 1.5em;
+}
+
+/* pkglist: results navigation */
+.pkglist-stats {
+    font-size: 0.85em;
+}
+
+#pkglist-results .pkglist-nav {
+    float: right;
+    margin-top: -2.2em;
+}
+
+.pkglist-nav .prev {
+    margin-right: 1em;
+}
+
+.pkglist-nav .next {
+    margin-right: 1em;
+}
+
+/* search fields  and other filter selections */
+.filter-criteria {
+    margin-bottom: 1em;
+}
+
+.filter-criteria h3 {
+    font-size: 1em;
+    margin-top: 0;
+}
+
+.filter-criteria div {
+    float: left;
+    margin-right: 1.65em;
+    font-size: 0.85em;
+}
+
+.filter-criteria legend {
+    display: none;
+}
+
+.filter-criteria label {
+    width: auto;
+    display: block;
+    font-weight: normal;
+}
+
+/* pkgdetails: details links that float on the right */
+#pkgdetails #detailslinks {
+    float: right;
+}
+
+    #pkgdetails #detailslinks h4 {
+        margin-top: 0;
+        margin-bottom: 0.25em;
+    }
+
+    #pkgdetails #detailslinks ul {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 0;
+        font-size: 0.846em;
+    }
+
+    #pkgdetails #detailslinks > div {
+        padding: 0.5em;
+        margin-bottom: 1em;
+        background: #eee;
+        border: 1px solid #bbb;
+    }
+
+#pkgdetails #actionlist .flagged {
+    color: red;
+    font-size: 0.9em;
+    font-style: italic;
+}
+
+/* pkgdetails: pkg info */
+#pkgdetails #pkginfo {
+    width: auto;
+}
+
+    #pkgdetails #pkginfo td {
+        padding: 0.25em 0 0.25em 1.5em;
+    }
+
+    #pkgdetails #pkginfo .userdata {
+        font-size: 0.85em;
+        padding: 0.5em;
+    }
+
+    #pkgdetails #pkginfo .recent {
+        color: green;
+        font-weight: bold;
+        text-decoration: underline dotted;
+    }
+
+/* pkgdetails: flag package */
+#flag-pkg-form label {
+    width: 10em;
+}
+
+#flag-pkg-form textarea,
+#flag-pkg-form input[type=text] {
+    width: 45%;
+}
+
+#flag-pkg-form #id_website {
+    display: none;
+}
+
+#flag-pkg-form div.recentwarning {
+    width: calc(45% - 4px); /* Minus padding to match text fields above */
+    padding: 4px 6px;
+    display: inline-block;
+
+    color: #a94442;
+    background: #f2dede;
+    border: 1px solid #ebccd1;
+}
+
+/* pkgdetails: deps, required by and file lists */
+#pkgdetails #metadata {
+    clear: both;
+}
+
+#pkgdetails #metadata h3 {
+    background: #555;
+    color: #fff;
+    font-size: 1em;
+    margin-bottom: 0.5em;
+    padding: 0.2em 0.35em;
+}
+
+#pkgdetails #metadata ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#pkgdetails #metadata li {
+    padding-left: 0.5em;
+}
+
+#pkgdetails #metadata p {
+    padding-left: 0.5em;
+}
+
+#pkgdetails #metadata .message {
+    font-style: italic;
+}
+
+#pkgdetails #metadata br {
+    clear: both;
+}
+
+#pkginfo #rebuilderdstatus {
+    font-weight: bold;
+}
+
+#pkginfo .rebuilderd-good {
+    color: green;
+}
+
+#pkginfo .rebuilderd-bad {
+    color: red;
+}
+
+#pkgdetails #pkgdeps {
+    float: left;
+    width: 48%;
+    margin-right: 2%;
+}
+
+#pkgdetails #metadata .virtual-dep,
+#pkgdetails #metadata .testing-dep,
+#pkgdetails #metadata .staging-dep,
+#pkgdetails #metadata .opt-dep,
+#pkgdetails #metadata .make-dep,
+#pkgdetails #metadata .check-dep,
+#pkgdetails #metadata .dep-desc {
+    font-style: italic;
+}
+#pkgdetails #pkgreqs {
+    float: left;
+    width: 50%;
+}
+
+#pkgdetails #pkgfiles, #sonames {
+    clear: left;
+    padding-top: 1em;
+}
+
+#pkgfilelist li.d {
+    color: #666;
+}
+
+#pkgfilelist li.f {
+}
+
+/* mirror stuff */
+table td.country {
+    white-space: normal;
+}
+
+#list-generator div ul {
+    list-style: none;
+    display: inline;
+    padding-left: 0;
+}
+
+    #list-generator div ul li {
+        display: inline;
+    }
+
+.visualize-mirror .axis path,
+.visualize-mirror .axis line {
+    fill: none;
+    stroke: #000;
+    stroke-width: 3px;
+    shape-rendering: crispEdges;
+}
+
+.visualize-mirror .url-dot {
+    stroke: #000;
+}
+
+.visualize-mirror .url-line {
+    fill: none;
+    stroke-width: 1.5px;
+}
+
+/* dev/packager biographies */
+#arch-bio-toc {
+    width: 75%;
+    margin: 0 auto;
+    text-align: center;
+}
+
+    #arch-bio-toc a {
+        white-space: nowrap;
+    }
+
+.arch-bio-entry {
+    width: 75%;
+    min-width: 640px;
+    margin: 0 auto;
+}
+
+    .arch-bio-entry td.pic {
+        vertical-align: top;
+        padding-right: 15px;
+        padding-top: 2.25em;
+    }
+
+        .arch-bio-entry td.pic img {
+            padding: 4px;
+            border: 1px solid #ccc;
+        }
+
+    .arch-bio-entry td h3 {
+        border-bottom: 1px dotted #ccc;
+        margin-bottom: 0.5em;
+    }
+
+    .arch-bio-entry table.bio {
+        margin-bottom: 2em;
+    }
+
+        .arch-bio-entry table.bio th {
+            color: #666;
+            font-weight: normal;
+            text-align: right;
+            padding-right: 0.5em;
+            vertical-align: top;
+            white-space: nowrap;
+        }
+
+        .arch-bio-entry table.bio td {
+            width: 100%;
+            padding-bottom: 0.25em;
+            white-space: normal;
+        }
+
+/* dev: login/out */
+#dev-login {
+    width: auto;
+}
+
+/* tables rows: highlight on mouse-vover */
+#article-list tr:hover,
+#clocks-table tr:hover,
+#dev-dashboard tr:hover,
+#dev-todo-lists tr:hover,
+#dev-todo-pkglist tr:hover,
+#pkglist-results tr:hover,
+#stats-area tr:hover {
+    background: #ffd;
+}
+
+.results tr:nth-child(even of :not([hidden])),
+#article-list tr:nth-child(even) {
+    background: #e4eeff;
+}
+
+.results tr:nth-child(odd of :not([hidden])),
+#article-list tr:nth-child(odd) {
+    background: #fff;
+}
+
+/* dev dashboard: */
+table.dash-stats .key {
+    width: 50%;
+}
+
+/* dev dashboard: admin actions (add news items, todo list, etc) */
+ul.admin-actions {
+    float: right;
+    list-style: none;
+    margin-top: -2.5em;
+}
+
+    ul.admin-actions li {
+        display: inline;
+        padding-left: 1.5em;
+    }
+
+/* colored yes/no type values */
+.todo-table .complete,
+.signoff-yes,
+#key-status .signed-yes,
+#release-list .available-yes {
+    color: green;
+}
+
+.todo-table .incomplete,
+.signoff-no,
+#key-status .signed-no,
+#release-list .available-no {
+    color: red;
+}
+
+.todo-table .inprogress,
+.signoff-bad {
+    color: darkorange;
+}
+
+
+/* todo lists (public and private) */
+.todo-info {
+    color: #999;
+    border-bottom: 1px dotted #bbb;
+}
+
+.todo-description {
+    margin-top: 1em;
+    padding-left: 2em;
+    max-width: 900px;
+}
+
+.todo-pkgbases {
+    border-top: 1px dotted #bbb;
+}
+
+.todo-list h4 {
+    margin-top: 0;
+    margin-bottom: 0.4em;
+}
+
+/* dev: signoff page */
+#dev-signoffs tr:hover {
+    background: #ffd;
+}
+
+ul.signoff-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.signoff-yes {
+    font-weight: bold;
+}
+
+.signoff-disabled {
+    color: gray;
+}
+
+/* highlight current website in the navbar */
+header.anb-home ul li#anb-home a,
+header.anb-packages ul li#anb-packages a,
+header.anb-download ul li#anb-download a {
+    color: white !important;
+}
+
+/* visualizations page */
+.visualize-buttons {
+    margin: 0.5em 0.33em;
+}
+
+.visualize-chart {
+    position: relative;
+    height: 500px;
+    margin: 0.33em;
+}
+
+#visualize-archrepo .treemap-cell {
+    border: solid 1px white;
+    overflow: hidden;
+    position: absolute;
+}
+
+    #visualize-archrepo .treemap-cell span {
+        padding: 3px;
+        font-size: 0.85em;
+        line-height: 1em;
+    }
+
+#visualize-keys svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* releases */
+#release-table th:first-of-type {
+    width: 30px;
+}
+
+/* itemprops */
+.itemprop {
+    display: none;
+}
+
+.pgp-key-ids span:before {
+    content: " ";
+}
+
+/* make the div not take the whole width */
+.pgp-key-ids {
+    display: inline-block;
+}
+
+.logout-form {
+    display: inline-block;
+
+    /* style input as a normal anchor */
+    input {
+      background: none !important;
+      border: none;
+      padding: 0 0.5em !important;
+      /* optional */
+      font-family: arial, sans-serif;
+      font-size: 100%;
+      /*input has OS specific font-family*/
+      color: #07b;
+    }
+
+    input:hover {
+        text-decoration: underline;
+        cursor: pointer;
+    }
+}
+</style>
+<link href="https://archlinux.org/static/archlinux_common_style/favicon.png" rel="icon" type="image/png"/>
+<link href="https://archlinux.org/static/archlinux_common_style/favicon.png" rel="shortcut icon" type="image/png"/>
+<link href="https://archlinux.org/static/archlinux_common_style/apple-touch-icon-57x57.png" rel="apple-touch-icon"/>
+<link href="https://archlinux.org/static/archlinux_common_style/apple-touch-icon-72x72.png" rel="apple-touch-icon" sizes="72x72"/>
+<link href="https://archlinux.org/static/archlinux_common_style/apple-touch-icon-114x114.png" rel="apple-touch-icon" sizes="114x114"/>
+<link href="https://archlinux.org/static/archlinux_common_style/apple-touch-icon-144x144.png" rel="apple-touch-icon" sizes="144x144"/>
+<link href="/opensearch/packages/" rel="search" title="Arch Linux Packages" type="application/opensearchdescription+xml"/>
+<link href="/feeds/news/" rel="alternate" title="Arch Linux News Updates" type="application/rss+xml"/>
+<link href="/feeds/packages/" rel="alternate" title="Arch Linux Package Updates" type="application/rss+xml"/>
+
+<link href="https://fosstodon.org/@archlinux" rel="me" title="Arch Linux Mastodon"/>
+</head>
+<body class="">
+<header class="anb-home">
+<div id="archnavbar">
+<div id="logo"><a href="/" title="Return to the main page">Arch Linux</a></div>
+<div id="archnavbarmenu">
+<ul id="archnavbarlist">
+<li id="anb-home"><a href="/" title="Arch news, packages, projects and more">Home</a></li>
+<li id="anb-packages"><a href="/packages/" title="Arch Package Database">Packages</a></li>
+<li id="anb-forums"><a href="https://bbs.archlinux.org/" title="Community forums">Forums</a></li>
+<li id="anb-wiki"><a href="https://wiki.archlinux.org/" title="Community documentation">Wiki</a></li>
+<li id="anb-gitlab"><a href="https://gitlab.archlinux.org/archlinux" title="GitLab">GitLab</a></li>
+<li id="anb-security"><a href="https://security.archlinux.org/" title="Arch Linux Security Tracker">Security</a></li>
+<li id="anb-aur"><a href="https://aur.archlinux.org/" title="Arch Linux User Repository">AUR</a></li>
+<li id="anb-download"><a href="/download/" title="Get Arch Linux">Download</a></li>
+</ul>
+</div>
+</div>
+</header>
+<div id="content">
+<div id="archdev-navbar">
+</div>
+<div id="content-left-wrapper">
+<div id="content-left">
+<div class="box" id="intro">
+<h2>A simple, lightweight distribution</h2>
+<p>You've reached the website for <strong>Arch Linux</strong>, a
+    lightweight and flexible Linux® distribution that tries to Keep It
+    Simple.</p>
+<p>Currently we have official packages optimized for the x86-64
+    architecture. We complement our official package sets with a
+    <a href="https://aur.archlinux.org/" title="Arch User Repository (AUR)">
+        community-operated package repository</a> that grows in size and
+    quality each and every day.</p>
+<p>Our strong community is diverse and helpful, and we pride ourselves
+    on the range of skillsets and uses for Arch that stem from it. Please
+    check out our <a href="https://bbs.archlinux.org/" title="Arch Forums">forums</a>
+    and <a href="https://lists.archlinux.org/" title="Arch Mailing Lists">mailing lists</a>
+    to get your feet wet. Also glance through our <a href="https://wiki.archlinux.org/" title="Arch Wiki">wiki</a>
+    if you want to learn more about Arch.</p>
+<p class="readmore"><a href="/about/" title="Learn more about Arch Linux">Learn more...</a></p>
+</div>
+<div id="news">
+<h3>
+<a href="/news/" title="Browse the news archives">Latest News</a>
+<span class="arrow"></span>
+</h3>
+<a class="rss-icon" href="/feeds/news/" title="Arch News RSS Feed"><img alt="RSS Feed" src="https://archlinux.org/static/rss.svg"/></a>
+<h4>
+<a href="/news/delays-in-onboarding/" title="View full article: Delays in onboarding">Delays in onboarding</a>
+</h4>
+<p class="timestamp">2026-12-08</p>
+<div class="article-content">
+<p>Onboarding of new users to our <a href="https://gitlab.archlinux.org">GitLab</a> has been slow over the past months, with many new accounts still stuck in the process. We are currently working on resolving this matter.</p>
+<p>The underlying problems are a tricky combination of social and technical problems. We know that this is a frustrating situation, for users and staff alike. To everyone stuck in the process: We are sorry that it takes so long. Please bear with us while we sort this out.</p>
+<p>For further details, please refer to <a href="https://lists.archlinux.org/archives/list/arch-dev-public@lists.archlinux.org/thread/XLMFCW5GRISZVKYQHTQHJOWXLTSIYP3J/">this email</a>.</p>
+</div>
+<h4>
+<a href="/news/update-to-php-8512-andor-php-legacy-8336-to-prevent-remote-code-execution/" title="View full article: Update to php ≥ 8.5.12 and/or php-legacy ≥ 8.3.36 to prevent remote code execution">Update to php ≥ 8.5.12 and/or php-legacy ≥ 8.3.36 to prevent remote code execution</a>
+</h4>
+<p class="timestamp">2026-10-21</p>
+<div class="article-content">
+<p>PHP versions prior to 8.5.12 and 8.3.36 are affected by <a href="https://www.cve.org/CVERecord?id=CVE-2026-109618">CVE-2026-109618</a> and <a href="https://www.cve.org/CVERecord?id=CVE-2026-109619">CVE-2026-109619</a>, which allow for remote code execution.</p>
+<p>For any system publicly exposing a PHP application with the help of a prior version of PHP, we urge users to upgrade those systems to the latest available version of PHP (php ≥ 8.5.12 and php-legacy ≥ 8.3.36) immediately.</p>
+<p>Edit: For further details and instructions, please refer to the Arch Linux Security Advisories <a href="https://security.archlinux.org/ASA-202610-1">ASA-202610-1</a> and <a href="https://security.archlinux.org/ASA-202610-2">ASA-202610-2</a>.</p>
+</div>
+<h4>
+<a href="/news/update-to-ca-certificates-mozilla-31311-1-to-prevent-man-in-the-middle-attacks/" title="View full article: Update to ca-certificates-mozilla ≥ 3.131.1-1 to prevent man-in-the-middle attacks">Update to ca-certificates-mozilla ≥ 3.131.1-1 to prevent man-in-the-middle attacks</a>
+</h4>
+<p class="timestamp">2026-10-21</p>
+<div class="article-content">
+<p>On 2026-10-20 it was revealed, that <a href="https://emudhra.we-have-a-problem.com/">several certificates of the eMudhra intermediate Certificate Authority have been compromised</a>.</p>
+<p>The compromised certificates have been removed/invalidated with ca-certificates-mozilla ≥ 3.131.1-1.</p>
+<p>Without an update to this central certificate bundle, systems are susceptible to man-in-the-middle attacks. As such, we urge everyone to upgrade their systems immediately.</p>
+</div>
+<h4>
+<a href="/news/mkinitcpio-42-requires-manual-intervention-for-tpm2-based-unlocking-of-luks-devices/" title="View full article: Mkinitcpio &gt;=42 requires manual intervention for TPM2-based unlocking of LUKS devices">Mkinitcpio &gt;=42 requires manual intervention for TPM2-based unlocking of LUKS devices</a>
+</h4>
+<p class="timestamp">2026-09-22</p>
+<div class="article-content">
+<p>Starting with package version <code>42-1</code>, the mkinitcpio systemd hook now includes <code>systemd-pcrosseparator.service</code> (as <a href="https://github.com/systemd/systemd/blob/1f9d56a7ab1d814044ac02939b42fd0efb99a8ab/NEWS#L69">intended by systemd v261</a>).</p>
+<p>This affects the measurements of PCR values <code>0-7</code>, <code>9</code> and <code>12-14</code>. If you configured the systemd hook and unlock LUKS partitions, that depend on these values, you need to re-enroll the <a href="https://wiki.archlinux.org/title/Trusted_Platform_Module">TPM2</a> in use.</p>
+<p>For guidance, please refer to <a href="https://man.archlinux.org/man/systemd-cryptenroll.1">systemd-cryptenroll(1)</a>, or the <a href="https://wiki.archlinux.org/title/Systemd-cryptenroll">ArchWiki article on systemd-cryptenroll</a>, when using pinned values. Refer to <a href="https://man.archlinux.org/man/core/systemd/systemd-pcrlock.8">systemd-pcrlock(8)</a>, when relying on custom policies and a disabled <code>systemd-pcrlock-make-policy.service</code>.</p>
+</div>
+<h4>
+<a href="/news/virtualbox-ext-vnc-7212-2-requires-manual-intervention/" title="View full article: virtualbox-ext-vnc &gt;= 7.2.12-2 requires manual intervention">virtualbox-ext-vnc &gt;= 7.2.12-2 requires manual intervention</a>
+</h4>
+<p class="timestamp">2026-07-21</p>
+<div class="article-content">
+<p>Previously, we installed its contents in a way that made <code>pacman</code> not aware of the files (using <code>VBoxManage extpack install ...</code> from an install script). To mitigate issues during upgrade, you can use one of the following methods:</p>
+<ul>
+<li>Uninstall <code>virtualbox-ext-vnc</code> before upgrading the system, then installing it again.</li>
+<li>Run <code>VBoxManage extpack uninstall 'VNC'</code> as root before upgrading the system.</li>
+<li>Instruct <code>pacman</code> once to overwrite the existing files:</li>
+</ul>
+<p><code>pacman -Syu --overwrite '/usr/lib/virtualbox/ExtensionPacks/VNC/*'</code></p>
+</div>
+<h3>
+<a href="/news/" title="Browse the news archives">Older News</a>
+<span class="arrow"></span>
+</h3>
+<dl class="newslist">
+<dt>2026-06-12</dt>
+<dd>
+<a href="/news/active-aur-malicious-packages-incident/" title="View full article: Active AUR malicious packages incident">Active AUR malicious packages incident</a>
+</dd>
+<dt>2026-06-04</dt>
+<dd>
+<a href="/news/arch-linux-2026-leader-election-results/" title="View full article: Arch Linux 2026 Leader Election Results">Arch Linux 2026 Leader Election Results</a>
+</dd>
+<dt>2026-05-25</dt>
+<dd>
+<a href="/news/breaking-changes-for-all-users-of-varnish-which-is-renamed-to-vinyl-cache/" title="View full article: Breaking changes for all users of `varnish`, which is renamed to `vinyl-cache`">Breaking changes for all users of `varnish`, which is renamed to `vinyl-cache`</a>
+</dd>
+<dt>2026-04-07</dt>
+<dd>
+<a href="/news/kea-1303-6-update-requires-manual-intervention/" title="View full article: kea &gt;= 1:3.0.3-6 update requires manual intervention">kea &gt;= 1:3.0.3-6 update requires manual intervention</a>
+</dd>
+<dt>2026-04-05</dt>
+<dd>
+<a href="/news/iptables-now-defaults-to-the-nft-backend/" title="View full article: iptables now defaults to the nft backend">iptables now defaults to the nft backend</a>
+</dd>
+<dt>2025-12-20</dt>
+<dd>
+<a href="/news/nvidia-590-driver-drops-pascal-support-main-packages-switch-to-open-kernel-modules/" title="View full article: NVIDIA 590 driver drops Pascal and lower support; main packages switch to Open Kernel Modules">NVIDIA 590 driver drops Pascal and lower support; main packages switch to Open Kernel Modules</a>
+</dd>
+<dt>2025-12-11</dt>
+<dd>
+<a href="/news/net-packages-may-require-manual-intervention/" title="View full article: .NET packages may require manual intervention">.NET packages may require manual intervention</a>
+</dd>
+<dt>2025-11-06</dt>
+<dd>
+<a href="/news/waydroid-154-3-update-may-require-manual-intervention/" title="View full article: waydroid &gt;= 1.5.4-3 update may require manual intervention">waydroid &gt;= 1.5.4-3 update may require manual intervention</a>
+</dd>
+<dt>2025-10-31</dt>
+<dd>
+<a href="/news/dovecot-24-requires-manual-intervention/" title="View full article: dovecot &gt;= 2.4 requires manual intervention">dovecot &gt;= 2.4 requires manual intervention</a>
+</dd>
+<dt>2025-08-21</dt>
+<dd>
+<a href="/news/recent-services-outages/" title="View full article: Recent service outages">Recent service outages</a>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+<div id="content-right">
+<div class="widget" id="pkgsearch">
+<form action="/packages/" id="pkgsearch-form" method="get">
+<fieldset>
+<label for="pkgsearch-field">Package Search:</label>
+<input autocomplete="off" id="pkgsearch-field" maxlength="200" name="q" size="18" type="text"/>
+</fieldset>
+</form>
+</div>
+<div class="widget box" id="pkg-updates">
+<h3>Recent Updates <span class="more">(<a href="/packages/?sort=-last_update" title="Browse all of the latest packages">more</a>)</span></h3>
+<a class="rss-icon" href="/feeds/packages/" title="Arch Package Updates RSS Feed"><img alt="RSS Feed" src="https://archlinux.org/static/rss.svg"/></a>
+<table>
+<tr>
+<td class="pkg-name"><span class="extra">atuin 18.27.0-2</span></td>
+<td class="pkg-arch">
+<a href="/packages/extra/x86_64/atuin/" title="Details for atuin [extra]">x86_64</a>
+</td>
+</tr>
+<tr>
+<td class="pkg-name"><span class="extra">anki 26.11-1</span></td>
+<td class="pkg-arch">
+<a href="/packages/extra/x86_64/anki/" title="Details for anki [extra]">x86_64</a>
+</td>
+</tr>
+<tr>
+<td class="pkg-name"><span class="extra">v2ray-domain-list-community 20261209110047-1</span></td>
+<td class="pkg-arch">
+<a href="/packages/extra/any/v2ray-domain-list-community/" title="Details for v2ray-domain-list-community [extra]">any</a>
+</td>
+</tr>
+<tr>
+<td class="pkg-name"><span class="extra">sing-geosite-rule-set 20261208070826-1</span></td>
+<td class="pkg-arch">
+<a href="/packages/extra/any/sing-geosite-rule-set/" title="Details for sing-geosite-rule-set [extra]">any</a>
+</td>
+</tr>
+<tr>
+<td class="pkg-name"><span class="extra">tensorflow 2.22.0-2</span></td>
+<td class="pkg-arch">
+<a href="/packages/extra/x86_64/tensorflow/" title="Details for tensorflow [extra]">x86_64</a>
+</td>
+</tr>
+<tr>
+<td class="pkg-name"><span class="extra">radicle-desktop 0.20.0-1</span></td>
+<td class="pkg-arch">
+<a href="/packages/extra/x86_64/radicle-desktop/" title="Details for radicle-desktop [extra]">x86_64</a>
+</td>
+</tr>
+<tr>
+<td class="pkg-name"><span class="extra">tmux 3.8_a-1</span></td>
+<td class="pkg-arch">
+<a href="/packages/extra/x86_64/tmux/" title="Details for tmux [extra]">x86_64</a>
+</td>
+</tr>
+<tr>
+<td class="pkg-name"><span class="extra">apache 2.4.72-1</span></td>
+<td class="pkg-arch">
+<a href="/packages/extra/x86_64/apache/" title="Details for apache [extra]">x86_64</a>
+</td>
+</tr>
+<tr>
+<td class="pkg-name"><span class="extra">passenger 6.3.0-1</span></td>
+<td class="pkg-arch">
+<a href="/packages/extra/x86_64/passenger/" title="Details for passenger [extra]">x86_64</a>
+</td>
+</tr>
+<tr>
+<td class="pkg-name"><span class="extra">nginx 1.30.9-1</span></td>
+<td class="pkg-arch">
+<a href="/packages/extra/x86_64/nginx/" title="Details for nginx [extra]">x86_64</a>
+</td>
+</tr>
+<tr>
+<td class="pkg-name"><span class="extra">nginx-mod-srcache 0.34-8</span></td>
+<td class="pkg-arch">
+<a href="/packages/extra/x86_64/nginx-mod-srcache/" title="Details for nginx-mod-srcache [extra]">x86_64</a>
+</td>
+</tr>
+<tr>
+<td class="pkg-name"><span class="extra">nginx-mod-ndk-set-misc 0.34+0.3.4-8</span></td>
+<td class="pkg-arch">
+<a href="/packages/extra/x86_64/nginx-mod-ndk-set-misc/" title="Details for nginx-mod-ndk-set-misc [extra]">x86_64</a>
+</td>
+</tr>
+<tr>
+<td class="pkg-name"><span class="extra">nginx-mod-redis2 0.15-36</span></td>
+<td class="pkg-arch">
+<a href="/packages/extra/x86_64/nginx-mod-redis2/" title="Details for nginx-mod-redis2 [extra]">x86_64</a>
+</td>
+</tr>
+<tr>
+<td class="pkg-name"><span class="extra">nginx-mod-redis 0.3.9-36</span></td>
+<td class="pkg-arch">
+<a href="/packages/extra/x86_64/nginx-mod-redis/" title="Details for nginx-mod-redis [extra]">x86_64</a>
+</td>
+</tr>
+<tr>
+<td class="pkg-name"><span class="extra">nginx-mod-njs 1.0.2-10</span></td>
+<td class="pkg-arch">
+<a href="/packages/extra/x86_64/nginx-mod-njs/" title="Details for nginx-mod-njs [extra]">x86_64</a>
+</td>
+</tr>
+</table>
+</div>
+<div class="widget" id="nav-sidebar">
+<h4>Documentation</h4>
+<ul>
+<li><a href="https://wiki.archlinux.org/" title="Community documentation">Wiki</a></li>
+<li><a href="https://man.archlinux.org/" title="All manpages from Arch packages">Manual Pages</a></li>
+<li><a href="https://wiki.archlinux.org/title/Installation_guide" title="Installation guide">Installation Guide</a></li>
+</ul>
+<h4>Community</h4>
+<ul>
+<li><a href="https://lists.archlinux.org/" title="Community and developer mailing lists">Mailing Lists</a></li>
+<li><a href="https://wiki.archlinux.org/title/IRC_channels" title="Official and regional IRC communities">IRC Channels</a></li>
+<li><a href="https://planet.archlinux.org/" title="Arch in the blogosphere">Planet Arch</a></li>
+<li><a href="https://wiki.archlinux.org/title/International_communities" title="Arch communities in your native language">International Communities</a></li>
+</ul>
+<h4>Support</h4>
+<ul>
+<li><a href="/donate/" title="Help support Arch Linux">Donate</a></li>
+<li><a href="https://www.freewear.org/?page=list_items&amp;org=Archlinux" title="T-shirts">T-shirts via Freewear</a></li>
+<li><a href="https://www.hellotux.com/arch" title="T-shirts">T-shirts via HELLOTUX</a></li>
+</ul>
+<h4>Tools</h4>
+<ul>
+<li><a href="/mirrorlist/" title="Get a custom mirrorlist from our database">Mirrorlist Updater</a></li>
+<li><a href="/mirrors/" title="See a listing of all available mirrors">Mirror List</a></li>
+<li><a href="/mirrors/status/" title="Check the status of all known mirrors">Mirror Status</a></li>
+</ul>
+<h4>Development</h4>
+<ul>
+<li><a href="https://wiki.archlinux.org/title/Getting_involved" title="Getting involved">Getting involved</a></li>
+<li><a href="https://devblog.archlinux.page" title="Dev Blog">Dev Blog</a></li>
+<li><a href="https://gitlab.archlinux.org/archlinux/" title="Official Arch projects (git)">Projects in Git</a></li>
+<li><a href="https://rfc.archlinux.page" title="Arch Request for Comments">Request for Comments</a></li>
+<li><a href="/groups/" title="View the available package groups">Package Groups</a></li>
+<li><a href="/todo/" title="Developer Todo Lists">Todo Lists</a></li>
+<li><a href="/releng/releases/" title="Release Engineering ISO listing">ISO Release List</a></li>
+<li><a href="/visualize/" title="View visualizations">Visualizations</a></li>
+<li><a href="/packages/differences/" title="See differences in packages between available architectures">Differences Reports</a></li>
+</ul>
+<h4>People</h4>
+<ul>
+<li><a href="/people/developers/" title="More info about Developers">Developers</a></li>
+<li><a href="/people/package-maintainers/" title="More info about Package Maintainers">Package Maintainers</a></li>
+<li><a href="/people/support-staff/" title="More info about Support Staff">Support Staff</a></li>
+<li><a href="/people/developer-fellows/" title="More info about Developer Fellows">Developer Fellows</a></li>
+<li><a href="/people/package-maintainer-fellows/" title="More info about Package Maintainer Fellows">Package Maintainer Fellows</a></li>
+<li><a href="/people/support-staff-fellows/" title="More info about Support Staff Fellows">Support Staff Fellows</a></li>
+<li><a href="/master-keys/" title="Package/Database signing master keys">Signing Master Keys</a></li>
+</ul>
+<h4>More Resources</h4>
+<ul>
+<li><a href="https://wiki.archlinux.org/title/Arch_Linux_press_coverage" title="Arch Linux in the media">Press Coverage</a></li>
+<li><a href="/art/" title="Arch logos and other artwork for promotional use">Logos &amp; Artwork</a></li>
+<li><a href="/news/" title="News Archives">News Archives</a></li>
+<li><a href="/feeds/" title="Various RSS Feeds">RSS Feeds</a></li>
+</ul>
+</div>
+<div class="widget" id="home-donate-button">
+<a href="https://co.clickandpledge.com/Default.aspx?WID=47294">
+<img alt="Donate via Click&amp;Pledge to Arch Linux" src="https://archlinux.org/static/click_and_pledge.png" title="Donate via Click&amp;Pledge to Arch Linux"/>
+</a>
+</div>
+<div class="widget">
+<a href="https://www.hetzner.com" title="Dedicated Root Server, VPS &amp; Hosting - Hetzner Online GmbH">
+<img alt="Hetzner logo" src="https://archlinux.org/static/hetzner_logo.png" title=""/>
+</a>
+<a href="https://icons8.com/" title="Icons8">
+<img alt="Icons8 logo" src="https://archlinux.org/static/icons8_logo.png" title=""/>
+</a>
+</div>
+</div>
+<div id="footer">
+<p>Copyright © 2002-2026 <a href="mailto:jvinet@zeroflux.org" title="Contact Judd Vinet">Judd Vinet</a>, <a href="mailto:aaron@archlinux.org" title="Contact Aaron Griffin">Aaron Griffin</a> and
+                <a href="mailto:anthraxx@archlinux.org" title="Contact Levente Polyák">Levente Polyák</a>.</p>
+<p>The Arch Linux name and logo are recognized
+            <a href="https://terms.archlinux.org/docs/trademark-policy/" title="Arch Linux Trademark Policy">trademarks</a>. Some rights reserved.</p>
+<p>The registered trademark Linux® is used pursuant to a sublicense from LMI,
+            the exclusive licensee of Linus Torvalds, owner of the mark on a world-wide basis.</p>
+</div>
+</div>
+<script type="application/ld+json">
+    {
+       "@context": "http://schema.org",
+       "@type": "WebSite",
+       "url": "https://archlinux.org/",
+       "potentialAction": {
+         "@type": "SearchAction",
+         "target": "https://archlinux.org/packages/?q={search_term}",
+         "query-input": "required name=search_term"
+       }
+    }
+    </script>
+</body>
+</html>

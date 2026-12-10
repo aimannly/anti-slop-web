@@ -25,7 +25,7 @@ if str(_HERE) not in sys.path:
 
 import slop_lint  # noqa: E402
 
-VERSION = "3.0.0"
+VERSION = "3.0.1"
 
 
 def evaluate_corpus(

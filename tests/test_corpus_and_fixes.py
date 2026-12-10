@@ -213,6 +213,22 @@ class CorpusEvaluationTests(unittest.TestCase):
         self.assertGreaterEqual(report["metrics"]["recall"], 0.85, report["files"])
 
 
+    def test_corpus_has_no_duplicates_or_holdout_files(self) -> None:
+        import hashlib
+        corpus = ROOT / "tests" / "corpus"
+        clean_files = sorted(p for p in (corpus / "clean").iterdir() if p.is_file())
+        slop_files = sorted(p for p in (corpus / "slop").iterdir() if p.is_file())
+        self.assertEqual(len(clean_files), 20)
+        self.assertEqual(len(slop_files), 20)
+        hashes: dict[str, str] = {}
+        for fp in clean_files + slop_files:
+            self.assertFalse(fp.name.startswith("holdout_"), f"Leftover duplicate file: {fp}")
+            digest = hashlib.md5(fp.read_bytes()).hexdigest()
+            self.assertNotIn(digest, hashes, f"Duplicate corpus content: {fp} == {hashes.get(digest)}")
+            hashes[digest] = str(fp)
+
+
+
 class RepoAndSkillHygieneTests(unittest.TestCase):
     def test_github_references_has_exact_17_unique_github_urls(self) -> None:
         txt = (ROOT / "references" / "github-references.md").read_text(encoding="utf-8")

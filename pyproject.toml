@@ -1,11 +1,14 @@
 [project]
 name = "anti-slop-web"
-version = "3.0.0"
+version = "3.0.1"
 description = "Agent skill and offline linter that keeps AI-built websites from looking AI-generated: buzzword copy, neon gradients, WCAG contrast, and redesign safety net."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"
 dependencies = []
+
+[project.optional-dependencies]
+browser = ["selenium>=4.18"]
 keywords = [
     "agent-skills",
     "web-design",

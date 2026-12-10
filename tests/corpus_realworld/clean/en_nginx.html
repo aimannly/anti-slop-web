@@ -1,0 +1,578 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html><head><meta charset="utf-8"/><title>nginx</title><meta content="width=device-width,initial-scale=1" name="viewport"/><style data-inlined-from="https://nginx.org/css/style_en.css">body {
+    background: white;
+    color: black;
+    font-family: sans-serif;
+    line-height: 1.4em;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+#banner {
+    background: black;
+    color: #F2F2F2;
+    line-height: 1.2em;
+    padding: .3em 1em .3em 1em;
+    box-shadow: 0 5px 10px black;
+}
+
+#banner a {
+    color: #00B140;
+}
+
+#main {
+    text-align: left;
+    margin: 0 auto;
+    min-width: 32em;
+    max-width: 66em;
+}
+
+#menu {
+    float: right;
+    width: 13em;
+    padding: 0;
+    border-left: 2px solid #DDD;
+}
+.nav ul{
+    margin:0;
+    padding:20px;
+}
+.nav h1{
+    padding:0 20px;
+}
+.nav ul li{
+    list-style-type:none;
+    padding:0;
+    margin:0;
+}
+
+#content {
+    margin-right: 13.5em;
+    padding: 0 2.5em 0 1.5em;
+}
+
+#footer {
+    clear: both;
+    margin-top: 2em;
+    padding: .7em 0 1.5em 0;
+    border-top: 1px solid #DDD;
+    color: #555;
+    font-size: .875em;
+}
+
+h1 {
+    display: block;
+    font-size: 3em;
+    text-align: left;
+    margin: 0.5rem 0 0 0;
+}
+
+h1 img {
+    width: 100%;
+}
+
+h2 {
+    font-size: 2rem;
+    line-height: 2.25rem;
+    margin: 1rem 0 .5rem 0;
+    overflow-wrap: break-word;
+}
+
+h4 {
+    font-size: 1.5rem;
+    margin: 2rem 0 .5rem 0;
+}
+/* Center field override */
+center h4 {
+    text-align: left!important;
+}
+
+h5 {
+    font-size: 1.25rem;
+    text-align: center;
+    margin: 0.25rem 0 0 0;
+}
+
+p {
+    text-align: justify;
+    margin-bottom: 0;
+}
+
+table.news p {
+    margin-top: 0;
+}
+
+table.news td {
+    vertical-align: baseline;
+}
+
+table.news .date {
+    text-align: right;
+    padding: 0.75rem 0.5rem 0 0;
+    white-space: nowrap;
+}
+
+table.donors td {
+    vertical-align: baseline;
+}
+
+table.donors li {
+    text-align: left;
+}
+
+/* News Archive button */
+.dropbtn {
+    background-color: #808080;
+    color: white;
+    padding: 0.3rem;
+    font-size: 1rem;
+    border: 1px solid #606060;
+}
+.dropdown {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 0.5em;
+}
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f0f0f0;
+    min-width: 160px;
+    box-shadow: 0px 8px 12px 0px #909090;
+    z-index: 1;
+}
+.dropdown-content a {
+    padding: 0.33em;
+    text-decoration: none;
+    display: block;
+}
+.dropdown-content a:hover {background-color: #a0a0a0;}
+.dropdown:hover .dropdown-content {display: block;}
+.dropdown:hover .dropbtn {background-color: #909090;}
+
+div.directive {
+    background: #F2F2F2;
+    line-height: 1em;
+    margin: 1em 0 1em -1em;
+    padding: .7em .7em .7em 1em;
+    border-top: 2px solid #DDD;
+    width:100%;
+}
+
+div.directive th {
+    padding-left: 0;
+    padding-right: .5em;
+    vertical-align: baseline;
+    text-align: left;
+    font-weight: normal;
+}
+
+div.directive td {
+    vertical-align: baseline;
+}
+
+div.directive pre {
+    padding: 0;
+    margin: 0;
+}
+
+div.directive code {
+    background: none!important;
+    padding: 0!important;
+    border: none;
+}
+
+div.directive p {
+    margin: .5em 0 0 .1em;
+    font-size: .8em;
+}
+
+a.notrans {
+    color: #808080;
+    text-decoration:none;
+}
+
+span.initial {
+    font-size: 200%;
+    float: left;
+    padding-right: 10pt;
+}
+
+ul, ol {
+    margin: .5em 0 1em 1em;
+    padding: 0 .5em;
+}
+
+ol {
+    list-style-position: inside;
+}
+
+li {
+    padding: .5em 0 0 1px;
+}
+
+.compact li {
+    padding-top: 0;
+}
+
+dl {
+    margin: .5em 0 1em 0;
+}
+
+dt {
+    margin: 1em 0 0 0!important;
+    font-size: 0.9rem;
+}
+
+.compact dt {
+    margin-bottom: .2em;
+}
+
+dd {
+    margin: 0.25rem 0 1.5rem 1rem;
+    padding-left: 1px;
+    text-align: justify;
+}
+
+td.list {
+    background: #f2f2f2;
+}
+
+blockquote {
+    margin: 0.5rem 0 0 0;
+    padding: 0;
+}
+
+li blockquote, dd blockquote {
+    margin: .7em 0;
+}
+
+blockquote.note {
+    padding: 0.5rem;
+    border: 1px dotted #999;
+    line-height: 1.2em;
+    text-align: justify;
+}
+
+pre {
+    border: 0;
+    display: block;
+    margin: 1em 0;
+    padding: 0.6em 1em;
+    overflow-x: auto;
+    line-height: 1.05rem;
+}
+
+code,.legacy{
+    font-size: 100%;
+    padding: 3px 7px;
+    overflow-x: scroll;
+    background: #eee;
+}
+
+pre code{
+    background: none;
+    padding: 0;
+    border-radius: 0;
+}
+
+blockquote pre {
+    background-color: #f8f8f8!important;
+    color: #222!important;
+    margin: 0;
+    border: 1px solid #ddd;
+}
+
+blockquote.terminal pre{
+    background-color: #444!important;
+    color: #fff!important;
+}
+
+blockquote.example {
+    line-height: 1em;
+}
+
+sup {
+    font-size: 50%;
+}
+
+.video {
+    position: relative;
+    padding-bottom: 56.25%;
+    overflow: hidden;
+}
+
+.video iframe, .video object, .video embed {
+    position: absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+}
+
+@media screen and (max-width:750px) {
+    #main {
+        padding: 20px;
+        min-width: inherit;
+    }
+    #main #content {
+        width: 100%!important;
+        padding: 0;
+        border: none;
+    }
+
+    #banner-content {
+        max-width: 70vw;
+    }
+
+    #menu {
+        text-align: left;
+    }
+
+    /* Menu Mobile */
+    :root {
+        --white: #f9f9f9;
+        --black: #000;
+        --gray: #85888C;
+        --green: #b6d7a8;
+        color-scheme: light dark;
+    } /* variables*/
+
+    /* Nav menu */
+    .nav {
+        width: 15rem;
+        height: 100%;
+        max-height: 0;
+        position: fixed;
+        top: 50px;
+        right: 0;
+        border-left: 1px solid #909090;
+        background-color: var(--white);
+        overflow: hidden;
+        transition: .5s ease-in-out;
+    }
+    .nav ul {
+        margin: 0;
+        padding: 20px;
+    }
+    .nav h1 {
+        padding: 0 20px;
+    }
+    .nav ul li {
+        list-style-type: none;
+        padding:0;
+        margin:0;
+    }
+
+    .hamb {
+        cursor: pointer;
+        float: right;
+        position: absolute;
+        top: 0;
+        right: 0.25em;
+        width: 3.5em;
+        padding-top: 1.5em;
+        z-index: 1100;
+    }
+    .hamb-line {
+        background: var(--green);
+        display: block;
+        position: relative;
+        height: 0.3em;
+        width: 2.75em;
+        border-radius:3px;
+    }
+    .hamb-line::before,.hamb-line::after {
+        background: var(--green);
+        content: '';
+        display: block;
+        height: 100%;
+        position: absolute;
+        transition: all .2s ease-in-out;
+        width: 100%;
+        border-radius:3px;
+    }
+    .hamb-line::before{
+        top: 10px;
+    }
+    .hamb-line::after{
+        top: -10px;
+    }
+    .side-menu {
+        display: none;
+    } /* Hide checkbox */
+    .side-menu:checked ~ .nav{
+        max-height: 100%;
+        top: 50px;
+
+    }
+    .side-menu:checked ~ .hamb .hamb-line {
+        background: transparent;
+    }
+    .side-menu:checked ~ .hamb .hamb-line::before {
+        transform: rotate(-45deg);
+        top: 0;
+    }
+    .side-menu:checked ~ .hamb .hamb-line::after {
+        transform: rotate(45deg);
+        top: 0;
+    }
+
+    code {
+        white-space: pre-line;
+    }
+}
+
+@media screen and (min-width:750px){
+    .side-menu,.hamb-line {
+        display: none;
+    }
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+	body {
+		background-color: #1c262d;
+        color:#eee;
+	}
+    h1,h2,h3,h4,h5,h6,p {
+        color: #eee;
+    }
+    a {
+        color: #55A4F1;
+        text-decoration: underline;
+    }
+    a:visited {
+        color: #8b79c0!important;
+    }
+    .nav {
+        background:var(--black);
+    }
+    #menu a {
+        color: #55A4F1;
+    }
+    #footer {
+        color: #bbb;
+        border-top-color: #203c5e;
+    }
+    blockquote pre {
+        color: #ddd!important;
+        background: #0f1b29!important;
+        border: 1px solid #132235;
+    }
+    div.directive {
+        background: #0c1622!important;
+        border-top: 2px solid #203c5e!important;
+    }
+    code {
+        background:#0c1622;
+        color: #ddd!important;
+    }
+    .lightimage {
+        display: none!important;
+    }
+    .darkimageWrapper, .darkimage {
+        display: block!important;
+    }
+    .dropbtn {background-color: #202020;}
+    .dropdown-content {
+        background-color: #404040;
+        box-shadow: 0px 8px 12px 0px #101010;
+    }
+    .dropdown-content a:hover {background-color: #242424;}
+    .dropdown:hover .dropbtn {background-color: #202020;}
+}
+</style></head><body><div id="banner"><div id="banner-content">
+
+Interested in NGINX's open source Kubernetes ecosystem? Looking to migrate
+off Ingress-NGINX to a maintained NGINX Ingress Controller or Gateway API
+implementation? Start here:
+<a href="https://kubernetes.nginx.org">kubernetes.nginx.org</a>
+</div></div><div id="main"><div id="menu"><input class="side-menu" id="side-menu" type="checkbox"/><label class="hamb" for="side-menu"><span class="hamb-line"></span></label><nav class="nav"><h1><a href="/"><img alt="NGINX" class="lightimage" src="https://nginx.org/img/nginx_logo.svg" style="display: block; height: auto;"/><div class="darkimageWrapper" style="mso-hide: all; display: none"><img alt="NGINX" class="darkimage" src="https://nginx.org/img/nginx_logo_dark.svg" style="display: none;"/></div></a></h1><div><ul class="mobilemenu"><li>english<br/></li><li><a href="ru/">русский</a></li><li><br/></li><li><a href="news.html">news</a></li><li><a href="en/">about</a></li><li><a href="en/download.html">download</a></li><li><a href="en/security_advisories.html">security</a></li><li><a href="en/docs/">documentation</a></li><li><a href="en/docs/faq.html">faq</a></li><li><a href="en/books.html">books</a></li><li><a href="en/community.html">community</a></li><li><a href="en/enterprise.html">enterprise</a></li><li><br/></li><li><a href="https://community.nginx.org">community forum (new)</a></li><li><a href="https://x.com/nginxorg">x.com</a></li><li><a href="https://blog.nginx.org/">blog</a></li><li><br/></li><li><a href="en/docs/njs/">njs</a></li><li><a href="https://github.com/nginx/kubernetes-ingress">ingress controller</a></li><li><a href="https://github.com/nginx/nginx-gateway-fabric">gateway fabric</a></li></ul></div></nav></div><div id="content"><h2>nginx</h2><p>
+nginx ("<i>engine x</i>") is an HTTP web server, reverse proxy,
+content cache, load balancer,
+TCP/UDP proxy server,
+and mail proxy server.
+Originally written by <a href="http://sysoev.ru/en/">Igor Sysoev</a>
+and distributed under the
+<a href="../LICENSE">2-clause BSD License</a>.
+Enterprise distributions, commercial support and training are
+<a href="en/enterprise.html">available from F5, Inc.</a>
+</p><p>
+<a href="en/docs/index.html">Docs</a>
+•
+<a href="https://github.com/nginx/nginx">Code</a>
+•
+<a href="en/docs/install.html">Install</a>
+•
+<a href="en/docs/beginners_guide.html">Beginner's Guide</a>
+</p><center><h4>Latest News</h4></center>
+<table class="news">
+<tr><td class="date"><a name="2026-12-09"></a>2026-12-09</td><td><p>
+<a href="en/download.html">nginx-1.30.9</a>
+stable and
+<a href="en/download.html">nginx-1.31.11</a>
+mainline versions have been released,
+with vulnerability fixes for
+<a href="en/security_advisories.html">use-after-free</a>
+when discarding request body (CVE-2026-137663),
+<a href="en/security_advisories.html">segmentation fault</a>
+in TLS 1.3 keepalive connections (CVE-2026-141128),
+<a href="en/security_advisories.html">buffer overflow</a>
+when using underscores_in_headers (CVE-2026-141132),
+<a href="en/security_advisories.html">memory disclosure</a>
+via $document_root (CVE-2026-141133),
+<a href="en/security_advisories.html">use-after-free</a>
+in HTTP/3 with OCSP (CVE-2026-141135), and
+<a href="en/security_advisories.html">buffer overflow</a>
+in the ngx_http_mp4_module (CVE-2026-141138).
+</p></td></tr><tr><td class="date"><a name="2026-11-23"></a>2026-11-23</td><td><p>
+<a href="en/download.html">nginx-1.30.8</a>
+stable and
+<a href="en/download.html">nginx-1.31.10</a>
+mainline versions have been released,
+with a fix for
+<a href="en/security_advisories.html">excessive CPU usage</a>
+vulnerability when using ssl_early_data (CVE-2026-132779).
+</p></td></tr><tr><td class="date"><a name="2026-11-18"></a>2026-11-18</td><td><p>
+<a href="en/download.html">nginx-1.30.7</a>
+stable and
+<a href="en/download.html">nginx-1.31.9</a>
+mainline versions have been released,
+with vulnerability fixes for
+<a href="en/security_advisories.html">use-after-free</a>
+in resolver (CVE-2026-123634),
+<a href="en/security_advisories.html">memory corruption</a>
+in HTTP/2 flow control (CVE-2026-123007),
+<a href="en/security_advisories.html">use-after-free</a>
+in HTTP/3 (CVE-2026-121810),
+<a href="en/security_advisories.html">use-after-free</a>
+in HTTP/2 (CVE-2026-123633),
+<a href="en/security_advisories.html">infinite loop</a>
+while reading client request body over TLS 1.3 (CVE-2026-118899),
+<a href="en/security_advisories.html">use-after-free</a>
+in mail proxy module (CVE-2026-113425),
+<a href="en/security_advisories.html">NULL pointer dereference</a>
+when using PROXY protocol version 2 (CVE-2026-120993),
+<a href="en/security_advisories.html">buffer overflow</a>
+when using alias with try_files (CVE-2026-125283),
+<a href="en/security_advisories.html">SNI bypass</a>
+in client certificate validation in stream module (CVE-2026-120967), and
+<a href="en/security_advisories.html">insufficient validation</a>
+in stream ssl_preread module (CVE-2026-123640).
+</p></td></tr><tr><td class="date"><a name="2026-10-21"></a>2026-10-21</td><td><p>
+<a href="en/download.html">nginx-1.31.8</a>
+mainline version has been released.
+</p></td></tr>
+</table>
+<p>
+<a href="news.html">Older news</a>
+</p><center><h4>Other NGINX Projects</h4></center><div class="projects">
+<table><tr><td align="center" valign="middle" width="90px"><a href="/en/docs/njs/" valign="top"><img alt="NGINX JavaScript logo" src="https://nginx.org/img/njs_icon.png" width="50px"/></a></td><td valign="bottom"><strong>NGINX JavaScript</strong> (njs) extends nginx functionality with an ECMAScript-compatible interpreter for HTTP and Stream modules.<br/><a href="/en/docs/njs/">Docs</a> •
+    <a href="https://github.com/nginx/njs">Code</a></td></tr><tr><td colspan="2"><br/></td></tr></table>
+<table><tr><td align="center" valign="middle" width="90px"><a href="https://docs.nginx.com/nginx-ingress-controller/" valign="top"><img alt="NGINX Ingress Controller logo" src="https://nginx.org/img/ingress_icon.png" width="50px"/></a></td><td valign="bottom"><strong>NGINX Ingress Controller</strong>  connects Kubernetes apps and services with rock solid request handling, auth, self-service CRDs, and easy debugging. Not to be confused with ingress-nginx, the separate Kubernetes community project.<br/><a href="https://docs.nginx.com/nginx-ingress-controller/">Docs</a> •
+    <a href="https://github.com/nginxinc/kubernetes-ingress">Code</a></td></tr><tr><td colspan="2"><br/></td></tr></table>
+<table><tr><td align="center" valign="middle" width="90px"><a href="https://docs.nginx.com/nginx-gateway-fabric/" valign="top"><img alt="NGINX Gateway Fabric logo" src="https://nginx.org/img/gateway_fabric_icon.png" width="50px"/></a></td><td valign="bottom"><strong>NGINX Gateway Fabric</strong>  provides L4 and L7 routing capabilities in Kubernetes, implementing the Gateway API using NGINX as the data plane.<br/><a href="https://docs.nginx.com/nginx-gateway-fabric/">Docs</a> •
+    <a href="https://github.com/nginxinc/nginx-gateway-fabric">Code</a></td></tr><tr><td colspan="2"><br/></td></tr></table>
+</div></div><div id="footer">© F5, Inc. All rights reserved.</div></div></body></html>

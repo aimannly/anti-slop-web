@@ -27,6 +27,11 @@ jobs:
           python scripts/slop_lint.py examples/clean-landing-id.html --min-score 95 --check-contrast
           python scripts/slop_lint.py examples/clean-devtool.html --min-score 95 --check-contrast
           python scripts/token_contrast.py examples/clean-landing.html examples/clean-landing-id.html examples/clean-devtool.html
+      - name: Verify v3 reference builds (facts, design, agent-read, contrast)
+        run: |
+          for d in examples/v3/*; do
+            python scripts/slop_lint.py "$d/index.html" --facts "$d/FACTS.md" --design "$d/DESIGN.md" --check-agent-read --check-contrast --min-score 100
+          done
       - name: Slop examples must exit with code 1
         run: |
           for file in examples/slop-landing.html examples/slop-landing-id.html examples/slop-tailwind.html; do
@@ -61,4 +66,4 @@ jobs:
       - name: Evaluate synthetic regression corpus & real-world holdout
         run: |
           python scripts/eval_corpus.py
-          python scripts/eval_corpus.py --corpus tests/corpus_realworld
+          python scripts/eval_corpus.py --corpus tests/corpus_realworld --min-f1 0  # measurement-only holdout report

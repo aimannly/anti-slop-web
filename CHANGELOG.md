@@ -2,6 +2,16 @@
 
 All notable changes to `anti-slop-web` are documented in this file.
 
+## [3.0.1] - 2026-12-09
+
+### Integrity, Reproducibility & Packaging Fixes
+- **Corpus deduplication guard (`tests/corpus/`):** Verified `tests/corpus/{clean,slop}/` contains exactly `20` clean and `20` slop unique files (`40` total, `0` `holdout_*` files, `0` duplicate MD5 hashes) and added a regression unit test (`test_corpus_has_no_duplicates_or_holdout_files`) so duplicate fixtures cannot re-enter.
+- **Reproducible 40-site real-world holdout & Known limitations (`scripts/fetch_realworld.py`, `tests/corpus_realworld/`, `README.md`):** Added `scripts/fetch_realworld.py` and committed 40 sanitized real external HTML snapshots (`28` English: 15 clean, 13 slop; `12` Indonesian: 6 clean, 6 slop) with full URLs, capture date (`2026-12-09`), scores, and per-rule logs in `tests/corpus_realworld/SOURCES.md` and `tests/corpus_realworld/EVAL_LOG.json`. Updated `README.md` with exact reproducible `make eval-realworld` metrics (`Combined F1 63.41%`, `EN F1 66.67%`, `ID F1 58.82%`) and a `## Known limitations` section detailing every false positive (`9/21` clean sites) and false negative (`6/19` JS-heavy slop sites).
+- **v3 reference build parity (`examples/v3/`):** Added `1200x630` `og-image.png` social cards and full Open Graph / Twitter metadata (`og:title`, `og:description`, `og:type`, `og:url`, `og:image`, `twitter:card`) to both `service-bengkelcatat` and `tech-meterlab` (matching `api-provider-kirimhook`), verified by `test_v3_examples_all_have_og_image_and_meta_tags`. All 3 examples pass `slop_lint.py --facts --design --check-agent-read --check-contrast` at `100.0/100 (A)`.
+- **Graceful optional browser gate (`scripts/browser_gate.py`, `pyproject.toml`):** Wrapped `selenium` imports in `try/except ImportError` and added binary discovery so missing `selenium`/Chromium/chromedriver exits cleanly with exit code `3` and an actionable install hint (`pip install "anti-slop-web[browser]"`) instead of a raw Python traceback (`test_browser_gate_graceful_exit_without_selenium`). Declared `[project.optional-dependencies] browser = ["selenium>=4.18"]` in `pyproject.toml`.
+- **Windows & CI portability:** Fixed cross-drive `os.path.relpath` (`C:` vs `E:`) `ValueError` in `cli.py` and `translate_readme_deepl.py`, configured UTF-8 stdio across CLI scripts and `tests/test_*.py` subprocesses to prevent Windows `cp1252` `UnicodeEncodeError`, and guarded both Chromium unit tests with `@unittest.skipUnless` so CI runners without `selenium` pass cleanly.
+- **Python 3.11 verification:** Verified green locally on **Python 3.11.2** (`118/118` unit tests OK with Chromium; `116 passed, 2 skipped, 0 failed` in no-selenium CI simulation). GitHub Actions CI matrix runs on Python `3.11`–`3.14` upon push (only Python `3.11` has been executed and verified green in this local release environment).
+
 ## [3.0.0] - 2026-12-09
 
 ### Architecture & Contracts (3-Layer Harness)

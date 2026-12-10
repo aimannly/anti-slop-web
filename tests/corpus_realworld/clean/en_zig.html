@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head id="head">
+<meta charset="utf-8"/>
+<title id="title">
+      Home
+      ⚡
+      Zig Programming Language
+    </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<link href="https://ziglang.org/favicon.png" rel="icon"/>
+<link href="https://ziglang.org/favicon.svg" rel="icon"/>
+<style data-inlined-from="https://ziglang.org/css/style.css">html {
+  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Liberation Sans, Helvetica Neue, Helvetica, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji;
+}
+
+html:lang(ar),
+html:lang(fa) {
+  direction: rtl;
+}
+
+body {
+  line-height: 1.45;
+  margin: 0;
+}
+
+p {
+  margin: 0.8em 0;
+}
+
+h1.title {
+  font-size: 2.5em;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0.8em 0 0.5em;
+  line-height: 1.2;
+  font-weight: bold;
+  color: #666;
+}
+
+h1 a,
+h2 a,
+h3 a,
+h4 a {
+  text-decoration: none;
+  color: #666;
+}
+
+h1 {
+  font-size: 2.0em;
+}
+
+h2 {
+  font-size: 1.5em;
+}
+
+h3 {
+  font-size: 1.25em;
+}
+
+h4 {
+  font-size: 1.0em;
+}
+
+a.hdr {
+  visibility: hidden;
+}
+
+h1:hover>a.hdr,
+h2:hover>a.hdr,
+h3:hover>a.hdr,
+h4:hover>a.hdr,
+h5:hover>a.hdr {
+  visibility: visible;
+}
+
+a {
+  color: #2A6286;
+}
+
+.external-link-light:after {
+  background-image: url(https://ziglang.org/external-link-dark.svg) !important;
+}
+
+.external-link:after {
+  background-image: url(https://ziglang.org/external-link-light.svg);
+  background-size: 10px 10px;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  content: "";
+  margin-inline-start: 5px;
+}
+
+.external-link:lang(ar):after {
+  transform: scaleX(-1);
+}
+
+a:not(:hover) {
+  text-decoration: none;
+}
+
+th,
+td {
+  padding: 0.6em;
+  text-align: start;
+  white-space: nowrap;
+}
+
+td {
+  font-size: 0.96em;
+}
+
+th,
+.last-row-in-section {
+  border-bottom: 2px solid grey;
+}
+
+tr:nth-child(even)>td {
+  background: #f2f3f3;
+}
+
+.container {
+  margin: 0 auto;
+  position: relative;
+  max-width: 1000px;
+  padding: 0 0.2em;
+}
+
+
+/* Captions for code blocks */
+
+.file {
+  font-weight: bold;
+  border: unset;
+}
+
+figure {
+  margin: 0;
+}
+
+figure pre {
+  margin-top: 0;
+}
+
+figcaption {
+  padding-left: 0.5em;
+  font-size: 0.9em;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+}
+
+figcaption.zig-cap {
+  background: #fcdba5;
+}
+
+figcaption.shell-cap {
+  background: #ccc;
+  color: #000;
+}
+
+
+pre,
+code {
+  font-size: 12pt;
+  direction: ltr;
+}
+
+pre>code,
+samp {
+  display: block;
+  overflow: auto;
+  padding: 0.5em;
+  background: #f8f8f8;
+  color: black;
+  line-height: normal;
+}
+
+.code {
+  font-family: monospace;
+  font-size: 0.8em;
+}
+
+.tok-kw {
+  color: #333;
+  font-weight: bold;
+}
+
+.tok-str {
+  color: #d14;
+}
+
+.tok-builtin {
+  color: #0086b3;
+}
+
+
+.tok-fn {
+  color: #900;
+  font-weight: bold;
+}
+
+.tok-null {
+  color: #008080;
+}
+
+.tok-number {
+  color: #008080;
+}
+
+.tok-type {
+  color: #458;
+  font-weight: bold;
+}
+
+.tok-comment {
+  color: #545454;
+  font-style: italic;
+}
+
+.sponsor {
+  width: 200px;
+  text-align: center;
+  float: inline-start;
+  padding: 0 2em 0 0;
+}
+
+.sponsor a {
+  text-decoration: none;
+  color: #000000;
+}
+
+img {
+  max-width: 100%;
+}
+
+#header-image {
+  background-image: url(https://ziglang.org/zig-logo-dark.svg);
+  background-repeat: no-repeat;
+  width: 257px;
+  height: 90px;
+  display: block;
+  padding: 0;
+  margin: 10px 0;
+}
+
+h1:lang(ja),
+h2:lang(ja),
+h3:lang(ja),
+h4:lang(ja) {
+  margin: 0.7em 0 0.7em;
+  font-feature-settings: 'palt';
+}
+
+blockquote {
+  margin-left: 0;
+  margin-right: 0;
+  padding: 0 1em;
+  border-left: .25em solid #d1d7db;
+  color: #59626b;
+}
+
+.box {
+  border: 1px solid #666;
+  border-radius: 5px;
+  padding: 0.8em 1em;
+}
+
+
+/* Terminal code coloring */
+
+.sgr-1m {
+  font-weight: bold;
+}
+
+.sgr-2m {
+  color: #575757;
+}
+
+.sgr-31_1m {
+  color: #b40000;
+}
+
+.sgr-31m {
+  color: #b40000;
+  font-weight: bold;
+}
+
+.sgr-32_1m {
+  color: green;
+}
+
+.sgr-32m {
+  color: green;
+  font-weight: bold;
+}
+
+.sgr-33m {
+  color: #876E00;
+  font-weight: bold;
+}
+
+sgr-36_1m {
+  color: #005C7A;
+}
+
+.sgr-36m {
+  color: #005C7A;
+  font-weight: bold;
+}
+
+
+code.zig {
+  background: #f8f8f8;
+  color: black;
+  line-height: normal;
+}
+
+code.zig .string {
+  color: #d14;
+}
+
+code.zig .keyword,
+code.zig .keyword_function,
+code.zig .keyword_repeat,
+code.zig .keyword_return,
+code.zig .keyword_conditional,
+code.zig .keyword_modifier {
+  color: #333;
+  font-weight: bold;
+}
+
+
+code.zig .function {
+  color: #900;
+  font-weight: bold;
+}
+
+code.zig .function_builtin {
+  color: #0086b3;
+}
+
+code.zig .number {
+  color: #008080;
+}
+
+code.zig .type_builtin {
+  color: #458;
+  font-weight: bold;
+}
+
+code.zig .comment {
+  color: #545454;
+  font-style: italic;
+}
+
+
+@media (prefers-color-scheme:dark) {
+  body {
+    background-color: #111;
+    color: #bbb;
+  }
+
+  blockquote {
+    border-left: .25em solid #666;
+    color: #949494;
+  }
+
+  .box {
+    border-color: #bbb;
+  }
+
+  a {
+    color: #88f;
+  }
+
+  .external-link:after {
+    background-image: url(https://ziglang.org/external-link-dark.svg);
+  }
+
+  .sponsor a {
+    color: #ffffff;
+  }
+
+  table,
+  th,
+  td,
+  .first-row-in-section {
+    border-color: grey;
+  }
+
+  tr:nth-child(even)>td {
+    background: #1e1e1e;
+  }
+
+  pre>code,
+  samp {
+    background: #1e1e1e;
+    color: #ccc;
+    line-height: normal;
+  }
+
+  .tok-kw {
+    color: #eee;
+  }
+
+  .tok-str {
+    color: #2e5;
+  }
+
+  .tok-builtin {
+    color: #ff894c;
+  }
+
+  .tok-fn {
+    color: #B1A0F8;
+  }
+
+  .tok-null {
+    color: #ff8080;
+  }
+
+  .tok-number {
+    color: #ff8080;
+  }
+
+  .tok-type {
+    color: #68f;
+  }
+
+  .tok-comment {
+    color: #aa7;
+  }
+
+  code.zig {
+    background: #1e1e1e;
+    color: #ccc;
+    line-height: normal;
+  }
+
+  code.zig .string {
+    color: var(#2e5);
+  }
+
+  code.zig .keyword,
+  code.zig .keyword_function,
+  code.zig .keyword_repeat,
+  code.zig .keyword_return,
+  code.zig .keyword_conditional,
+  code.zig .keyword_modifier {
+    color: #eee;
+    font-weight: bold;
+  }
+
+
+  code.zig .function {
+    color: #B1A0F8;
+  }
+
+  code.zig .function_builtin {
+    color: #ff894c;
+  }
+
+  code.zig .number {
+    color: #ff8080;
+  }
+
+  code.zig .type_builtin {
+    color: #68f;
+  }
+
+  code.zig .comment {
+    color: #aa7;
+  }
+
+  figcaption.zig-cap {
+    background-color: #333;
+    color: #bbb;
+  }
+
+  figcaption.shell-cap {
+    background: #2a2a2a;
+    color: #fff;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    color: #ccc;
+  }
+
+  h1 a,
+  h2 a,
+  h3 a,
+  h4 a,
+  h5 a {
+    color: #ccc;
+  }
+
+  strong {
+    color: #eee;
+  }
+
+  #header-image {
+    background-image: url(https://ziglang.org/zig-logo-light.svg);
+    margin: 10px 0;
+  }
+
+  /* Terminal code coloring */
+
+  .sgr-2m {
+    color: grey;
+  }
+
+  .sgr-31_1m {
+    color: red;
+  }
+
+  .sgr-31m {
+    color: red;
+  }
+
+  .sgr-32_1m {
+    color: #00B800;
+  }
+
+  .sgr-32m {
+    color: #00B800;
+  }
+
+  .sgr-33m {
+    color: yellow;
+    font-weight: bold;
+  }
+
+  .sgr-36_1m {
+    color: #0086b3;
+  }
+
+  .sgr-36m {
+    color: #2eb1dd;
+    font-weight: bold;
+  }
+}
+
+@media only screen and (max-width: 1000px) {
+  table {
+    display: block;
+    overflow: auto;
+  }
+
+  .container {
+    padding-right: 1rem !important;
+    padding-left: 1rem !important;
+  }
+
+  ul {
+    padding-left: 1em;
+  }
+
+}
+
+
+code {
+  --light-yellow: #e5c07b;
+  --dark-yellow: #d19a66;
+  --blue: #61afef;
+  --cyan: #56b6c2;
+  --light-red: #e06c75;
+  --dark-red: #be5046;
+  --comment-gray: #5c6370;
+  --magenta: #c678dd;
+}
+
+
+video {
+  max-width: 100%;
+}
+
+#back {
+  margin-top: 1em;
+  display: inline-block;
+}
+
+code.python {
+  color: var(--cyan);
+}
+
+code.python .punctuation {
+  color: var(--cyan);
+}
+
+code.python .string {
+  color: var(--dark-yellow);
+}
+
+code.python .variable,
+code.python .parameter,
+code.python .exception,
+code.python .field {
+  color: var(--light-yellow);
+}
+
+code.python .keyword.function {
+  color: var(--light-red);
+}
+
+code.python .bracket {
+  color: var(--cyan);
+}
+
+code.python .function {
+  color: var(--blue);
+}
+
+code.python .builtin {
+  color: var(--magenta);
+}
+
+code.python .number {
+  color: var(--magenta);
+}
+
+code.python .operator,
+code.python .qualifier,
+code.python .keyword,
+code.python .attribute {
+  color: var(--light-red);
+}</style>
+<style data-inlined-from="https://ziglang.org/css/navigation.css">#mobile-navbar {
+  display: none;
+  overflow: hidden;
+  color: #ddd !important;
+}
+#mobile-subnav {
+  background-color: #535455;
+}
+
+#mobile-subnav {
+  display: none;
+}
+
+#menu {
+  padding: 5px 0;
+  color: white;
+  padding-right: 5px;
+  padding-left: 5px;
+  font-size: 1.1rem !important;
+}
+
+#navbar {
+  display: block;
+}
+
+.nav {
+  background-color: #737475;
+  padding: 5px 0;
+  border-top: 4px solid #f7a41d;
+}
+
+.nav-spacer {
+  margin-bottom: 30px;
+}
+
+#menu .navbar-item,
+.nav .navbar-item,
+.nav .navbar-item:visited {
+  color: white;
+  padding-right: 5px;
+  padding-left: 5px;
+}
+
+@media only screen and (max-width: 340px) {
+  #mobile-navbar {
+    font-size: 1.1rem !important;
+  }
+  #hamburger {
+    padding-left: 0.5rem !important;
+  }
+}
+
+@media only screen and (max-width: 1000px) {
+  #menu .navbar-item {
+    display: block;
+  }
+
+  #mobile-subnav {
+    display: block;
+  }
+
+  #mobile-toggle + #menu {
+    display: none;
+  }
+
+  #mobile-toggle:checked + #menu {
+    display: block;
+  }
+
+  #mobile-navbar,
+  #menu {
+    display: block;
+    font-size: 1.2rem;
+    line-height: 2.2rem;
+  }
+
+  #mobile-navbar {
+    margin-top: 0.4rem;
+  }
+
+  #navbar {
+    display: none;
+  }
+
+  #mobile-toggle {
+    display: none;
+  }
+  #hamburger {
+    float: right;
+    padding-left: 1.5rem;
+    padding-right: 0.5rem;
+    line-height: 0;
+  }
+}
+
+#languages-menu {
+  padding: 5px;
+}
+
+#languages-menu a {
+  padding: 5px;
+}
+</style>
+<style data-inlined-from="https://ziglang.org/css/home.css">.alt-background {
+  background-color: #efefef;
+}
+
+.button {
+  background-color: none;
+  border: 2px solid #737475;
+  color: #333;
+  padding: 7px 12px;
+  display: block;
+  margin: 10px 0;
+  font-size: 0.6em;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button:hover {
+  background-color: #d3d3d3;
+}
+
+.main {
+  background-color: #737475;
+  /*border: 2px solid #F7A41D;*/
+  color: #fff;
+  padding: 10px 15px;
+  font-size: 0.9em;
+}
+
+.button.main:hover {
+  background-color: #7f7f7f;
+  border-color: #7f7f7f;
+}
+
+.slogan {
+  /*text-shadow: 1px 1px 0 #ccc;*/
+  font-size: 1.7em;
+  color: #444;
+}
+
+.slogan strong {
+  color: #333;
+}
+
+.slogan p {
+  display: inline-block;
+  margin: 0;
+}
+
+.slogan-message {
+  font-size: 1em;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.slogan-separator {
+  display: flex;
+  flex-direction: row;
+}
+
+.slogan-separator:before,
+.slogan-separator:after {
+  content: "";
+  flex: 1 1;
+  border-bottom: 1px solid #000;
+  margin: auto;
+}
+
+.slogan-separator:before {
+  margin-right: 10px;
+  border-color: #bbb;
+}
+
+.slogan-separator:after {
+  margin-left: 10px;
+  border-color: #bbb;
+}
+
+.features h2 {
+  font-size: 2.0em;
+}
+
+.features h2:first-of-type {
+  margin-top: 0;
+}
+
+.nav-spacer {
+  display: none;
+}
+
+.section-title>h1 {
+  font-size: 3em;
+  color: #444;
+  text-align: center;
+}
+
+.community-message {
+  width: 75%;
+}
+
+.main-development-message {
+  width: 60%;
+}
+
+.codesample {
+  overflow-x: auto;
+  margin-top: 13px;
+  margin-left: 20px;
+}
+
+
+/*.features h1 {
+  display: list-item;
+  list-style-type: '⚡ ';
+  list-style-position: outside;
+  margin-left: 1em;
+}*/
+
+/*.features > h1::marker {
+  content: '⚡ ';
+}*/
+
+.title-box:before {
+  content: '⚡ ';
+}
+
+.cta-buttons {
+  text-align: center;
+  margin-left: 20px;
+  flex-shrink: 0;
+}
+
+.features {
+  max-width: 480px;
+}
+
+
+.monetary-logos a {
+  background-color: white;
+}
+
+@media (prefers-color-scheme:dark) {
+  .alt-background {
+    background-color: #292929;
+  }
+
+  h1.section-title {
+    color: #ddd;
+  }
+
+  .button {
+    color: inherit;
+  }
+
+  .button:hover {
+    background-color: #383838;
+  }
+
+  .slogan {
+    /*text-shadow: 1px 1px 0 black;*/
+    color: #ddd;
+  }
+
+  .slogan strong {
+    color: #eee;
+  }
+
+    .monetary-logos a {
+        background-color: #333;
+    }
+}
+
+@media only screen and (max-width: 1000px) {
+  .slogan-message {
+    flex-wrap: wrap;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .community-message,
+  .main-development-message {
+    width: 100%;
+  }
+
+  .codesample {
+    margin-left: 0;
+    margin-top: 20px;
+  }
+
+  .cta-buttons {
+    margin-left: 0;
+  }
+
+  .features {
+    max-width: none;
+    margin: auto;
+  }
+
+  /*
+  pre {
+    max-width: 100vw;
+    margin-left: -20px;
+    margin-right: -20px;
+    overflow-x: scroll;
+    -webkit-overflow-scrolling: touch;
+    margin-top: -10px;
+    margin-bottom: -10px;
+  }
+
+  pre > code {
+    margin: 10px 20px;
+    box-sizing: border-box;
+    display: inline-block;
+    width: max-content;
+    min-width: calc(100% - 40px);
+  }
+*/
+
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  body {
+    -webkit-text-size-adjust: none;
+  }
+}
+
+
+.monetary-logos {
+  margin: 50px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 50px;
+  justify-content: center;
+  align-items: center;
+
+}
+
+.monetary-logos img {
+  object-fit: contain;
+}
+
+.monetary-logos img {
+  max-width: 320px;
+  max-height: 320px;
+}
+
+.monetary-logos .span2 {
+  grid-column-start: 1;
+  grid-column-end: 3;
+}
+
+.monetary-logos .span2 img {
+  max-width: 580px;
+  max-height: 250px;
+}
+
+.monetary-logos picture {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  padding: 25px;
+}
+
+
+@media only screen and (max-width: 1000px) {
+  .monetary-logos {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .monetary-logos img {
+    max-width: 100%;
+    height: 50px;
+  }
+
+  .silares img {
+    height: 75px;
+  }
+
+  .monetary-logos .span2 img {
+    max-width: 100%;
+  }
+}</style>
+</head>
+<body>
+<div class="container">
+<a href="/"><span id="header-image"></span></a>
+</div>
+<nav class="nav container" id="mobile-navbar">
+<span style="overflow:hidden; max-width: 80%; display: inline-block; vertical-align:bottom;">Home
+      </span>
+<label for="mobile-toggle" id="hamburger">
+<svg style="width:2em;height:2em;" viewbox="0 0 24 24">
+<path d="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z" fill="currentColor"></path>
+</svg>
+</label>
+</nav>
+<div id="mobile-subnav">
+<input id="mobile-toggle" name="mobile-toggle" type="checkbox"/>
+<div class="" id="menu">
+<a class="navbar-item" href="/download/">Download &amp; Documentation</a>
+<a class="navbar-item" href="/intro/">Intro</a>
+<a class="navbar-item" href="/news/">News</a>
+<a class="navbar-item external-link external-link-light" href="https://codeberg.org/ziglang/zig">Source</a>
+<a class="navbar-item" href="/community">Community</a>
+<a class="navbar-item" href="/zsf/">Zig Software Foundation</a>
+<a class="navbar-item" href="/devlog/2026/">Devlog</a>
+</div>
+</div>
+<nav class="nav" id="navbar">
+<div class="container" style="display:flex; justify-content: space-between;">
+<div>
+<a class="navbar-item" href="/download/">Download &amp; Documentation</a>
+<a class="navbar-item" href="/intro/">Introduction</a>
+<a class="navbar-item" href="/news/">News</a>
+<a class="navbar-item" href="/zsf/">Zig Software Foundation</a>
+<a class="navbar-item" href="/devlog/2026/">Devlog</a>
+<a class="navbar-item external-link external-link-light" href="https://codeberg.org/ziglang/zig">Source</a>
+<a class="navbar-item" href="/community">Community</a>
+</div>
+</div>
+</nav>
+<div id="content" role="main">
+<div class="slogan alt-background">
+<div class="container slogan-message">
+<div style="max-width:790px;margin:10px 0;padding:0 5px"><div id="slogan"><p> Zig is a general-purpose programming language and toolchain for maintaining <strong>robust</strong>, <strong>optimal</strong> and <strong>reusable</strong> software.</p></div>
+</div>
+</div>
+</div>
+<div class="container" style="display:flex;flex-direction:row;flex-wrap:wrap;padding:30px 0 20px; justify-content:space-between;">
+<div class="features">
+<div><div id="features"><h2>⚡ A Simple Language</h2><p>Focus on debugging your application rather than debugging your programming language knowledge.</p><ul><li>No hidden control flow.</li><li>No hidden memory allocations.</li><li>No preprocessor, no macros.</li></ul><h2>⚡ Comptime</h2><p>A fresh approach to metaprogramming based on compile-time code execution and lazy evaluation.</p><ul><li>Call any function at compile-time.</li><li>Manipulate types as values without runtime overhead.</li><li>Comptime emulates the target architecture.</li></ul><h2>⚡ Maintain it with Zig</h2><p>Incrementally improve your C/C++/Zig codebase.</p><ul><li>Use Zig as a zero-dependency, drop-in C/C++ compiler that supports cross-compilation out-of-the-box.</li><li>Leverage <code>zig build</code> to create a consistent development environment across all platforms.</li><li>Add a Zig compilation unit to C/C++ projects, exposing the rich standard module to your C/C++ code.</li></ul></div></div>
+<div style="display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center">
+<div>
+<h1>
+<a class="button" href="intro/overview/" style="display:inline">Full overview</a>
+</h1>
+</div>
+<div style="margin-left:5px">
+<h1>
+<a class="button" href="intro/samples/" style="display:inline">More code samples</a>
+</h1>
+</div>
+</div>
+</div>
+<div class="codesample"><figure><figcaption class="zig-cap"><cite class="file">index.zig</cite></figcaption><pre><code><span class="tok-kw">const</span> std = <span class="tok-builtin">@import</span>(<span class="tok-str">"std"</span>);
+<span class="tok-kw">const</span> parseInt = std.fmt.parseInt;
+
+<span class="tok-kw">test</span> <span class="tok-str">"parse integers"</span> {
+    <span class="tok-kw">const</span> input = <span class="tok-str">"123 67 89,99"</span>;
+    <span class="tok-kw">const</span> gpa = std.testing.allocator;
+
+    <span class="tok-kw">var</span> list: std.ArrayList(<span class="tok-type">u32</span>) = .empty;
+    <span class="tok-comment">// Ensure the list is freed at scope exit.</span>
+    <span class="tok-comment">// Try commenting out this line!</span>
+    <span class="tok-kw">defer</span> list.deinit(gpa);
+
+    <span class="tok-kw">var</span> it = std.mem.tokenizeAny(<span class="tok-type">u8</span>, input, <span class="tok-str">" ,"</span>);
+    <span class="tok-kw">while</span> (it.next()) |num| {
+        <span class="tok-kw">const</span> n = <span class="tok-kw">try</span> parseInt(<span class="tok-type">u32</span>, num, <span class="tok-number">10</span>);
+        <span class="tok-kw">try</span> list.append(gpa, n);
+    }
+
+    <span class="tok-kw">const</span> expected = [_]<span class="tok-type">u32</span>{ <span class="tok-number">123</span>, <span class="tok-number">67</span>, <span class="tok-number">89</span>, <span class="tok-number">99</span> };
+
+    <span class="tok-kw">for</span> (expected, list.items) |exp, actual| {
+        <span class="tok-kw">try</span> std.testing.expectEqual(exp, actual);
+    }
+}</code></pre></figure><figure><figcaption class="shell-cap">Shell</figcaption><pre><samp>$ <kbd>zig test index.zig</kbd>
+1/1 index.test.parse integers...OK
+All 1 tests passed.
+</samp></pre></figure>
+</div>
+</div>
+<div class="alt-background">
+<div class="container" style="display:flex;flex-direction:column;justify-content:center;text-align:center;padding:20px 0">
+<div class="section-title" id="community"><h1><a class="" href="#community">Community</a></h1></div>
+<div class="container" style="display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center">
+<div style="width:25%">
+<img src="https://ziglang.org/ziggy.svg" style="max-height:200px"/>
+</div>
+<div class="community-message">
+<div><div id="decentralized"><h2><a class="" href="#decentralized">The Zig community is decentralized</a></h2><p>Anyone is free to start and maintain their own space for the community to gather.<br/>There is no concept of “official” or “unofficial”, however, each gathering place has its own moderators and rules.</p></div></div>
+<div>
+<h1>
+<a class="button" href="/community" style="display:inline">See all Communities</a>
+</h1>
+</div>
+</div>
+</div>
+<div style="height: 50px;"></div>
+<div class="container" style="display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center">
+<div class="main-development-message"><div id="main-development"><h2><a class="" href="#main-development">Main development</a></h2><p>The Zig repository can be found at <a href="https://codeberg.org/ziglang/zig">https://codeberg.org/ziglang/zig</a>, where we also host the issue tracker and discuss proposals.<br/>Contributors are expected to follow Zig’s <a href="/code-of-conduct/">Code of Conduct</a>.</p></div></div>
+<div style="width:40%">
+<img src="https://ziglang.org/zero.svg" style="max-height:200px"/>
+</div>
+</div>
+</div>
+</div>
+<div class="container" style="display:flex;flex-direction:column;justify-content:center;text-align:center;padding:20px 0">
+<div><div class="section-title" id="zsf"><h1><a class="" href="#zsf">Zig Software Foundation</a></h1><h2>The ZSF is a 501(c)(3) non-profit corporation.</h2><p>The Zig Software Foundation is a non-profit corporation founded in 2020 by Andrew Kelley, the creator of Zig, with the goal of supporting the development of the language. Currently, the ZSF is able to offer paid work at competitive rates to a small number of core contributors. We hope to be able to extend this offer to more core contributors in the future.</p><p>The Zig Software Foundation is sustained by donations.</p></div></div>
+<h1>
+<a class="button" href="/zsf/" style="display: inline">
+        Learn More
+      </a>
+</h1>
+</div>
+<div class="alt-background" style="padding:20px 0">
+<div class="container">
+<div class="section-title" id="sponsors"><h1><a class="" href="#sponsors">Sponsors</a></h1></div>
+<div><div id="corporate-sponsors"><h2><a class="" href="#corporate-sponsors">Corporate Sponsors</a></h2><p>The following companies are providing direct financial support to the Zig Software foundation.</p></div></div>
+<div class="monetary-logos">
+<a class="span2" href="https://tigerbeetle.com" rel="noopener nofollow" target="_blank">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://ziglang.org/sponsors/tb-logo-white.png"><img alt="" src="https://ziglang.org/sponsors/tb-logo-black.png"/>
+</source></picture>
+</a>
+<a class="span2" href="https://blacksmith.sh/" rel="noopener nofollow" target="_blank">
+<style>
+			@media (prefers-color-scheme:dark) {
+				#blacksmith {
+					filter: invert();
+				}
+			}
+		</style>
+<picture id="blacksmith">
+<source media="(prefers-color-scheme: dark)" srcset="https://ziglang.org/sponsors/Blacksmith_Logo.svg"><img alt="" src="https://ziglang.org/sponsors/Blacksmith_Logo.svg"/>
+</source></picture>
+</a>
+<a class="span2" href="https://zml.ai" rel="noopener nofollow" target="_blank">
+<style>
+			@media (prefers-color-scheme:light) {
+				#zml {
+					filter: invert();
+				}
+			}
+		</style>
+<picture id="zml">
+<source media="(prefers-color-scheme: dark)" srcset="https://ziglang.org/sponsors/zml.svg">
+<img alt="" src="https://ziglang.org/sponsors/zml.svg"/>
+</source></picture>
+</a>
+<a class="span2 silares" href="https://silares.com/" rel="noopener nofollow" target="_blank">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://ziglang.org/sponsors/SILARES_HORIZONTAL_LOGO_WHITE.png"><img alt="" src="https://ziglang.org/sponsors/SILARES_HORIZONTAL_LOGO_BLACK.png"/>
+</source></picture>
+</a>
+<a class="span2 synadia" href="https://synadia.com/" rel="noopener nofollow" target="_blank">
+<style>
+			@media (prefers-color-scheme:dark) {
+				#synadia {
+					filter: invert();
+				}
+			}
+		</style>
+<picture id="synadia">
+<source media="(prefers-color-scheme: dark)" srcset="https://ziglang.org/sponsors/Synadia_Logo.svg"><img alt="" src="https://ziglang.org/sponsors/Synadia_Logo.svg"/>
+</source></picture>
+</a>
+</div>
+</div>
+</div>
+</div>
+<div class="container" style="text-align: center; padding: 2em 0;">
+<div id="languages-menu">
+<span>This page is also available in the following languages:</span>
+<br/>
+<div>
+<a href="/" style="white-space: nowrap;">English (original)</a>
+<a href="/es-AR/" style="white-space: nowrap;">Español</a>
+<a href="/ru-RU/" style="white-space: nowrap;">Русский</a>
+<a href="/it-IT/" style="white-space: nowrap;">Italiano</a>
+<a href="/de-DE/" style="white-space: nowrap;">Deutsch</a>
+<a href="/uk-UA/" style="white-space: nowrap;">Українська</a>
+<a href="/ja-JP/" style="white-space: nowrap;">日本語</a>
+<a href="/zh-CN/" style="white-space: nowrap;">中文</a>
+<a href="/ko-KR/" style="white-space: nowrap;">한국어</a>
+</div>
+</div>
+</div>
+</body>
+</html>
