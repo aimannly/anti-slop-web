@@ -46,6 +46,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
-          gh release create "$TAG" "anti-slop-web-${TAG}.zip" \
-            --title "anti-slop-web ${TAG}" \
-            --generate-notes
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "anti-slop-web-${TAG}.zip" --clobber
+          else
+            gh release create "$TAG" "anti-slop-web-${TAG}.zip" \
+              --title "anti-slop-web ${TAG}" \
+              --generate-notes
+          fi
