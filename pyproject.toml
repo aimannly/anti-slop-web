@@ -6,9 +6,6 @@ readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"
 dependencies = []
-
-[project.optional-dependencies]
-browser = ["selenium>=4.18"]
 keywords = [
     "agent-skills",
     "web-design",
@@ -33,6 +30,11 @@ classifiers = [
     "Topic :: Internet :: WWW/HTTP",
     "Topic :: Software Development :: Quality Assurance",
 ]
+
+[project.optional-dependencies]
+browser = ["selenium>=4.18"]
+snapshot = ["beautifulsoup4>=4.12"]
+tui = ["textual>=0.80", "beautifulsoup4>=4.12"]
 
 [project.urls]
 Homepage = "https://github.com/aimannly/anti-slop-web"

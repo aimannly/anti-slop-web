@@ -1,0 +1,259 @@
+{
+  "version": "3.0.3",
+  "updated_date": "2026-12-14",
+  "total_entries": 36,
+  "sites": [
+    {
+      "slug": "en_postgresql",
+      "lang": "en",
+      "label": "clean",
+      "url": "https://www.postgresql.org/",
+      "origin": "Human-crafted OSS"
+    },
+    {
+      "slug": "en_python",
+      "lang": "en",
+      "label": "clean",
+      "url": "https://www.python.org/",
+      "origin": "Human-crafted OSS"
+    },
+    {
+      "slug": "en_go",
+      "lang": "en",
+      "label": "clean",
+      "url": "https://go.dev/",
+      "origin": "Human-crafted OSS"
+    },
+    {
+      "slug": "en_rust",
+      "lang": "en",
+      "label": "clean",
+      "url": "https://www.rust-lang.org/",
+      "origin": "Human-crafted OSS"
+    },
+    {
+      "slug": "en_zig",
+      "lang": "en",
+      "label": "clean",
+      "url": "https://ziglang.org/",
+      "origin": "Human-crafted OSS"
+    },
+    {
+      "slug": "en_htmx",
+      "lang": "en",
+      "label": "clean",
+      "url": "https://htmx.org/",
+      "origin": "Human-crafted OSS"
+    },
+    {
+      "slug": "en_buttondown",
+      "lang": "en",
+      "label": "clean",
+      "url": "https://buttondown.com/",
+      "origin": "Human-crafted indie SaaS"
+    },
+    {
+      "slug": "en_plausible",
+      "lang": "en",
+      "label": "clean",
+      "url": "https://plausible.io/",
+      "origin": "Human-crafted OSS SaaS"
+    },
+    {
+      "slug": "en_kernel",
+      "lang": "en",
+      "label": "clean",
+      "url": "https://www.kernel.org/",
+      "origin": "Human-crafted OSS"
+    },
+    {
+      "slug": "en_debian",
+      "lang": "en",
+      "label": "clean",
+      "url": "https://www.debian.org/",
+      "origin": "Human-crafted OSS"
+    },
+    {
+      "slug": "en_archlinux",
+      "lang": "en",
+      "label": "clean",
+      "url": "https://archlinux.org/",
+      "origin": "Human-crafted OSS"
+    },
+    {
+      "slug": "en_nginx",
+      "lang": "en",
+      "label": "clean",
+      "url": "https://nginx.org/",
+      "origin": "Human-crafted OSS"
+    },
+    {
+      "slug": "en_curl",
+      "lang": "en",
+      "label": "clean",
+      "url": "https://curl.se/",
+      "origin": "Human-crafted OSS"
+    },
+    {
+      "slug": "en_jvns",
+      "lang": "en",
+      "label": "clean",
+      "url": "https://jvns.ca/",
+      "origin": "Human-crafted technical blog"
+    },
+    {
+      "slug": "id_petanikode",
+      "lang": "id",
+      "label": "clean",
+      "url": "https://www.petanikode.com/",
+      "origin": "Human-crafted ID dev portal"
+    },
+    {
+      "slug": "id_pandi",
+      "lang": "id",
+      "label": "clean",
+      "url": "https://pandi.id/",
+      "origin": "Human-crafted ID registry"
+    },
+    {
+      "slug": "id_bmkg",
+      "lang": "id",
+      "label": "clean",
+      "url": "https://www.bmkg.go.id/",
+      "origin": "Human-crafted ID agency"
+    },
+    {
+      "slug": "id_ugm",
+      "lang": "id",
+      "label": "clean",
+      "url": "https://ugm.ac.id/",
+      "origin": "Human-crafted ID university"
+    },
+    {
+      "slug": "en_v0_cuterabbit",
+      "lang": "en",
+      "label": "slop",
+      "url": "https://cuterabbit.vercel.app/",
+      "origin": "Vercel v0 (AI-generated)"
+    },
+    {
+      "slug": "en_v0_wheat",
+      "lang": "en",
+      "label": "slop",
+      "url": "https://v0-modern-landing-page-design-eight-wheat.vercel.app/",
+      "origin": "Vercel v0 (AI-generated)"
+    },
+    {
+      "slug": "en_v0_gunx",
+      "lang": "en",
+      "label": "slop",
+      "url": "https://gunx.vercel.app/",
+      "origin": "Vercel v0 (AI-generated)"
+    },
+    {
+      "slug": "en_v0_fawn",
+      "lang": "en",
+      "label": "slop",
+      "url": "https://v0-modern-landing-page-design-eta-fawn.vercel.app/",
+      "origin": "Vercel v0 (AI-generated)"
+    },
+    {
+      "slug": "en_v0_saas_nine",
+      "lang": "en",
+      "label": "slop",
+      "url": "https://saa-s-landing-page-nine.vercel.app/",
+      "origin": "Vercel v0 (AI-generated)"
+    },
+    {
+      "slug": "en_v0_pointer_ai",
+      "lang": "en",
+      "label": "slop",
+      "url": "https://v0-pointer-ai-landing-page-seven-lyart-49.vercel.app/",
+      "origin": "Vercel v0 (AI-generated)"
+    },
+    {
+      "slug": "en_v0_legal_ai",
+      "lang": "en",
+      "label": "slop",
+      "url": "https://v0-legal-ai-sooty.vercel.app/",
+      "origin": "Vercel v0 (AI-generated)"
+    },
+    {
+      "slug": "en_v0_mazharul",
+      "lang": "en",
+      "label": "slop",
+      "url": "https://v0-mazharul.vercel.app/",
+      "origin": "Vercel v0 (AI-generated)"
+    },
+    {
+      "slug": "en_v0_templates",
+      "lang": "en",
+      "label": "slop",
+      "url": "https://v0-premium-templates.vercel.app/",
+      "origin": "Vercel v0 (AI-generated)"
+    },
+    {
+      "slug": "en_ai_kronx",
+      "lang": "en",
+      "label": "slop",
+      "url": "https://kronx.netlify.app/services",
+      "origin": "AI-generated Netlify landing"
+    },
+    {
+      "slug": "id_v0_energi_ai",
+      "lang": "id",
+      "label": "slop",
+      "url": "https://v0-ai-untuk-pemanasan-global.vercel.app/",
+      "origin": "Vercel v0 (AI-generated ID)"
+    },
+    {
+      "slug": "id_v0_ai_learning",
+      "lang": "id",
+      "label": "slop",
+      "url": "https://v0-ai-learning-app-one.vercel.app/",
+      "origin": "Vercel v0 (AI-generated ID)"
+    },
+    {
+      "slug": "id_v0_legalix_pro",
+      "lang": "id",
+      "label": "slop",
+      "url": "https://v0-legalix-pro-platform-km.vercel.app/",
+      "origin": "Vercel v0 (AI-generated ID)"
+    },
+    {
+      "slug": "id_v0_aska_portfolio",
+      "lang": "id",
+      "label": "slop",
+      "url": "https://website-portofolio-aska-salsabila.vercel.app/",
+      "origin": "Vercel v0 (AI-generated ID)"
+    },
+    {
+      "slug": "id_v0_rumah_labuh",
+      "lang": "id",
+      "label": "slop",
+      "url": "https://v0-labuh-booking-design.vercel.app/",
+      "origin": "Vercel v0 (AI-generated ID)"
+    },
+    {
+      "slug": "id_v0_global_trustech",
+      "lang": "id",
+      "label": "slop",
+      "url": "https://v0-global-trustech-website.vercel.app/",
+      "origin": "Vercel v0 (AI-generated ID)"
+    },
+    {
+      "slug": "id_v0_forklift_rental",
+      "lang": "id",
+      "label": "slop",
+      "url": "https://v0-forklift-company-website.vercel.app/",
+      "origin": "Vercel v0 (AI-generated ID)"
+    },
+    {
+      "slug": "id_v0_jaya_motor",
+      "lang": "id",
+      "label": "slop",
+      "url": "https://v0-jaya-motor-website.vercel.app/",
+      "origin": "Vercel v0 (AI-generated ID)"
+    }
+  ]
+}

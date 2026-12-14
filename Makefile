@@ -1,4 +1,4 @@
-.PHONY: test lint contrast demo deploy-check translate-check eval-corpus eval-realworld check-all clean
+.PHONY: test lint contrast demo deploy-check translate-check eval-corpus eval-realworld tui tui-snapshot fetch-missing cleanroom mcp-cleanroom opencode-config check-all clean
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -28,6 +28,24 @@ eval-corpus:
 
 eval-realworld:
 	python3 scripts/eval_corpus.py --corpus tests/corpus_realworld
+
+tui:
+	python3 scripts/slop_tui.py
+
+tui-snapshot:
+	python3 scripts/slop_tui.py --tab snapshot
+
+fetch-missing:
+	python3 scripts/fetch_realworld.py --only-missing --workers 4
+
+cleanroom:
+	python3 scripts/cleanroom_study.py $(URL)
+
+mcp-cleanroom:
+	python3 scripts/cleanroom_mcp.py
+
+opencode-config:
+	python3 scripts/cleanroom_mcp.py --print-opencode-config
 
 check-all: test lint contrast deploy-check translate-check eval-corpus
 

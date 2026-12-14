@@ -42,6 +42,40 @@ Verify Python 3.11+ syntax compatibility before committing (avoid backslashes in
 - Leave a blank line before every Markdown list.
 - Confirm every relative link resolves (`SkillIntegrity` tests check this automatically).
 
+## Capturing real-world snapshots & distilling skill references
+
+`scripts/fetch_realworld.py` and the interactive TUI (`make tui-snapshot`) separate **corpus benchmarking** from **skill references**:
+
+1. **Triage first (`make tui-snapshot`):** Paste one or more URLs (`b` for Bulk Paste) and fetch concurrently (`r`). Snapshots stay in a temporary staging directory until you decide where they belong.
+2. **Corpus holdout (`c` / `s`):** Commit a full self-contained HTML snapshot to `tests/corpus_realworld/clean/` or `slop/` only when expanding regression benchmarks (`manifest.json`, `EVAL_LOG.json`, and `SOURCES.md` update incrementally).
+3. **Skill reference card (`e` or `--export-ref`):** Export a compact ~15-line Markdown card (detected fonts, dominant hex colors, radii, landmarks, lint score, and `Don't take` warnings) into `references/drafts/<slug>.md` (gitignored). Review and fill in `**Take:**`, then promote finished cards into `references/reference-sites.md` or `references/slop-patterns.md`.
+
+## Clean-Room Rebuild & OpenCode MCP setup
+
+`scripts/cleanroom_study.py` extracts measured visual geometry, computed typography, WCAG/APCA palette, CSS transitions/`@keyframes`/live `:hover` deltas, and 3 viewport screenshots (`1440/768/390px`) into `references/cleanroom/<slug>/` (gitignored) without saving raw HTML, CSS, or JS.
+
+To expose `cleanroom_study`, `cleanroom_compare`, `slop_lint`, `token_contrast`, and `deal_spec` directly inside **OpenCode** (zero extra MCP packages required), generate the config snippet:
+
+```bash
+make opencode-config
+```
+
+Add the printed `mcp` entry to your global `~/.config/opencode/opencode.json` or project-local `opencode.json`, then verify with `opencode mcp list`:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "anti-slop-cleanroom": {
+      "type": "local",
+      "command": ["python3", "/absolute/path/to/anti-slop-web/scripts/cleanroom_mcp.py"],
+      "enabled": true,
+      "timeout": 45000
+    }
+  }
+}
+```
+
 ## Pull request checklist
 
 - [ ] `make check-all` passes locally without skipped checks.

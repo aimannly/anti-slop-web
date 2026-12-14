@@ -16,6 +16,7 @@ Choose the mode that matches the user's request:
 
 - **Mode A (Build from scratch):** follow Steps 1 through 6.
 - **Mode B (Audit and redesign existing code):** record a baseline snapshot with `slop_lint.py <path> --before .slop-before.json` before touching markup (captures every real link, form, input, event handler, and `#id`), triage Critical -> High -> Copy -> Layout -> Visual, honor real brand colors via `.sloplint.json`, verify zero dropped wiring with `--kept .slop-before.json`, then run Step 6.
+- **Mode C (Clean-Room Rebuild from a reference URL):** run the isolated `Study -> Build -> Check` loop below so your output matches the reference's layout cadence, UI hierarchy, typography proportions, and motion feel using 100% original code and the user's real product copy.
 
 ## Workflow
 
@@ -64,6 +65,14 @@ Rules: 4 to 8 sections for marketing pages; one dominant focal point per viewpor
 2. Extract concrete decisions (type scale, tracking, radius ladder, grid symmetry, section order, proof placement) into a project `DESIGN.md` using [assets/design-md-template.md](assets/design-md-template.md).
 3. Borrow the **structural grammar**, never proprietary logos, copyrighted text/illustrations, or verbatim palette+font clones from a single brand. Swap in the user's palette and typeface so the page passes the blur test.
 
+**Mode C: Clean-Room Rebuild Protocol (URL -> Original Rebuild):**
+
+When the user provides a reference website URL and asks to recreate its layout, UI craft, typography scale, or motion feel with clean original code, run this strict 3-stage loop (via CLI or MCP server `scripts/cleanroom_mcp.py`):
+
+1. **Study (`cleanroom_study`):** Run `python3 scripts/cleanroom_study.py <url>` (or MCP tool `cleanroom_study`) to measure `1440 / 768 / 390px` geometry, computed typography, WCAG/APCA palette, radii/shadows, CSS transitions, `@keyframes`, and live `:hover` deltas into `references/cleanroom/<slug>/` (`DESIGN_BLUEPRINT.md`, `cleanroom_spec.json`, and 3 viewport PNGs). Never inspect or copy raw HTML, CSS, JS, logos, or brand copy from the target.
+2. **Build (100% original):** Author fresh semantic HTML/CSS/components from the measured blueprint and screenshots, substituting the user's brief, domain copy, original brand assets, and accessible palette/font tokens. Always add `@media (prefers-reduced-motion: reduce)` and visible `:focus-visible` states.
+3. **Check & Refine (`cleanroom_compare`):** Run `python3 scripts/cleanroom_study.py --compare <build.html> --against references/cleanroom/<slug>/cleanroom_spec.json` (or MCP tool `cleanroom_compare`). Loop until zero overflow on `1440/768/390px`, typography/cadence/motion parity passes, and `slop_lint >= 85` (0 critical).
+
 ### 4. Set design tokens & icons before building components
 
 Avoid both classic AI slop (violet/pink gradients on dark glass) **and** rebound anti-slop slop (reusing warm beige `#f5f2ea` + serif + forest green on every project). Pick a palette from the product's physical world using the six WCAG-verified starter kits in [references/design-tokens.md](references/design-tokens.md) and starter CSS in [assets/tokens-starter.css](assets/tokens-starter.css).
@@ -78,7 +87,7 @@ Avoid both classic AI slop (violet/pink gradients on dark glass) **and** rebound
 
 ### 5. Lint and verify contrast deterministically
 
-Run the zero-dependency Python scripts from this skill's directory (Python 3.11+):
+Run the zero-dependency Python scripts from this skill's directory (Python 3.11+), or wire `scripts/cleanroom_mcp.py` as a local stdio MCP server in OpenCode/Claude/Gemini CLI (`python3 scripts/cleanroom_mcp.py --print-opencode-config`):
 
 ```bash
 # Full lint (HTML, CSS, SCSS, Tailwind classes, Vue, Svelte, Astro, JSX, TSX)
@@ -88,6 +97,10 @@ python3 scripts/slop_lint.py /path/to/project --min-score 85 --check-contrast
 python3 scripts/slop_lint.py /path/to/project --before .slop-before.json
 python3 scripts/slop_lint.py /path/to/project --kept .slop-before.json --check-contrast
 python3 scripts/slop_lint.py /path/to/project --kept .slop-before.json --allow-drop "/legacy-*"
+
+# Clean-Room Rebuild study & parity gate (Mode C)
+python3 scripts/cleanroom_study.py https://reference.example/
+python3 scripts/cleanroom_study.py --compare build/index.html --against references/cleanroom/<slug>/cleanroom_spec.json
 
 # Machine-readable or PR-ready reports
 python3 scripts/slop_lint.py /path/to/project --format markdown
@@ -181,6 +194,7 @@ Study all three Chromium-verified reference builds in `examples/v3/` (never anch
 - `examples/v3/tech-meterlab/` (Dark Technical Audio Tool)
 
 ## Real User Critique & Non-Regression Protocol
+
 When responding to a user's visual or UX critique, never patch blindly or ship a screenshot with a known defect:
 
 1. Pinpoint the exact selector and DOM bounding box (`scripts/browser_gate.py` checks mobile edge gutters `>= 4px`, clipped tables/containers, and bloated mobile sticky headers).

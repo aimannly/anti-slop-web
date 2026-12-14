@@ -14,3 +14,5 @@ htmlcov/
 .slop-before.json
 *.slop-snapshot.json
 .vercel/
+references/drafts/
+references/cleanroom/
